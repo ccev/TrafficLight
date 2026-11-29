@@ -17,7 +17,7 @@ Licensed under the
 	or implied. See the License for the specific language governing
 	permissions and limitations under the License.
 
-Version: Base compatible 0.431.x.
+Version: Base compatible 0.439.x.
 """
 
 from collections import abc as _abc
@@ -342,6 +342,25 @@ AR_SNAPSHOT: ArContext.ValueType  # 2
 SINGLEPLAYER_BUDDY: ArContext.ValueType  # 3
 MULTIPLAYER_BUDDY: ArContext.ValueType  # 4
 Global___ArContext: _TypeAlias = ArContext  # noqa: Y015
+
+class _ArenaTeamId:
+    ValueType = _typing.NewType("ValueType", _builtins.int)
+    V: _TypeAlias = ValueType  # noqa: Y015
+
+class _ArenaTeamIdEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_ArenaTeamId.ValueType], _builtins.type):
+    DESCRIPTOR: _descriptor.EnumDescriptor
+    ARENA_TEAM_UNSET: _ArenaTeamId.ValueType  # 0
+    ARENA_TEAM_MYSTIC: _ArenaTeamId.ValueType  # 1
+    ARENA_TEAM_VALOR: _ArenaTeamId.ValueType  # 2
+    ARENA_TEAM_INSTINCT: _ArenaTeamId.ValueType  # 3
+
+class ArenaTeamId(_ArenaTeamId, metaclass=_ArenaTeamIdEnumTypeWrapper): ...
+
+ARENA_TEAM_UNSET: ArenaTeamId.ValueType  # 0
+ARENA_TEAM_MYSTIC: ArenaTeamId.ValueType  # 1
+ARENA_TEAM_VALOR: ArenaTeamId.ValueType  # 2
+ARENA_TEAM_INSTINCT: ArenaTeamId.ValueType  # 3
+Global___ArenaTeamId: _TypeAlias = ArenaTeamId  # noqa: Y015
 
 class _AssetTelemetryIds:
     ValueType = _typing.NewType("ValueType", _builtins.int)
@@ -1064,15 +1083,19 @@ class _CombatPlayerFinishState:
 
 class _CombatPlayerFinishStateEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_CombatPlayerFinishState.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
-    COMBAT_PLAYER_FINISH_STATE_WINNER: _CombatPlayerFinishState.ValueType  # 0
+    @_builtins.property
+    @_deprecated("""This enum value has been marked as deprecated using proto enum value options.""")
+    def COMBAT_PLAYER_FINISH_STATE_WINNER(self) -> _CombatPlayerFinishState.ValueType: ...  # 0
     COMBAT_PLAYER_FINISH_STATE_LOSER: _CombatPlayerFinishState.ValueType  # 1
     COMBAT_PLAYER_FINISH_STATE_DRAW: _CombatPlayerFinishState.ValueType  # 2
+    COMBAT_PLAYER_FINISH_STATE_WINNER_STATE: _CombatPlayerFinishState.ValueType  # 3
 
 class CombatPlayerFinishState(_CombatPlayerFinishState, metaclass=_CombatPlayerFinishStateEnumTypeWrapper): ...
 
 COMBAT_PLAYER_FINISH_STATE_WINNER: CombatPlayerFinishState.ValueType  # 0
 COMBAT_PLAYER_FINISH_STATE_LOSER: CombatPlayerFinishState.ValueType  # 1
 COMBAT_PLAYER_FINISH_STATE_DRAW: CombatPlayerFinishState.ValueType  # 2
+COMBAT_PLAYER_FINISH_STATE_WINNER_STATE: CombatPlayerFinishState.ValueType  # 3
 Global___CombatPlayerFinishState: _TypeAlias = CombatPlayerFinishState  # noqa: Y015
 
 class _CombatRewardStatus:
@@ -1515,7 +1538,9 @@ class _EncounterTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Encount
     @_deprecated("""This enum value has been marked as deprecated using proto enum value options.""")
     def ENCOUNTER_TYPE_NATURAL_ART(self) -> _EncounterType.ValueType: ...  # 27
     ENCOUNTER_TYPE_DAY_NIGHT: _EncounterType.ValueType  # 28
-    ENCOUNTER_TYPE_DAILY_BONUS_SPAWN: _EncounterType.ValueType  # 29
+    @_builtins.property
+    @_deprecated("""This enum value has been marked as deprecated using proto enum value options.""")
+    def ENCOUNTER_TYPE_DAILY_BONUS_SPAWN(self) -> _EncounterType.ValueType: ...  # 29
     ENCOUNTER_TYPE_FIELD_BOOK_REWARD: _EncounterType.ValueType  # 30
 
 class EncounterType(_EncounterType, metaclass=_EncounterTypeEnumTypeWrapper): ...
@@ -2775,7 +2800,9 @@ class _HoloActivityTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Holo
     ACTIVITY_CATCH_STREAK_BONUS: _HoloActivityType.ValueType  # 86
     ACTIVITY_TAPPABLE_POKEMON_ENCOUNTER: _HoloActivityType.ValueType  # 94
     ACTIVITY_HATCH_EGG_SPECIAL: _HoloActivityType.ValueType  # 106
-    ACTIVITY_CATCH_DAILY_BONUS_SPAWN_POKEMON_BONUS: _HoloActivityType.ValueType  # 107
+    @_builtins.property
+    @_deprecated("""This enum value has been marked as deprecated using proto enum value options.""")
+    def ACTIVITY_CATCH_DAILY_BONUS_SPAWN_POKEMON_BONUS(self) -> _HoloActivityType.ValueType: ...  # 107
     ACTIVITY_CATCH_FIRST_DAY_NIGHT_CATCH_OF_DAY: _HoloActivityType.ValueType  # 108
     ACTIVITY_CATCH_FIRST_DAY_CATCH_OF_DAY: _HoloActivityType.ValueType  # 109
     ACTIVITY_CATCH_FIRST_NIGHT_CATCH_OF_DAY: _HoloActivityType.ValueType  # 110
@@ -3038,7 +3065,7 @@ class _HoloBadgeTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_HoloBad
     BADGE_BREAD_BATTLES_DOUGH_WON: _HoloBadgeType.ValueType  # 88
     BADGE_BREAD_UNIQUE: _HoloBadgeType.ValueType  # 89
     BADGE_BREAD_DOUGH_UNIQUE: _HoloBadgeType.ValueType  # 90
-    BADGE_ROTATING_POKEMON: _HoloBadgeType.ValueType  # 93
+    BADGE_WORLDWIDE_POKEMON: _HoloBadgeType.ValueType  # 93
     BADGE_DYNAMIC_MIN: _HoloBadgeType.ValueType  # 1000
     BADGE_MINI_COLLECTION: _HoloBadgeType.ValueType  # 1002
     BADGE_BUTTERFLY_COLLECTOR: _HoloBadgeType.ValueType  # 1003
@@ -4323,6 +4350,106 @@ class _HoloBadgeTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_HoloBad
     BADGE_GOWA_2026_GLOBAL_TEST: _HoloBadgeType.ValueType  # 6299
     BADGE_GOWA_2026_SPECIAL_RESEARCH_A: _HoloBadgeType.ValueType  # 6300
     BADGE_GOWA_2026_SPECIAL_RESEARCH_B: _HoloBadgeType.ValueType  # 6301
+    BADGE_EVENT_0281: _HoloBadgeType.ValueType  # 6302
+    BADGE_EVENT_0282: _HoloBadgeType.ValueType  # 6303
+    BADGE_EVENT_0283: _HoloBadgeType.ValueType  # 6304
+    BADGE_EVENT_0284: _HoloBadgeType.ValueType  # 6305
+    BADGE_EVENT_0285: _HoloBadgeType.ValueType  # 6306
+    BADGE_EVENT_0286: _HoloBadgeType.ValueType  # 6307
+    BADGE_EVENT_0287: _HoloBadgeType.ValueType  # 6308
+    BADGE_EVENT_0288: _HoloBadgeType.ValueType  # 6309
+    BADGE_EVENT_0289: _HoloBadgeType.ValueType  # 6310
+    BADGE_EVENT_0290: _HoloBadgeType.ValueType  # 6311
+    BADGE_EVENT_0291: _HoloBadgeType.ValueType  # 6312
+    BADGE_EVENT_0292: _HoloBadgeType.ValueType  # 6313
+    BADGE_EVENT_0293: _HoloBadgeType.ValueType  # 6314
+    BADGE_EVENT_0294: _HoloBadgeType.ValueType  # 6315
+    BADGE_EVENT_0295: _HoloBadgeType.ValueType  # 6316
+    BADGE_EVENT_0296: _HoloBadgeType.ValueType  # 6317
+    BADGE_EVENT_0297: _HoloBadgeType.ValueType  # 6318
+    BADGE_EVENT_0298: _HoloBadgeType.ValueType  # 6319
+    BADGE_EVENT_0299: _HoloBadgeType.ValueType  # 6320
+    BADGE_EVENT_0300: _HoloBadgeType.ValueType  # 6321
+    BADGE_EVENT_0301: _HoloBadgeType.ValueType  # 6322
+    BADGE_EVENT_0302: _HoloBadgeType.ValueType  # 6323
+    BADGE_EVENT_0303: _HoloBadgeType.ValueType  # 6324
+    BADGE_EVENT_0304: _HoloBadgeType.ValueType  # 6325
+    BADGE_EVENT_0305: _HoloBadgeType.ValueType  # 6326
+    BADGE_EVENT_0306: _HoloBadgeType.ValueType  # 6327
+    BADGE_EVENT_0307: _HoloBadgeType.ValueType  # 6328
+    BADGE_EVENT_0308: _HoloBadgeType.ValueType  # 6329
+    BADGE_EVENT_0309: _HoloBadgeType.ValueType  # 6330
+    BADGE_EVENT_0310: _HoloBadgeType.ValueType  # 6331
+    BADGE_EVENT_0311: _HoloBadgeType.ValueType  # 6332
+    BADGE_EVENT_0312: _HoloBadgeType.ValueType  # 6333
+    BADGE_EVENT_0313: _HoloBadgeType.ValueType  # 6334
+    BADGE_EVENT_0314: _HoloBadgeType.ValueType  # 6335
+    BADGE_EVENT_0315: _HoloBadgeType.ValueType  # 6336
+    BADGE_EVENT_0316: _HoloBadgeType.ValueType  # 6337
+    BADGE_EVENT_0317: _HoloBadgeType.ValueType  # 6338
+    BADGE_EVENT_0318: _HoloBadgeType.ValueType  # 6339
+    BADGE_EVENT_0319: _HoloBadgeType.ValueType  # 6340
+    BADGE_EVENT_0320: _HoloBadgeType.ValueType  # 6341
+    BADGE_EVENT_0321: _HoloBadgeType.ValueType  # 6342
+    BADGE_EVENT_0322: _HoloBadgeType.ValueType  # 6343
+    BADGE_EVENT_0323: _HoloBadgeType.ValueType  # 6344
+    BADGE_EVENT_0324: _HoloBadgeType.ValueType  # 6345
+    BADGE_EVENT_0325: _HoloBadgeType.ValueType  # 6346
+    BADGE_EVENT_0326: _HoloBadgeType.ValueType  # 6347
+    BADGE_EVENT_0327: _HoloBadgeType.ValueType  # 6348
+    BADGE_EVENT_0328: _HoloBadgeType.ValueType  # 6349
+    BADGE_EVENT_0329: _HoloBadgeType.ValueType  # 6350
+    BADGE_EVENT_0330: _HoloBadgeType.ValueType  # 6351
+    BADGE_EVENT_0331: _HoloBadgeType.ValueType  # 6352
+    BADGE_EVENT_0332: _HoloBadgeType.ValueType  # 6353
+    BADGE_EVENT_0333: _HoloBadgeType.ValueType  # 6354
+    BADGE_EVENT_0334: _HoloBadgeType.ValueType  # 6355
+    BADGE_EVENT_0335: _HoloBadgeType.ValueType  # 6356
+    BADGE_EVENT_0336: _HoloBadgeType.ValueType  # 6357
+    BADGE_EVENT_0337: _HoloBadgeType.ValueType  # 6358
+    BADGE_EVENT_0338: _HoloBadgeType.ValueType  # 6359
+    BADGE_EVENT_0339: _HoloBadgeType.ValueType  # 6360
+    BADGE_EVENT_0340: _HoloBadgeType.ValueType  # 6361
+    BADGE_EVENT_0341: _HoloBadgeType.ValueType  # 6362
+    BADGE_EVENT_0342: _HoloBadgeType.ValueType  # 6363
+    BADGE_EVENT_0343: _HoloBadgeType.ValueType  # 6364
+    BADGE_EVENT_0344: _HoloBadgeType.ValueType  # 6365
+    BADGE_EVENT_0345: _HoloBadgeType.ValueType  # 6366
+    BADGE_EVENT_0346: _HoloBadgeType.ValueType  # 6367
+    BADGE_EVENT_0347: _HoloBadgeType.ValueType  # 6368
+    BADGE_EVENT_0348: _HoloBadgeType.ValueType  # 6369
+    BADGE_EVENT_0349: _HoloBadgeType.ValueType  # 6370
+    BADGE_EVENT_0350: _HoloBadgeType.ValueType  # 6371
+    BADGE_EVENT_0351: _HoloBadgeType.ValueType  # 6372
+    BADGE_EVENT_0352: _HoloBadgeType.ValueType  # 6373
+    BADGE_EVENT_0353: _HoloBadgeType.ValueType  # 6374
+    BADGE_EVENT_0354: _HoloBadgeType.ValueType  # 6375
+    BADGE_EVENT_0355: _HoloBadgeType.ValueType  # 6376
+    BADGE_EVENT_0356: _HoloBadgeType.ValueType  # 6377
+    BADGE_EVENT_0357: _HoloBadgeType.ValueType  # 6378
+    BADGE_EVENT_0358: _HoloBadgeType.ValueType  # 6379
+    BADGE_EVENT_0359: _HoloBadgeType.ValueType  # 6380
+    BADGE_EVENT_0360: _HoloBadgeType.ValueType  # 6381
+    BADGE_EVENT_0361: _HoloBadgeType.ValueType  # 6382
+    BADGE_EVENT_0362: _HoloBadgeType.ValueType  # 6383
+    BADGE_EVENT_0363: _HoloBadgeType.ValueType  # 6384
+    BADGE_EVENT_0364: _HoloBadgeType.ValueType  # 6385
+    BADGE_EVENT_0365: _HoloBadgeType.ValueType  # 6386
+    BADGE_EVENT_0366: _HoloBadgeType.ValueType  # 6387
+    BADGE_EVENT_0367: _HoloBadgeType.ValueType  # 6388
+    BADGE_EVENT_0368: _HoloBadgeType.ValueType  # 6389
+    BADGE_EVENT_0369: _HoloBadgeType.ValueType  # 6390
+    BADGE_EVENT_0370: _HoloBadgeType.ValueType  # 6391
+    BADGE_EVENT_0371: _HoloBadgeType.ValueType  # 6392
+    BADGE_EVENT_0372: _HoloBadgeType.ValueType  # 6393
+    BADGE_EVENT_0373: _HoloBadgeType.ValueType  # 6394
+    BADGE_EVENT_0374: _HoloBadgeType.ValueType  # 6395
+    BADGE_EVENT_0375: _HoloBadgeType.ValueType  # 6396
+    BADGE_EVENT_0376: _HoloBadgeType.ValueType  # 6397
+    BADGE_EVENT_0377: _HoloBadgeType.ValueType  # 6398
+    BADGE_EVENT_0378: _HoloBadgeType.ValueType  # 6399
+    BADGE_EVENT_0379: _HoloBadgeType.ValueType  # 6400
+    BADGE_EVENT_0380: _HoloBadgeType.ValueType  # 6401
 
 class HoloBadgeType(_HoloBadgeType, metaclass=_HoloBadgeTypeEnumTypeWrapper): ...
 
@@ -4416,7 +4543,7 @@ BADGE_BREAD_BATTLES_WON: HoloBadgeType.ValueType  # 87
 BADGE_BREAD_BATTLES_DOUGH_WON: HoloBadgeType.ValueType  # 88
 BADGE_BREAD_UNIQUE: HoloBadgeType.ValueType  # 89
 BADGE_BREAD_DOUGH_UNIQUE: HoloBadgeType.ValueType  # 90
-BADGE_ROTATING_POKEMON: HoloBadgeType.ValueType  # 93
+BADGE_WORLDWIDE_POKEMON: HoloBadgeType.ValueType  # 93
 BADGE_DYNAMIC_MIN: HoloBadgeType.ValueType  # 1000
 BADGE_MINI_COLLECTION: HoloBadgeType.ValueType  # 1002
 BADGE_BUTTERFLY_COLLECTOR: HoloBadgeType.ValueType  # 1003
@@ -5701,6 +5828,106 @@ BADGE_GOWA_2026_GLOBAL: HoloBadgeType.ValueType  # 6298
 BADGE_GOWA_2026_GLOBAL_TEST: HoloBadgeType.ValueType  # 6299
 BADGE_GOWA_2026_SPECIAL_RESEARCH_A: HoloBadgeType.ValueType  # 6300
 BADGE_GOWA_2026_SPECIAL_RESEARCH_B: HoloBadgeType.ValueType  # 6301
+BADGE_EVENT_0281: HoloBadgeType.ValueType  # 6302
+BADGE_EVENT_0282: HoloBadgeType.ValueType  # 6303
+BADGE_EVENT_0283: HoloBadgeType.ValueType  # 6304
+BADGE_EVENT_0284: HoloBadgeType.ValueType  # 6305
+BADGE_EVENT_0285: HoloBadgeType.ValueType  # 6306
+BADGE_EVENT_0286: HoloBadgeType.ValueType  # 6307
+BADGE_EVENT_0287: HoloBadgeType.ValueType  # 6308
+BADGE_EVENT_0288: HoloBadgeType.ValueType  # 6309
+BADGE_EVENT_0289: HoloBadgeType.ValueType  # 6310
+BADGE_EVENT_0290: HoloBadgeType.ValueType  # 6311
+BADGE_EVENT_0291: HoloBadgeType.ValueType  # 6312
+BADGE_EVENT_0292: HoloBadgeType.ValueType  # 6313
+BADGE_EVENT_0293: HoloBadgeType.ValueType  # 6314
+BADGE_EVENT_0294: HoloBadgeType.ValueType  # 6315
+BADGE_EVENT_0295: HoloBadgeType.ValueType  # 6316
+BADGE_EVENT_0296: HoloBadgeType.ValueType  # 6317
+BADGE_EVENT_0297: HoloBadgeType.ValueType  # 6318
+BADGE_EVENT_0298: HoloBadgeType.ValueType  # 6319
+BADGE_EVENT_0299: HoloBadgeType.ValueType  # 6320
+BADGE_EVENT_0300: HoloBadgeType.ValueType  # 6321
+BADGE_EVENT_0301: HoloBadgeType.ValueType  # 6322
+BADGE_EVENT_0302: HoloBadgeType.ValueType  # 6323
+BADGE_EVENT_0303: HoloBadgeType.ValueType  # 6324
+BADGE_EVENT_0304: HoloBadgeType.ValueType  # 6325
+BADGE_EVENT_0305: HoloBadgeType.ValueType  # 6326
+BADGE_EVENT_0306: HoloBadgeType.ValueType  # 6327
+BADGE_EVENT_0307: HoloBadgeType.ValueType  # 6328
+BADGE_EVENT_0308: HoloBadgeType.ValueType  # 6329
+BADGE_EVENT_0309: HoloBadgeType.ValueType  # 6330
+BADGE_EVENT_0310: HoloBadgeType.ValueType  # 6331
+BADGE_EVENT_0311: HoloBadgeType.ValueType  # 6332
+BADGE_EVENT_0312: HoloBadgeType.ValueType  # 6333
+BADGE_EVENT_0313: HoloBadgeType.ValueType  # 6334
+BADGE_EVENT_0314: HoloBadgeType.ValueType  # 6335
+BADGE_EVENT_0315: HoloBadgeType.ValueType  # 6336
+BADGE_EVENT_0316: HoloBadgeType.ValueType  # 6337
+BADGE_EVENT_0317: HoloBadgeType.ValueType  # 6338
+BADGE_EVENT_0318: HoloBadgeType.ValueType  # 6339
+BADGE_EVENT_0319: HoloBadgeType.ValueType  # 6340
+BADGE_EVENT_0320: HoloBadgeType.ValueType  # 6341
+BADGE_EVENT_0321: HoloBadgeType.ValueType  # 6342
+BADGE_EVENT_0322: HoloBadgeType.ValueType  # 6343
+BADGE_EVENT_0323: HoloBadgeType.ValueType  # 6344
+BADGE_EVENT_0324: HoloBadgeType.ValueType  # 6345
+BADGE_EVENT_0325: HoloBadgeType.ValueType  # 6346
+BADGE_EVENT_0326: HoloBadgeType.ValueType  # 6347
+BADGE_EVENT_0327: HoloBadgeType.ValueType  # 6348
+BADGE_EVENT_0328: HoloBadgeType.ValueType  # 6349
+BADGE_EVENT_0329: HoloBadgeType.ValueType  # 6350
+BADGE_EVENT_0330: HoloBadgeType.ValueType  # 6351
+BADGE_EVENT_0331: HoloBadgeType.ValueType  # 6352
+BADGE_EVENT_0332: HoloBadgeType.ValueType  # 6353
+BADGE_EVENT_0333: HoloBadgeType.ValueType  # 6354
+BADGE_EVENT_0334: HoloBadgeType.ValueType  # 6355
+BADGE_EVENT_0335: HoloBadgeType.ValueType  # 6356
+BADGE_EVENT_0336: HoloBadgeType.ValueType  # 6357
+BADGE_EVENT_0337: HoloBadgeType.ValueType  # 6358
+BADGE_EVENT_0338: HoloBadgeType.ValueType  # 6359
+BADGE_EVENT_0339: HoloBadgeType.ValueType  # 6360
+BADGE_EVENT_0340: HoloBadgeType.ValueType  # 6361
+BADGE_EVENT_0341: HoloBadgeType.ValueType  # 6362
+BADGE_EVENT_0342: HoloBadgeType.ValueType  # 6363
+BADGE_EVENT_0343: HoloBadgeType.ValueType  # 6364
+BADGE_EVENT_0344: HoloBadgeType.ValueType  # 6365
+BADGE_EVENT_0345: HoloBadgeType.ValueType  # 6366
+BADGE_EVENT_0346: HoloBadgeType.ValueType  # 6367
+BADGE_EVENT_0347: HoloBadgeType.ValueType  # 6368
+BADGE_EVENT_0348: HoloBadgeType.ValueType  # 6369
+BADGE_EVENT_0349: HoloBadgeType.ValueType  # 6370
+BADGE_EVENT_0350: HoloBadgeType.ValueType  # 6371
+BADGE_EVENT_0351: HoloBadgeType.ValueType  # 6372
+BADGE_EVENT_0352: HoloBadgeType.ValueType  # 6373
+BADGE_EVENT_0353: HoloBadgeType.ValueType  # 6374
+BADGE_EVENT_0354: HoloBadgeType.ValueType  # 6375
+BADGE_EVENT_0355: HoloBadgeType.ValueType  # 6376
+BADGE_EVENT_0356: HoloBadgeType.ValueType  # 6377
+BADGE_EVENT_0357: HoloBadgeType.ValueType  # 6378
+BADGE_EVENT_0358: HoloBadgeType.ValueType  # 6379
+BADGE_EVENT_0359: HoloBadgeType.ValueType  # 6380
+BADGE_EVENT_0360: HoloBadgeType.ValueType  # 6381
+BADGE_EVENT_0361: HoloBadgeType.ValueType  # 6382
+BADGE_EVENT_0362: HoloBadgeType.ValueType  # 6383
+BADGE_EVENT_0363: HoloBadgeType.ValueType  # 6384
+BADGE_EVENT_0364: HoloBadgeType.ValueType  # 6385
+BADGE_EVENT_0365: HoloBadgeType.ValueType  # 6386
+BADGE_EVENT_0366: HoloBadgeType.ValueType  # 6387
+BADGE_EVENT_0367: HoloBadgeType.ValueType  # 6388
+BADGE_EVENT_0368: HoloBadgeType.ValueType  # 6389
+BADGE_EVENT_0369: HoloBadgeType.ValueType  # 6390
+BADGE_EVENT_0370: HoloBadgeType.ValueType  # 6391
+BADGE_EVENT_0371: HoloBadgeType.ValueType  # 6392
+BADGE_EVENT_0372: HoloBadgeType.ValueType  # 6393
+BADGE_EVENT_0373: HoloBadgeType.ValueType  # 6394
+BADGE_EVENT_0374: HoloBadgeType.ValueType  # 6395
+BADGE_EVENT_0375: HoloBadgeType.ValueType  # 6396
+BADGE_EVENT_0376: HoloBadgeType.ValueType  # 6397
+BADGE_EVENT_0377: HoloBadgeType.ValueType  # 6398
+BADGE_EVENT_0378: HoloBadgeType.ValueType  # 6399
+BADGE_EVENT_0379: HoloBadgeType.ValueType  # 6400
+BADGE_EVENT_0380: HoloBadgeType.ValueType  # 6401
 Global___HoloBadgeType: _TypeAlias = HoloBadgeType  # noqa: Y015
 
 class _HoloIapItemCategory:
@@ -5794,6 +6021,7 @@ class _HoloItemCategoryEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Holo
     ITEM_CATEGORY_ENHANCED_CURRENCY: _HoloItemCategory.ValueType  # 32
     ITEM_CATEGORY_ENHANCED_CURRENCY_HOLDER: _HoloItemCategory.ValueType  # 33
     ITEM_CATEGORY_PENDING_PREMIUM_GIFT: _HoloItemCategory.ValueType  # 34
+    ITEM_CATEGORY_FEATURED: _HoloItemCategory.ValueType  # 35
 
 class HoloItemCategory(_HoloItemCategory, metaclass=_HoloItemCategoryEnumTypeWrapper): ...
 
@@ -5833,6 +6061,7 @@ ITEM_CATEGORY_EXPIRING: HoloItemCategory.ValueType  # 31
 ITEM_CATEGORY_ENHANCED_CURRENCY: HoloItemCategory.ValueType  # 32
 ITEM_CATEGORY_ENHANCED_CURRENCY_HOLDER: HoloItemCategory.ValueType  # 33
 ITEM_CATEGORY_PENDING_PREMIUM_GIFT: HoloItemCategory.ValueType  # 34
+ITEM_CATEGORY_FEATURED: HoloItemCategory.ValueType  # 35
 Global___HoloItemCategory: _TypeAlias = HoloItemCategory  # noqa: Y015
 
 class _HoloItemEffect:
@@ -9634,6 +9863,7 @@ class _HoloPokemonMoveEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_HoloP
     VM_MOVE_TEMP_EVOLUTION_MEGA_V0121_POKEMON_STARMIE: _HoloPokemonMove.ValueType  # 512
     VM_MOVE_TEMP_EVOLUTION_MEGA_V0127_POKEMON_PINSIR: _HoloPokemonMove.ValueType  # 513
     VM_MOVE_TEMP_EVOLUTION_MEGA_V0130_POKEMON_GYARADOS: _HoloPokemonMove.ValueType  # 514
+    VM_MOVE_TEMP_EVOLUTION_MEGA_V0142_POKEMON_AERODACTYL: _HoloPokemonMove.ValueType  # 619
     VM_MOVE_TEMP_EVOLUTION_MEGA_V0149_POKEMON_DRAGONITE: _HoloPokemonMove.ValueType  # 515
     VM_MOVE_TEMP_EVOLUTION_MEGA_V0154_POKEMON_MEGANIUM: _HoloPokemonMove.ValueType  # 516
     VM_MOVE_TEMP_EVOLUTION_MEGA_V0160_POKEMON_FERALIGATR: _HoloPokemonMove.ValueType  # 517
@@ -9709,11 +9939,31 @@ class _HoloPokemonMoveEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_HoloP
     VM_MOVE_TEMP_EVOLUTION_MEGA_V0998_POKEMON_BAXCALIBUR: _HoloPokemonMove.ValueType  # 587
     VM_MOVE_TEMP_EVOLUTION_PRIMAL_V0382_POKEMON_KYOGRE: _HoloPokemonMove.ValueType  # 588
     VM_MOVE_TEMP_EVOLUTION_PRIMAL_V0383_POKEMON_GROUDON: _HoloPokemonMove.ValueType  # 589
+    VM_MOVE_TEMP_EVOLUTION_ULTRA_V0800_POKEMON_NECROZMA: _HoloPokemonMove.ValueType  # 596
     GLAIVE_RUSH: _HoloPokemonMove.ValueType  # 590
     SNIPE_SHOT: _HoloPokemonMove.ValueType  # 592
     DIVE: _HoloPokemonMove.ValueType  # 593
     GULP_MISSILE_GULPING: _HoloPokemonMove.ValueType  # 594
     GULP_MISSILE_GORGING: _HoloPokemonMove.ValueType  # 595
+    MULTI_ATTACK_FIGHTING: _HoloPokemonMove.ValueType  # 598
+    MULTI_ATTACK_FLYING: _HoloPokemonMove.ValueType  # 599
+    MULTI_ATTACK_POISON: _HoloPokemonMove.ValueType  # 600
+    MULTI_ATTACK_GROUND: _HoloPokemonMove.ValueType  # 601
+    MULTI_ATTACK_ROCK: _HoloPokemonMove.ValueType  # 602
+    MULTI_ATTACK_BUG: _HoloPokemonMove.ValueType  # 603
+    MULTI_ATTACK_GHOST: _HoloPokemonMove.ValueType  # 604
+    MULTI_ATTACK_STEEL: _HoloPokemonMove.ValueType  # 605
+    MULTI_ATTACK_FIRE: _HoloPokemonMove.ValueType  # 606
+    MULTI_ATTACK_WATER: _HoloPokemonMove.ValueType  # 607
+    MULTI_ATTACK_GRASS: _HoloPokemonMove.ValueType  # 608
+    MULTI_ATTACK_ELECTRIC: _HoloPokemonMove.ValueType  # 609
+    MULTI_ATTACK_PSYCHIC: _HoloPokemonMove.ValueType  # 610
+    MULTI_ATTACK_ICE: _HoloPokemonMove.ValueType  # 611
+    MULTI_ATTACK_DRAGON: _HoloPokemonMove.ValueType  # 612
+    MULTI_ATTACK_DARK: _HoloPokemonMove.ValueType  # 613
+    MULTI_ATTACK_FAIRY: _HoloPokemonMove.ValueType  # 614
+    KOWTOW_CLEAVE: _HoloPokemonMove.ValueType  # 615
+    SOAK_FAST: _HoloPokemonMove.ValueType  # 616
 
 class HoloPokemonMove(_HoloPokemonMove, metaclass=_HoloPokemonMoveEnumTypeWrapper): ...
 
@@ -10170,6 +10420,7 @@ VM_MOVE_TEMP_EVOLUTION_MEGA_V0115_POKEMON_KANGASKHAN: HoloPokemonMove.ValueType 
 VM_MOVE_TEMP_EVOLUTION_MEGA_V0121_POKEMON_STARMIE: HoloPokemonMove.ValueType  # 512
 VM_MOVE_TEMP_EVOLUTION_MEGA_V0127_POKEMON_PINSIR: HoloPokemonMove.ValueType  # 513
 VM_MOVE_TEMP_EVOLUTION_MEGA_V0130_POKEMON_GYARADOS: HoloPokemonMove.ValueType  # 514
+VM_MOVE_TEMP_EVOLUTION_MEGA_V0142_POKEMON_AERODACTYL: HoloPokemonMove.ValueType  # 619
 VM_MOVE_TEMP_EVOLUTION_MEGA_V0149_POKEMON_DRAGONITE: HoloPokemonMove.ValueType  # 515
 VM_MOVE_TEMP_EVOLUTION_MEGA_V0154_POKEMON_MEGANIUM: HoloPokemonMove.ValueType  # 516
 VM_MOVE_TEMP_EVOLUTION_MEGA_V0160_POKEMON_FERALIGATR: HoloPokemonMove.ValueType  # 517
@@ -10245,11 +10496,31 @@ VM_MOVE_TEMP_EVOLUTION_MEGA_V0978_POKEMON_TATSUGIRI: HoloPokemonMove.ValueType  
 VM_MOVE_TEMP_EVOLUTION_MEGA_V0998_POKEMON_BAXCALIBUR: HoloPokemonMove.ValueType  # 587
 VM_MOVE_TEMP_EVOLUTION_PRIMAL_V0382_POKEMON_KYOGRE: HoloPokemonMove.ValueType  # 588
 VM_MOVE_TEMP_EVOLUTION_PRIMAL_V0383_POKEMON_GROUDON: HoloPokemonMove.ValueType  # 589
+VM_MOVE_TEMP_EVOLUTION_ULTRA_V0800_POKEMON_NECROZMA: HoloPokemonMove.ValueType  # 596
 GLAIVE_RUSH: HoloPokemonMove.ValueType  # 590
 SNIPE_SHOT: HoloPokemonMove.ValueType  # 592
 DIVE: HoloPokemonMove.ValueType  # 593
 GULP_MISSILE_GULPING: HoloPokemonMove.ValueType  # 594
 GULP_MISSILE_GORGING: HoloPokemonMove.ValueType  # 595
+MULTI_ATTACK_FIGHTING: HoloPokemonMove.ValueType  # 598
+MULTI_ATTACK_FLYING: HoloPokemonMove.ValueType  # 599
+MULTI_ATTACK_POISON: HoloPokemonMove.ValueType  # 600
+MULTI_ATTACK_GROUND: HoloPokemonMove.ValueType  # 601
+MULTI_ATTACK_ROCK: HoloPokemonMove.ValueType  # 602
+MULTI_ATTACK_BUG: HoloPokemonMove.ValueType  # 603
+MULTI_ATTACK_GHOST: HoloPokemonMove.ValueType  # 604
+MULTI_ATTACK_STEEL: HoloPokemonMove.ValueType  # 605
+MULTI_ATTACK_FIRE: HoloPokemonMove.ValueType  # 606
+MULTI_ATTACK_WATER: HoloPokemonMove.ValueType  # 607
+MULTI_ATTACK_GRASS: HoloPokemonMove.ValueType  # 608
+MULTI_ATTACK_ELECTRIC: HoloPokemonMove.ValueType  # 609
+MULTI_ATTACK_PSYCHIC: HoloPokemonMove.ValueType  # 610
+MULTI_ATTACK_ICE: HoloPokemonMove.ValueType  # 611
+MULTI_ATTACK_DRAGON: HoloPokemonMove.ValueType  # 612
+MULTI_ATTACK_DARK: HoloPokemonMove.ValueType  # 613
+MULTI_ATTACK_FAIRY: HoloPokemonMove.ValueType  # 614
+KOWTOW_CLEAVE: HoloPokemonMove.ValueType  # 615
+SOAK_FAST: HoloPokemonMove.ValueType  # 616
 Global___HoloPokemonMove: _TypeAlias = HoloPokemonMove  # noqa: Y015
 
 class _HoloPokemonMovementType:
@@ -11163,6 +11434,7 @@ class _InternalPlatformWarningTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWr
     INTERNAL_PLATFORM_WARNING_STRIKE2: _InternalPlatformWarningType.ValueType  # 2
     INTERNAL_PLATFORM_WARNING_STRIKE3: _InternalPlatformWarningType.ValueType  # 3
     INTERNAL_PLATFORM_WARNING_BLOCK: _InternalPlatformWarningType.ValueType  # 4
+    INTERNAL_PLATFORM_WARNING_WAYFARER_CONTRIBUTION_RESTRICTION: _InternalPlatformWarningType.ValueType  # 5
 
 class InternalPlatformWarningType(_InternalPlatformWarningType, metaclass=_InternalPlatformWarningTypeEnumTypeWrapper): ...
 
@@ -11171,6 +11443,7 @@ INTERNAL_PLATFORM_WARNING_STRIKE1: InternalPlatformWarningType.ValueType  # 1
 INTERNAL_PLATFORM_WARNING_STRIKE2: InternalPlatformWarningType.ValueType  # 2
 INTERNAL_PLATFORM_WARNING_STRIKE3: InternalPlatformWarningType.ValueType  # 3
 INTERNAL_PLATFORM_WARNING_BLOCK: InternalPlatformWarningType.ValueType  # 4
+INTERNAL_PLATFORM_WARNING_WAYFARER_CONTRIBUTION_RESTRICTION: InternalPlatformWarningType.ValueType  # 5
 Global___InternalPlatformWarningType: _TypeAlias = InternalPlatformWarningType  # noqa: Y015
 
 class _InternalSocialAction:
@@ -11922,6 +12195,23 @@ class _ItemEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Item.ValueType],
     ITEM_EVENT_TICKET_S25_2026_14_TO_GIFT: _Item.ValueType  # 2304
     ITEM_EVENT_TICKET_S25_2026_15_TO_GIFT: _Item.ValueType  # 2305
     ITEM_EVENT_TICKET_S25_2026_16_TO_GIFT: _Item.ValueType  # 2306
+    ITEM_MEMORY_SHARD_BUG: _Item.ValueType  # 2307
+    ITEM_MEMORY_SHARD_DARK: _Item.ValueType  # 2308
+    ITEM_MEMORY_SHARD_DRAGON: _Item.ValueType  # 2309
+    ITEM_MEMORY_SHARD_ELECTRIC: _Item.ValueType  # 2310
+    ITEM_MEMORY_SHARD_FAIRY: _Item.ValueType  # 2311
+    ITEM_MEMORY_SHARD_FIGHTING: _Item.ValueType  # 2312
+    ITEM_MEMORY_SHARD_FIRE: _Item.ValueType  # 2313
+    ITEM_MEMORY_SHARD_FLYING: _Item.ValueType  # 2314
+    ITEM_MEMORY_SHARD_GHOST: _Item.ValueType  # 2315
+    ITEM_MEMORY_SHARD_GRASS: _Item.ValueType  # 2316
+    ITEM_MEMORY_SHARD_GROUND: _Item.ValueType  # 2317
+    ITEM_MEMORY_SHARD_ICE: _Item.ValueType  # 2318
+    ITEM_MEMORY_SHARD_POISON: _Item.ValueType  # 2319
+    ITEM_MEMORY_SHARD_PSYCHIC: _Item.ValueType  # 2320
+    ITEM_MEMORY_SHARD_ROCK: _Item.ValueType  # 2321
+    ITEM_MEMORY_SHARD_STEEL: _Item.ValueType  # 2322
+    ITEM_MEMORY_SHARD_WATER: _Item.ValueType  # 2323
 
 class Item(_Item, metaclass=_ItemEnumTypeWrapper): ...
 
@@ -12218,6 +12508,23 @@ ITEM_EVENT_TICKET_S25_2026_13_TO_GIFT: Item.ValueType  # 2303
 ITEM_EVENT_TICKET_S25_2026_14_TO_GIFT: Item.ValueType  # 2304
 ITEM_EVENT_TICKET_S25_2026_15_TO_GIFT: Item.ValueType  # 2305
 ITEM_EVENT_TICKET_S25_2026_16_TO_GIFT: Item.ValueType  # 2306
+ITEM_MEMORY_SHARD_BUG: Item.ValueType  # 2307
+ITEM_MEMORY_SHARD_DARK: Item.ValueType  # 2308
+ITEM_MEMORY_SHARD_DRAGON: Item.ValueType  # 2309
+ITEM_MEMORY_SHARD_ELECTRIC: Item.ValueType  # 2310
+ITEM_MEMORY_SHARD_FAIRY: Item.ValueType  # 2311
+ITEM_MEMORY_SHARD_FIGHTING: Item.ValueType  # 2312
+ITEM_MEMORY_SHARD_FIRE: Item.ValueType  # 2313
+ITEM_MEMORY_SHARD_FLYING: Item.ValueType  # 2314
+ITEM_MEMORY_SHARD_GHOST: Item.ValueType  # 2315
+ITEM_MEMORY_SHARD_GRASS: Item.ValueType  # 2316
+ITEM_MEMORY_SHARD_GROUND: Item.ValueType  # 2317
+ITEM_MEMORY_SHARD_ICE: Item.ValueType  # 2318
+ITEM_MEMORY_SHARD_POISON: Item.ValueType  # 2319
+ITEM_MEMORY_SHARD_PSYCHIC: Item.ValueType  # 2320
+ITEM_MEMORY_SHARD_ROCK: Item.ValueType  # 2321
+ITEM_MEMORY_SHARD_STEEL: Item.ValueType  # 2322
+ITEM_MEMORY_SHARD_WATER: Item.ValueType  # 2323
 Global___Item: _TypeAlias = Item  # noqa: Y015
 
 class _ItemUseTelemetryIds:
@@ -12694,6 +13001,15 @@ class _LocationCardEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Location
     LC_2026_LONDON_NO_001: _LocationCard.ValueType  # 422
     LC_SPECIALBACKGROUND_PTR_001: _LocationCard.ValueType  # 423
     LC_SPECIALBACKGROUND_FOL_2026: _LocationCard.ValueType  # 424
+    LC_2026_PARADE: _LocationCard.ValueType  # 425
+    LC_SPECIALBACKGROUND_CHA_2026: _LocationCard.ValueType  # 426
+    LC_2026_LATW_LUNALA: _LocationCard.ValueType  # 427
+    LC_2026_LATW_SOLGALEO: _LocationCard.ValueType  # 428
+    LC_2026_DIADELOSMUERTOS: _LocationCard.ValueType  # 429
+    LC_2027_SUMMER_MELBOURNE: _LocationCard.ValueType  # 430
+    LC_2027_SUMMER_RIODEJANIERO: _LocationCard.ValueType  # 431
+    LC_2027_SUMMER_BUENOSAIRES: _LocationCard.ValueType  # 432
+    LC_2027_SUMMER_SANTIAGO: _LocationCard.ValueType  # 433
 
 class LocationCard(_LocationCard, metaclass=_LocationCardEnumTypeWrapper): ...
 
@@ -13117,6 +13433,15 @@ LC_2026_LOSANGELES_NO_001: LocationCard.ValueType  # 421
 LC_2026_LONDON_NO_001: LocationCard.ValueType  # 422
 LC_SPECIALBACKGROUND_PTR_001: LocationCard.ValueType  # 423
 LC_SPECIALBACKGROUND_FOL_2026: LocationCard.ValueType  # 424
+LC_2026_PARADE: LocationCard.ValueType  # 425
+LC_SPECIALBACKGROUND_CHA_2026: LocationCard.ValueType  # 426
+LC_2026_LATW_LUNALA: LocationCard.ValueType  # 427
+LC_2026_LATW_SOLGALEO: LocationCard.ValueType  # 428
+LC_2026_DIADELOSMUERTOS: LocationCard.ValueType  # 429
+LC_2027_SUMMER_MELBOURNE: LocationCard.ValueType  # 430
+LC_2027_SUMMER_RIODEJANIERO: LocationCard.ValueType  # 431
+LC_2027_SUMMER_BUENOSAIRES: LocationCard.ValueType  # 432
+LC_2027_SUMMER_SANTIAGO: LocationCard.ValueType  # 433
 Global___LocationCard: _TypeAlias = LocationCard  # noqa: Y015
 
 class _LoginActionTelemetryIds:
@@ -13629,8 +13954,10 @@ class _MethodEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Method.ValueTy
     METHOD_ENCOUNTER_STATION_SPAWN: _Method.ValueType  # 2475
     METHOD_GET_NUM_STATION_ASSISTS: _Method.ValueType  # 2476
     METHOD_PT_TWO: _Method.ValueType  # 2501
-    METHOD_PROPOSE_REMOTE_TRADE: _Method.ValueType  # 2600
+    METHOD_PT_FOUR: _Method.ValueType  # 2503
     """METHOD_PT_THREE = 2502;"""
+    METHOD_PT_FIVE: _Method.ValueType  # 2504
+    METHOD_PROPOSE_REMOTE_TRADE: _Method.ValueType  # 2600
     METHOD_CANCEL_REMOTE_TRADE: _Method.ValueType  # 2601
     METHOD_MARK_REMOTE_TRADABLE: _Method.ValueType  # 2602
     METHOD_GET_REMOTE_TRADABLE_FROM_OTHER_PLAYER: _Method.ValueType  # 2603
@@ -13721,6 +14048,11 @@ class _MethodEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Method.ValueTy
     METHOD_GET_RAID_ENCOUNTER_DETAILS: _Method.ValueType  # 3094
     METHOD_ROTATING_SPAWN_ENCOUNTER: _Method.ValueType  # 3095
     METHOD_SPAWN_DEBUG_POKEMON: _Method.ValueType  # 3096
+    METHOD_WORLDWIDE_ROAMING_ENCOUNTER: _Method.ValueType  # 3097
+    METHOD_STATION_ARENA_ROSTER: _Method.ValueType  # 3098
+    METHOD_RECALL_ARENA_ROSTER: _Method.ValueType  # 3099
+    METHOD_GET_PLAYER_ARENA_ROSTER: _Method.ValueType  # 3100
+    METHOD_GET_ARENA_ROSTER_LIST: _Method.ValueType  # 3101
 
 class Method(_Method, metaclass=_MethodEnumTypeWrapper): ...
 
@@ -14080,8 +14412,10 @@ METHOD_COMPLETE_BREAD_BATTLE: Method.ValueType  # 2473
 METHOD_ENCOUNTER_STATION_SPAWN: Method.ValueType  # 2475
 METHOD_GET_NUM_STATION_ASSISTS: Method.ValueType  # 2476
 METHOD_PT_TWO: Method.ValueType  # 2501
-METHOD_PROPOSE_REMOTE_TRADE: Method.ValueType  # 2600
+METHOD_PT_FOUR: Method.ValueType  # 2503
 """METHOD_PT_THREE = 2502;"""
+METHOD_PT_FIVE: Method.ValueType  # 2504
+METHOD_PROPOSE_REMOTE_TRADE: Method.ValueType  # 2600
 METHOD_CANCEL_REMOTE_TRADE: Method.ValueType  # 2601
 METHOD_MARK_REMOTE_TRADABLE: Method.ValueType  # 2602
 METHOD_GET_REMOTE_TRADABLE_FROM_OTHER_PLAYER: Method.ValueType  # 2603
@@ -14170,6 +14504,11 @@ METHOD_GET_RAID_LOBBY_DETAILS: Method.ValueType  # 3093
 METHOD_GET_RAID_ENCOUNTER_DETAILS: Method.ValueType  # 3094
 METHOD_ROTATING_SPAWN_ENCOUNTER: Method.ValueType  # 3095
 METHOD_SPAWN_DEBUG_POKEMON: Method.ValueType  # 3096
+METHOD_WORLDWIDE_ROAMING_ENCOUNTER: Method.ValueType  # 3097
+METHOD_STATION_ARENA_ROSTER: Method.ValueType  # 3098
+METHOD_RECALL_ARENA_ROSTER: Method.ValueType  # 3099
+METHOD_GET_PLAYER_ARENA_ROSTER: Method.ValueType  # 3100
+METHOD_GET_ARENA_ROSTER_LIST: Method.ValueType  # 3101
 Global___Method: _TypeAlias = Method  # noqa: Y015
 
 class _NMAMethod:
@@ -14454,6 +14793,8 @@ class _NotificationCategoryEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_
     NOTIFICATION_CATEGORY_SOFT_SFIDA_READY_FOR_REVIEW: _NotificationCategory.ValueType  # 118
     NOTIFICATION_CATEGORY_SOFT_SFIDA_REMINDER: _NotificationCategory.ValueType  # 119
     NOTIFICATION_CATEGORY_PREMIUM_GIFT_RECEIVED: _NotificationCategory.ValueType  # 123
+    NOTIFICATION_CATEGORY_WEBSTORE_AUTO_REFILL: _NotificationCategory.ValueType  # 124
+    NOTIFICATION_CATEGORY_WEBSTORE_AUTO_REFILL_FAILURE: _NotificationCategory.ValueType  # 125
 
 class NotificationCategory(_NotificationCategory, metaclass=_NotificationCategoryEnumTypeWrapper): ...
 
@@ -14574,6 +14915,8 @@ NOTIFICATION_CATEGORY_SOFT_SFIDA_PAUSED_POKEMON_STORAGE: NotificationCategory.Va
 NOTIFICATION_CATEGORY_SOFT_SFIDA_READY_FOR_REVIEW: NotificationCategory.ValueType  # 118
 NOTIFICATION_CATEGORY_SOFT_SFIDA_REMINDER: NotificationCategory.ValueType  # 119
 NOTIFICATION_CATEGORY_PREMIUM_GIFT_RECEIVED: NotificationCategory.ValueType  # 123
+NOTIFICATION_CATEGORY_WEBSTORE_AUTO_REFILL: NotificationCategory.ValueType  # 124
+NOTIFICATION_CATEGORY_WEBSTORE_AUTO_REFILL_FAILURE: NotificationCategory.ValueType  # 125
 Global___NotificationCategory: _TypeAlias = NotificationCategory  # noqa: Y015
 
 class _NotificationState:
@@ -15157,6 +15500,7 @@ class _PlatformWarningTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_P
     PLATFORM_WARNING_STRIKE2: _PlatformWarningType.ValueType  # 2
     PLATFORM_WARNING_STRIKE3: _PlatformWarningType.ValueType  # 3
     PLATFORM_WARNING_BLOCK: _PlatformWarningType.ValueType  # 4
+    PLATFORM_WARNING_WAYFARER_CONTRIBUTION_RESTRICTION: _PlatformWarningType.ValueType  # 5
 
 class PlatformWarningType(_PlatformWarningType, metaclass=_PlatformWarningTypeEnumTypeWrapper): ...
 
@@ -15165,6 +15509,7 @@ PLATFORM_WARNING_STRIKE1: PlatformWarningType.ValueType  # 1
 PLATFORM_WARNING_STRIKE2: PlatformWarningType.ValueType  # 2
 PLATFORM_WARNING_STRIKE3: PlatformWarningType.ValueType  # 3
 PLATFORM_WARNING_BLOCK: PlatformWarningType.ValueType  # 4
+PLATFORM_WARNING_WAYFARER_CONTRIBUTION_RESTRICTION: PlatformWarningType.ValueType  # 5
 Global___PlatformWarningType: _TypeAlias = PlatformWarningType  # noqa: Y015
 
 class _PlayerAvatarType:
@@ -15202,6 +15547,7 @@ class _PlayerBonusTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Playe
     MAX_MOVE_BONUS: _PlayerBonusType.ValueType  # 9
     MEGA_X_BONUS: _PlayerBonusType.ValueType  # 10
     MEGA_Y_BONUS: _PlayerBonusType.ValueType  # 11
+    MULTI_ATTACK_BONUS: _PlayerBonusType.ValueType  # 12
 
 class PlayerBonusType(_PlayerBonusType, metaclass=_PlayerBonusTypeEnumTypeWrapper): ...
 
@@ -15217,6 +15563,7 @@ DEFENSE_BONUS: PlayerBonusType.ValueType  # 8
 MAX_MOVE_BONUS: PlayerBonusType.ValueType  # 9
 MEGA_X_BONUS: PlayerBonusType.ValueType  # 10
 MEGA_Y_BONUS: PlayerBonusType.ValueType  # 11
+MULTI_ATTACK_BONUS: PlayerBonusType.ValueType  # 12
 Global___PlayerBonusType: _TypeAlias = PlayerBonusType  # noqa: Y015
 
 class _PlayerSubmissionTypeProto:
@@ -16070,6 +16417,7 @@ class _RaidVisualTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_RaidVi
     RAID_VISUAL_TYPE_EXTENDED: _RaidVisualType.ValueType  # 5
     RAID_VISUAL_TYPE_PRIMAL: _RaidVisualType.ValueType  # 6
     RAID_VISUAL_TYPE_SHADOW: _RaidVisualType.ValueType  # 7
+    RAID_VISUAL_TYPE_WORLDWIDE: _RaidVisualType.ValueType  # 8
 
 class RaidVisualType(_RaidVisualType, metaclass=_RaidVisualTypeEnumTypeWrapper): ...
 
@@ -16081,6 +16429,7 @@ RAID_VISUAL_TYPE_LEGENDARY_MEGA: RaidVisualType.ValueType  # 4
 RAID_VISUAL_TYPE_EXTENDED: RaidVisualType.ValueType  # 5
 RAID_VISUAL_TYPE_PRIMAL: RaidVisualType.ValueType  # 6
 RAID_VISUAL_TYPE_SHADOW: RaidVisualType.ValueType  # 7
+RAID_VISUAL_TYPE_WORLDWIDE: RaidVisualType.ValueType  # 8
 Global___RaidVisualType: _TypeAlias = RaidVisualType  # noqa: Y015
 
 class _ReferralRole:
@@ -16607,6 +16956,8 @@ class _RpcNotificationCategoryEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrappe
     SOFT_SFIDA_READY_FOR_REVIEW: _RpcNotificationCategory.ValueType  # 118
     SOFT_SFIDA_REMINDER: _RpcNotificationCategory.ValueType  # 119
     PREMIUM_GIFT_RECEIVED: _RpcNotificationCategory.ValueType  # 123
+    WEBSTORE_AUTO_REFILL: _RpcNotificationCategory.ValueType  # 124
+    WEBSTORE_AUTO_REFILL_FAILURE: _RpcNotificationCategory.ValueType  # 125
 
 class RpcNotificationCategory(_RpcNotificationCategory, metaclass=_RpcNotificationCategoryEnumTypeWrapper): ...
 
@@ -16727,6 +17078,8 @@ SOFT_SFIDA_PAUSED_POKEMON_STORAGE: RpcNotificationCategory.ValueType  # 117
 SOFT_SFIDA_READY_FOR_REVIEW: RpcNotificationCategory.ValueType  # 118
 SOFT_SFIDA_REMINDER: RpcNotificationCategory.ValueType  # 119
 PREMIUM_GIFT_RECEIVED: RpcNotificationCategory.ValueType  # 123
+WEBSTORE_AUTO_REFILL: RpcNotificationCategory.ValueType  # 124
+WEBSTORE_AUTO_REFILL_FAILURE: RpcNotificationCategory.ValueType  # 125
 Global___RpcNotificationCategory: _TypeAlias = RpcNotificationCategory  # noqa: Y015
 
 class _RsvpSelection:
@@ -17005,6 +17358,7 @@ class _ShoppingPageTelemetryIdsEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapp
     SHOPPING_PAGE_TELEMETRY_IDS_CONFIRM_AVATAR_ITEM_COLOR: _ShoppingPageTelemetryIds.ValueType  # 18
     SHOPPING_PAGE_TELEMETRY_IDS_CLICK_IAP_STORE_BANNER: _ShoppingPageTelemetryIds.ValueType  # 19
     SHOPPING_PAGE_TELEMETRY_IDS_AVATAR_APPEARANCE_CHANGED: _ShoppingPageTelemetryIds.ValueType  # 20
+    SHOPPING_PAGE_TELEMETRY_IDS_CLICK_GIFT_BUTTON: _ShoppingPageTelemetryIds.ValueType  # 21
 
 class ShoppingPageTelemetryIds(_ShoppingPageTelemetryIds, metaclass=_ShoppingPageTelemetryIdsEnumTypeWrapper): ...
 
@@ -17029,6 +17383,7 @@ SHOPPING_PAGE_TELEMETRY_IDS_QUIT_AVATAR_ITEM_COLOR: ShoppingPageTelemetryIds.Val
 SHOPPING_PAGE_TELEMETRY_IDS_CONFIRM_AVATAR_ITEM_COLOR: ShoppingPageTelemetryIds.ValueType  # 18
 SHOPPING_PAGE_TELEMETRY_IDS_CLICK_IAP_STORE_BANNER: ShoppingPageTelemetryIds.ValueType  # 19
 SHOPPING_PAGE_TELEMETRY_IDS_AVATAR_APPEARANCE_CHANGED: ShoppingPageTelemetryIds.ValueType  # 20
+SHOPPING_PAGE_TELEMETRY_IDS_CLICK_GIFT_BUTTON: ShoppingPageTelemetryIds.ValueType  # 21
 Global___ShoppingPageTelemetryIds: _TypeAlias = ShoppingPageTelemetryIds  # noqa: Y015
 
 class _ShoppingPageTelemetrySource:
@@ -17587,7 +17942,8 @@ class _TrainerBattleStateEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Tr
     ACTIVE_ENCOUNTER: _TrainerBattleState.ValueType  # 8
     FINISHED_ENCOUNTER: _TrainerBattleState.ValueType  # 9
     EXPIRED: _TrainerBattleState.ValueType  # 10
-    REJOINABLE_QUIT: _TrainerBattleState.ValueType  # 11
+    REATTEMPTABLE_QUIT: _TrainerBattleState.ValueType  # 11
+    LOSS_REWARDED: _TrainerBattleState.ValueType  # 12
 
 class TrainerBattleState(_TrainerBattleState, metaclass=_TrainerBattleStateEnumTypeWrapper): ...
 
@@ -17602,7 +17958,8 @@ REWARDED: TrainerBattleState.ValueType  # 7
 ACTIVE_ENCOUNTER: TrainerBattleState.ValueType  # 8
 FINISHED_ENCOUNTER: TrainerBattleState.ValueType  # 9
 EXPIRED: TrainerBattleState.ValueType  # 10
-REJOINABLE_QUIT: TrainerBattleState.ValueType  # 11
+REATTEMPTABLE_QUIT: TrainerBattleState.ValueType  # 11
+LOSS_REWARDED: TrainerBattleState.ValueType  # 12
 Global___TrainerBattleState: _TypeAlias = TrainerBattleState  # noqa: Y015
 
 class _TutorialCompletion:
@@ -17853,6 +18210,7 @@ class _TutorialCompletionEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Tu
     IBFC_DETAILS_MINIOR_TUTORIAL: _TutorialCompletion.ValueType  # 212
     PREMIUM_GIFTING_PARTY_ACKNOWLEDGEMENT_SHOWN: _TutorialCompletion.ValueType  # 213
     IBFC_DETAILS_WISHIWASHI_TUTORIAL: _TutorialCompletion.ValueType  # 214
+    WORLDWIDE_RAID_TUTORIAL: _TutorialCompletion.ValueType  # 215
 
 class TutorialCompletion(_TutorialCompletion, metaclass=_TutorialCompletionEnumTypeWrapper): ...
 
@@ -18070,6 +18428,7 @@ PREMIUM_GIFTING_ACKNOWLEDGEMENT_SHOWN: TutorialCompletion.ValueType  # 211
 IBFC_DETAILS_MINIOR_TUTORIAL: TutorialCompletion.ValueType  # 212
 PREMIUM_GIFTING_PARTY_ACKNOWLEDGEMENT_SHOWN: TutorialCompletion.ValueType  # 213
 IBFC_DETAILS_WISHIWASHI_TUTORIAL: TutorialCompletion.ValueType  # 214
+WORLDWIDE_RAID_TUTORIAL: TutorialCompletion.ValueType  # 215
 Global___TutorialCompletion: _TypeAlias = TutorialCompletion  # noqa: Y015
 
 class _TweenAction:
@@ -18208,6 +18567,33 @@ REFRESHED_NAME_SUGGESTIONS: UsernameSuggestionTelemetryId.ValueType  # 1
 TAPPED_SUGGESTED_NAME: UsernameSuggestionTelemetryId.ValueType  # 2
 USED_SUGGESTED_NAME: UsernameSuggestionTelemetryId.ValueType  # 3
 Global___UsernameSuggestionTelemetryId: _TypeAlias = UsernameSuggestionTelemetryId  # noqa: Y015
+
+class _VNextBattleType:
+    ValueType = _typing.NewType("ValueType", _builtins.int)
+    V: _TypeAlias = ValueType  # noqa: Y015
+
+class _VNextBattleTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_VNextBattleType.ValueType], _builtins.type):
+    DESCRIPTOR: _descriptor.EnumDescriptor
+    BATTLE_TYPE_UNSET: _VNextBattleType.ValueType  # 0
+    BATTLE_TYPE_RAID: _VNextBattleType.ValueType  # 1
+    BATTLE_TYPE_ARENA: _VNextBattleType.ValueType  # 2
+    BATTLE_TYPE_PVP: _VNextBattleType.ValueType  # 3
+    BATTLE_TYPE_DYNAMAX: _VNextBattleType.ValueType  # 4
+    BATTLE_TYPE_GIGANTAMAX: _VNextBattleType.ValueType  # 5
+    BATTLE_TYPE_TGR: _VNextBattleType.ValueType  # 6
+    BATTLE_TYPE_TEAM_LEADER: _VNextBattleType.ValueType  # 7
+
+class VNextBattleType(_VNextBattleType, metaclass=_VNextBattleTypeEnumTypeWrapper): ...
+
+BATTLE_TYPE_UNSET: VNextBattleType.ValueType  # 0
+BATTLE_TYPE_RAID: VNextBattleType.ValueType  # 1
+BATTLE_TYPE_ARENA: VNextBattleType.ValueType  # 2
+BATTLE_TYPE_PVP: VNextBattleType.ValueType  # 3
+BATTLE_TYPE_DYNAMAX: VNextBattleType.ValueType  # 4
+BATTLE_TYPE_GIGANTAMAX: VNextBattleType.ValueType  # 5
+BATTLE_TYPE_TGR: VNextBattleType.ValueType  # 6
+BATTLE_TYPE_TEAM_LEADER: VNextBattleType.ValueType  # 7
+Global___VNextBattleType: _TypeAlias = VNextBattleType  # noqa: Y015
 
 class _VivillonRegion:
     ValueType = _typing.NewType("ValueType", _builtins.int)
@@ -22461,6 +22847,8 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         REQUEST_TYPE_METHOD_ENCOUNTER_STATION_SPAWN: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 2475
         REQUEST_TYPE_METHOD_GET_NUM_STATION_ASSISTS: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 2476
         REQUEST_TYPE_METHOD_PT_TWO: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 2501
+        REQUEST_TYPE_METHOD_PT_FOUR: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 2503
+        REQUEST_TYPE_METHOD_PT_FIVE: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 2504
         REQUEST_TYPE_METHOD_PROPOSE_REMOTE_TRADE: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 2600
         REQUEST_TYPE_METHOD_CANCEL_REMOTE_TRADE: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 2601
         REQUEST_TYPE_METHOD_MARK_REMOTE_TRADABLE: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 2602
@@ -22550,6 +22938,11 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         REQUEST_TYPE_METHOD_GET_RAID_ENCOUNTER_DETAILS: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 3094
         REQUEST_TYPE_METHOD_ROTATING_SPAWN_ENCOUNTER: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 3095
         REQUEST_TYPE_METHOD_SPAWN_DEBUG_POKEMON: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 3096
+        REQUEST_TYPE_METHOD_WORLDWIDE_ROAMING_ENCOUNTER: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 3097
+        REQUEST_TYPE_METHOD_STATION_ARENA_ROSTER: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 3098
+        REQUEST_TYPE_METHOD_RECALL_ARENA_ROSTER: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 3099
+        REQUEST_TYPE_METHOD_GET_PLAYER_ARENA_ROSTER: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 3100
+        REQUEST_TYPE_METHOD_GET_ARENA_ROSTER_LIST: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 3101
         REQUEST_TYPE_PLATFORM_REGISTER_PUSH_NOTIFICATION: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 5000
         REQUEST_TYPE_PLATFORM_UNREGISTER_PUSH_NOTIFICATION: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 5001
         REQUEST_TYPE_PLATFORM_UPDATE_NOTIFICATION_STATUS: AllTypesAndMessagesResponsesProto._AllResquestTypesProto.ValueType  # 5002
@@ -23152,6 +23545,8 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
     REQUEST_TYPE_METHOD_ENCOUNTER_STATION_SPAWN: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 2475
     REQUEST_TYPE_METHOD_GET_NUM_STATION_ASSISTS: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 2476
     REQUEST_TYPE_METHOD_PT_TWO: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 2501
+    REQUEST_TYPE_METHOD_PT_FOUR: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 2503
+    REQUEST_TYPE_METHOD_PT_FIVE: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 2504
     REQUEST_TYPE_METHOD_PROPOSE_REMOTE_TRADE: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 2600
     REQUEST_TYPE_METHOD_CANCEL_REMOTE_TRADE: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 2601
     REQUEST_TYPE_METHOD_MARK_REMOTE_TRADABLE: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 2602
@@ -23241,6 +23636,11 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
     REQUEST_TYPE_METHOD_GET_RAID_ENCOUNTER_DETAILS: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 3094
     REQUEST_TYPE_METHOD_ROTATING_SPAWN_ENCOUNTER: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 3095
     REQUEST_TYPE_METHOD_SPAWN_DEBUG_POKEMON: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 3096
+    REQUEST_TYPE_METHOD_WORLDWIDE_ROAMING_ENCOUNTER: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 3097
+    REQUEST_TYPE_METHOD_STATION_ARENA_ROSTER: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 3098
+    REQUEST_TYPE_METHOD_RECALL_ARENA_ROSTER: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 3099
+    REQUEST_TYPE_METHOD_GET_PLAYER_ARENA_ROSTER: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 3100
+    REQUEST_TYPE_METHOD_GET_ARENA_ROSTER_LIST: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 3101
     REQUEST_TYPE_PLATFORM_REGISTER_PUSH_NOTIFICATION: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 5000
     REQUEST_TYPE_PLATFORM_UNREGISTER_PUSH_NOTIFICATION: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 5001
     REQUEST_TYPE_PLATFORM_UPDATE_NOTIFICATION_STATUS: AllTypesAndMessagesResponsesProto.AllResquestTypesProto.ValueType  # 5002
@@ -23832,6 +24232,8 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         COMPLETE_BREAD_BATTLE_PROTO_2473_FIELD_NUMBER: _builtins.int
         ENCOUNTER_STATION_SPAWN_PROTO_2475_FIELD_NUMBER: _builtins.int
         GET_NUM_STATION_ASSISTS_PROTO_2476_FIELD_NUMBER: _builtins.int
+        PT_FOURPROTO_2503_FIELD_NUMBER: _builtins.int
+        PT_FIVEPROTO_2504_FIELD_NUMBER: _builtins.int
         PROPOSE_REMOTE_TRADEPROTO_2600_FIELD_NUMBER: _builtins.int
         CANCEL_REMOTE_TRADE_PROTO_2601_FIELD_NUMBER: _builtins.int
         MARK_REMOTE_TRADABLE_PROTO_2602_FIELD_NUMBER: _builtins.int
@@ -23918,6 +24320,10 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         GET_RAID_ENCOUNTER_DETAILS_PROTO_3094_FIELD_NUMBER: _builtins.int
         ROTATING_SPAWN_ENCOUNTER_PROTO_3095_FIELD_NUMBER: _builtins.int
         SPAWN_DEBUG_POKEMON_PROTO_3096_FIELD_NUMBER: _builtins.int
+        WORLDWIDE_ROAMING_ENCOUNTER_PROTO_3097_FIELD_NUMBER: _builtins.int
+        STATION_ARENA_ROSTER_PROTO_3098_FIELD_NUMBER: _builtins.int
+        RECALL_ARENAROSTER_PROTO_3099_FIELD_NUMBER: _builtins.int
+        GET_PLAYER_ARENA_ROSTER_PROTO_3100_FIELD_NUMBER: _builtins.int
         PUSH_NOTIFICATION_REGISTRYPROTO_5000_FIELD_NUMBER: _builtins.int
         UPDATE_NOTIFICATION_PROTO_5002_FIELD_NUMBER: _builtins.int
         DOWNLOAD_GM_TEMPLATES_REQUEST_PROTO_5004_FIELD_NUMBER: _builtins.int
@@ -24017,6 +24423,7 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         GET_OUTSTANDING_WARNINGS_REQUEST_PROTO_200000_FIELD_NUMBER: _builtins.int
         ACKNOWLEDGE_WARNINGS_REQUEST_PROTO_200001_FIELD_NUMBER: _builtins.int
         REGISTER_BACKGROUND_DEVICE_ACTION_PROTO_230000_FIELD_NUMBER: _builtins.int
+        GET_BACKGROUND_MODE_SETTINGS_PROTO_230001_FIELD_NUMBER: _builtins.int
         GET_ADVENTURE_SYNC_PROGRESS_PROTO_230002_FIELD_NUMBER: _builtins.int
         REGISTER_DEVICE_ACTION_PROTO_250100_FIELD_NUMBER: _builtins.int
         LIST_PLAYER_DEVICES_REQUEST_PROTO_250101_FIELD_NUMBER: _builtins.int
@@ -24762,6 +25169,10 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         @_builtins.property
         def get_num_station_assists_proto_2476(self) -> Global___GetNumStationAssistsProto: ...
         @_builtins.property
+        def pt_fourproto_2503(self) -> Global___PtFourProto: ...
+        @_builtins.property
+        def pt_fiveproto_2504(self) -> Global___PtFiveProto: ...
+        @_builtins.property
         def propose_remote_tradeproto_2600(self) -> Global___ProposeRemoteTradeProto: ...
         @_builtins.property
         def cancel_remote_trade_proto_2601(self) -> Global___CancelRemoteTradeProto: ...
@@ -24933,6 +25344,14 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         def rotating_spawn_encounter_proto_3095(self) -> Global___RotatingSpawnEncounterProto: ...
         @_builtins.property
         def spawn_debug_pokemon_proto_3096(self) -> Global___SpawnDebugPokemonProto: ...
+        @_builtins.property
+        def worldwide_roaming_encounter_proto_3097(self) -> Global___WorldwideRoamingEncounterProto: ...
+        @_builtins.property
+        def station_arena_roster_proto_3098(self) -> Global___StationArenaRosterProto: ...
+        @_builtins.property
+        def recall_arenaroster_proto_3099(self) -> Global___RecallArenaRosterProto: ...
+        @_builtins.property
+        def get_player_arena_roster_proto_3100(self) -> Global___GetPlayerArenaRosterProto: ...
         @_builtins.property
         def push_notification_registryproto_5000(self) -> Global___PushNotificationRegistryProto: ...
         @_builtins.property
@@ -25131,6 +25550,8 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         def acknowledge_warnings_request_proto_200001(self) -> Global___AcknowledgeWarningsRequestProto: ...
         @_builtins.property
         def register_background_device_action_proto_230000(self) -> Global___RegisterBackgroundDeviceActionProto: ...
+        @_builtins.property
+        def get_background_mode_settings_proto_230001(self) -> Global___GetBackgroundModeSettingsProto: ...
         @_builtins.property
         def get_adventure_sync_progress_proto_230002(self) -> Global___GetAdventureSyncProgressProto: ...
         @_builtins.property
@@ -25596,6 +26017,8 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
             complete_bread_battle_proto_2473: Global___CompleteBreadBattleProto | None = ...,
             encounter_station_spawn_proto_2475: Global___EncounterStationSpawnProto | None = ...,
             get_num_station_assists_proto_2476: Global___GetNumStationAssistsProto | None = ...,
+            pt_fourproto_2503: Global___PtFourProto | None = ...,
+            pt_fiveproto_2504: Global___PtFiveProto | None = ...,
             propose_remote_tradeproto_2600: Global___ProposeRemoteTradeProto | None = ...,
             cancel_remote_trade_proto_2601: Global___CancelRemoteTradeProto | None = ...,
             mark_remote_tradable_proto_2602: Global___MarkRemoteTradableProto | None = ...,
@@ -25682,6 +26105,10 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
             get_raid_encounter_details_proto_3094: Global___GetRaidEncounterDetailsProto | None = ...,
             rotating_spawn_encounter_proto_3095: Global___RotatingSpawnEncounterProto | None = ...,
             spawn_debug_pokemon_proto_3096: Global___SpawnDebugPokemonProto | None = ...,
+            worldwide_roaming_encounter_proto_3097: Global___WorldwideRoamingEncounterProto | None = ...,
+            station_arena_roster_proto_3098: Global___StationArenaRosterProto | None = ...,
+            recall_arenaroster_proto_3099: Global___RecallArenaRosterProto | None = ...,
+            get_player_arena_roster_proto_3100: Global___GetPlayerArenaRosterProto | None = ...,
             push_notification_registryproto_5000: Global___PushNotificationRegistryProto | None = ...,
             update_notification_proto_5002: Global___UpdateNotificationProto | None = ...,
             download_gm_templates_request_proto_5004: Global___DownloadGmTemplatesRequestProto | None = ...,
@@ -25781,6 +26208,7 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
             get_outstanding_warnings_request_proto_200000: Global___GetOutstandingWarningsRequestProto | None = ...,
             acknowledge_warnings_request_proto_200001: Global___AcknowledgeWarningsRequestProto | None = ...,
             register_background_device_action_proto_230000: Global___RegisterBackgroundDeviceActionProto | None = ...,
+            get_background_mode_settings_proto_230001: Global___GetBackgroundModeSettingsProto | None = ...,
             get_adventure_sync_progress_proto_230002: Global___GetAdventureSyncProgressProto | None = ...,
             register_device_action_proto_250100: Global___RegisterDeviceActionProto | None = ...,
             list_player_devices_request_proto_250101: Global___ListPlayerDevicesRequestProto | None = ...,
@@ -25842,9 +26270,9 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
             update_adventure_sync_fitness_request_proto_640004: Global___UpdateAdventureSyncFitnessRequestProto | None = ...,
             get_adventure_sync_fitness_report_request_proto_640005: Global___GetAdventureSyncFitnessReportRequestProto | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["accept_combat_challenge_proto_995", b"accept_combat_challenge_proto_995", "acknowledge_punishment_proto_10", b"acknowledge_punishment_proto_10", "acknowledge_view_latest_incense_recap_proto_2003", b"acknowledge_view_latest_incense_recap_proto_2003", "acknowledge_warnings_request_proto_200001", b"acknowledge_warnings_request_proto_200001", "acknowledge_warnings_request_proto_5040", b"acknowledge_warnings_request_proto_5040", "activate_vs_seeker_proto_1308", b"activate_vs_seeker_proto_1308", "add_fort_modifier_proto_144", b"add_fort_modifier_proto_144", "add_loginaction_proto_5008", b"add_loginaction_proto_5008", "add_ptc_loginaction_proto_3002", b"add_ptc_loginaction_proto_3002", "add_referrer_proto_1801", b"add_referrer_proto_1801", "age_confirmation_proto_3052", b"age_confirmation_proto_3052", "appeal_route_proto_1425", b"appeal_route_proto_1425", "asset_digest_request_proto_300", b"asset_digest_request_proto_300", "asset_version_proto_302", b"asset_version_proto_302", "attack_raid_battle_proto_166", b"attack_raid_battle_proto_166", "attracted_pokemon_encounter_proto_1417", b"attracted_pokemon_encounter_proto_1417", "auth_register_background_deviceaction_proto_5028", b"auth_register_background_deviceaction_proto_5028", "award_free_raid_ticket_proto_815", b"award_free_raid_ticket_proto_815", "badge_reward_encounter_request_proto_2360", b"badge_reward_encounter_request_proto_2360", "beluga_transaction_complete_proto_820", b"beluga_transaction_complete_proto_820", "beluga_transaction_start_proto_819", b"beluga_transaction_start_proto_819", "boot_raid_proto_2004", b"boot_raid_proto_2004", "buddy_feeding_proto_1352", b"buddy_feeding_proto_1352", "buddy_map_proto_1350", b"buddy_map_proto_1350", "buddy_petting_proto_1354", b"buddy_petting_proto_1354", "buddy_stats_proto_1351", b"buddy_stats_proto_1351", "butterfly_collector_reward_encounter_proto_request_1724", b"butterfly_collector_reward_encounter_proto_request_1724", "can_report_route_proto_1418", b"can_report_route_proto_1418", "cancel_event_rsvp_proto_3033", b"cancel_event_rsvp_proto_3033", "cancel_matchmaking_proto_1301", b"cancel_matchmaking_proto_1301", "cancel_party_invite_proto_2312", b"cancel_party_invite_proto_2312", "cancel_remote_trade_proto_2601", b"cancel_remote_trade_proto_2601", "cancel_route_proto_1410", b"cancel_route_proto_1410", "cancel_trading_proto_973", b"cancel_trading_proto_973", "cancelcombatchallenge_proto_997", b"cancelcombatchallenge_proto_997", "canclaim_ptc_reward_action_proto_3004", b"canclaim_ptc_reward_action_proto_3004", "catch_pokemon_proto_103", b"catch_pokemon_proto_103", "change_pokemon_form_proto_1722", b"change_pokemon_form_proto_1722", "change_stampcollection_player_data_proto_1905", b"change_stampcollection_player_data_proto_1905", "change_stat_increase_goal_proto_3053", b"change_stat_increase_goal_proto_3053", "change_team_proto_1106", b"change_team_proto_1106", "check_awarded_badges_proto_129", b"check_awarded_badges_proto_129", "check_gifting_eligibility_proto_2000", b"check_gifting_eligibility_proto_2000", "check_photobomb_proto_1101", b"check_photobomb_proto_1101", "check_pokemon_size_leaderboard_eligibility_proto_2100", b"check_pokemon_size_leaderboard_eligibility_proto_2100", "check_send_gift_proto_956", b"check_send_gift_proto_956", "check_stamp_giftability_proto_1906", b"check_stamp_giftability_proto_1906", "checkchallenge_proto_600", b"checkchallenge_proto_600", "checkcontest_eligibility_proto_2150", b"checkcontest_eligibility_proto_2150", "choose_global_ticketed_event_variant_proto_1723", b"choose_global_ticketed_event_variant_proto_1723", "claim_event_pass_rewards_request_proto_3034", b"claim_event_pass_rewards_request_proto_3034", "claim_event_pass_rewards_request_proto_3035", b"claim_event_pass_rewards_request_proto_3035", "claim_ptc_linking_reward_proto_3003", b"claim_ptc_linking_reward_proto_3003", "claim_stampcollection_reward_proto_1904", b"claim_stampcollection_reward_proto_1904", "claim_vs_seeker_rewards_proto_1306", b"claim_vs_seeker_rewards_proto_1306", "claimcodename_request_proto_403", b"claimcodename_request_proto_403", "claimcontests_rewards_proto_2107", b"claimcontests_rewards_proto_2107", "client_telemetry_batch_proto_5018", b"client_telemetry_batch_proto_5018", "client_telemetry_settings_request_proto_5026", b"client_telemetry_settings_request_proto_5026", "client_telemetry_settings_request_proto_610001", b"client_telemetry_settings_request_proto_610001", "collect_daily_bonus_proto_138", b"collect_daily_bonus_proto_138", "combat_friend_request_proto_1006", b"combat_friend_request_proto_1006", "combat_sync_server_offset_proto_1917", b"combat_sync_server_offset_proto_1917", "complete_all_quest_proto_3063", b"complete_all_quest_proto_3063", "complete_bread_battle_proto_2473", b"complete_bread_battle_proto_2473", "complete_invasion_dialogue_proto_1201", b"complete_invasion_dialogue_proto_1201", "complete_milestone_proto_1806", b"complete_milestone_proto_1806", "complete_party_quest_proto_2309", b"complete_party_quest_proto_2309", "complete_pvp_battle_proto_3072", b"complete_pvp_battle_proto_3072", "complete_quest_proto_902", b"complete_quest_proto_902", "complete_quest_stampcard_proto_905", b"complete_quest_stampcard_proto_905", "complete_raid_battle_proto_3010", b"complete_raid_battle_proto_3010", "complete_snapshot_session_proto_1110", b"complete_snapshot_session_proto_1110", "complete_team_leader_battle_proto_3060", b"complete_team_leader_battle_proto_3060", "complete_tgr_battle_proto_3058", b"complete_tgr_battle_proto_3058", "complete_visit_page_quest_proto_3030", b"complete_visit_page_quest_proto_3030", "complete_vs_seeker_and_restartcharging_proto_1303", b"complete_vs_seeker_and_restartcharging_proto_1303", "complete_wild_snapshot_session_proto_1111", b"complete_wild_snapshot_session_proto_1111", "completecompetitive_season_proto_1305", b"completecompetitive_season_proto_1305", "confirm_photobomb_proto_1102", b"confirm_photobomb_proto_1102", "confirm_trading_proto_972", b"confirm_trading_proto_972", "consume_party_items_proto_3006", b"consume_party_items_proto_3006", "consume_stickers_proto_3009", b"consume_stickers_proto_3009", "contribute_party_item_proto_3005", b"contribute_party_item_proto_3005", "convertcandy_to_xlcandy_proto_171", b"convertcandy_to_xlcandy_proto_171", "create_buddy_multiplayer_session_proto_1456", b"create_buddy_multiplayer_session_proto_1456", "create_bug_report_proto_3088", b"create_bug_report_proto_3088", "create_event_rsvp_proto_3032", b"create_event_rsvp_proto_3032", "create_party_proto_2300", b"create_party_proto_2300", "create_pokemon_tag_proto_1717", b"create_pokemon_tag_proto_1717", "create_postcard_proto_1910", b"create_postcard_proto_1910", "create_route_draft_proto_1413", b"create_route_draft_proto_1413", "create_route_pin_proto_1726", b"create_route_pin_proto_1726", "create_route_shortcode_proto_1428", b"create_route_shortcode_proto_1428", "createcombatchallenge_proto_992", b"createcombatchallenge_proto_992", "daily_bonus_spawn_encounter_proto_3067", b"daily_bonus_spawn_encounter_proto_3067", "daily_encounter_proto_1602", b"daily_encounter_proto_1602", "day_night_poi_encounter_proto_3077", b"day_night_poi_encounter_proto_3077", "debug_egg_statistics_proto_3083", b"debug_egg_statistics_proto_3083", "debug_encounter_statistics_proto_3061", b"debug_encounter_statistics_proto_3061", "debug_pokemon_encounter_proto_3086", b"debug_pokemon_encounter_proto_3086", "debug_resetdaily_mp_progress_proto_2471", b"debug_resetdaily_mp_progress_proto_2471", "debug_test_setup_proto_3085", b"debug_test_setup_proto_3085", "decline_combat_challenge_proto_996", b"decline_combat_challenge_proto_996", "delete_gift_from_inventory_proto_958", b"delete_gift_from_inventory_proto_958", "delete_gift_proto_953", b"delete_gift_proto_953", "delete_pokemon_tag_proto_1718", b"delete_pokemon_tag_proto_1718", "delete_postcards_proto_1909", b"delete_postcards_proto_1909", "delete_routedraft_proto_1414", b"delete_routedraft_proto_1414", "dequeue_questdialogue_proto_909", b"dequeue_questdialogue_proto_909", "disk_encounter_proto_145", b"disk_encounter_proto_145", "download_gm_templates_request_proto_5004", b"download_gm_templates_request_proto_5004", "download_settings_action_proto_5", b"download_settings_action_proto_5", "download_url_request_proto_301", b"download_url_request_proto_301", "echo_proto_666", b"echo_proto_666", "edit_pokemon_tag_proto_1719", b"edit_pokemon_tag_proto_1719", "enable_campfire_for_referee_proto_6001", b"enable_campfire_for_referee_proto_6001", "encounter_photobomb_proto_1104", b"encounter_photobomb_proto_1104", "encounter_pokestopencounter_proto_2006", b"encounter_pokestopencounter_proto_2006", "encounter_proto_102", b"encounter_proto_102", "encounter_station_spawn_proto_2475", b"encounter_station_spawn_proto_2475", "encounter_tutorial_complete_proto_127", b"encounter_tutorial_complete_proto_127", "end_pokemon_training_proto_3054", b"end_pokemon_training_proto_3054", "enhance_bread_move_proto_2459", b"enhance_bread_move_proto_2459", "evolve_pokemon_proto_125", b"evolve_pokemon_proto_125", "favorite_route_proto_1427", b"favorite_route_proto_1427", "fetch_all_news_proto_816", b"fetch_all_news_proto_816", "fitness_update_proto_5024", b"fitness_update_proto_5024", "fitness_update_proto_640000", b"fitness_update_proto_640000", "flee_battle_encounter_proto_3084", b"flee_battle_encounter_proto_3084", "fort_deploy_proto_110", b"fort_deploy_proto_110", "fort_details_proto_104", b"fort_details_proto_104", "fort_recall_proto_111", b"fort_recall_proto_111", "fort_search_proto_101", b"fort_search_proto_101", "fuse_pokemon_request_proto_3017", b"fuse_pokemon_request_proto_3017", "generate_combat_challenge_id_proto_991", b"generate_combat_challenge_id_proto_991", "generategmap_signed_url_proto_5035", b"generategmap_signed_url_proto_5035", "geofence_update_proto_360000", b"geofence_update_proto_360000", "geofence_update_proto_5033", b"geofence_update_proto_5033", "get_action_log_request_801", b"get_action_log_request_801", "get_additional_pokemon_details_proto_1725", b"get_additional_pokemon_details_proto_1725", "get_adventure_sync_fitness_report_request_proto_640005", b"get_adventure_sync_fitness_report_request_proto_640005", "get_adventure_sync_progress_proto_230002", b"get_adventure_sync_progress_proto_230002", "get_adventure_sync_settings_request_proto_5046", b"get_adventure_sync_settings_request_proto_5046", "get_adventure_sync_settings_request_proto_640002", b"get_adventure_sync_settings_request_proto_640002", "get_app_request_token_redirect_u_r_l_platform_request_proto_600007", b"get_app_request_token_redirect_u_r_l_platform_request_proto_600007", "get_available_submissions_proto_5014", b"get_available_submissions_proto_5014", "get_battle_rejoin_status_proto_3062", b"get_battle_rejoin_status_proto_3062", "get_bonus_attracted_pokemon_proto_2350", b"get_bonus_attracted_pokemon_proto_2350", "get_bonuses_proto_2352", b"get_bonuses_proto_2352", "get_bread_lobby_details_proto_2457", b"get_bread_lobby_details_proto_2457", "get_buddy_history_proto_1355", b"get_buddy_history_proto_1355", "get_buddy_walked_proto_153", b"get_buddy_walked_proto_153", "get_change_pokemon_form_preview_request_proto_3021", b"get_change_pokemon_form_preview_request_proto_3021", "get_combat_challenge_proto_994", b"get_combat_challenge_proto_994", "get_combat_player_profile_proto_990", b"get_combat_player_profile_proto_990", "get_combat_results_proto_1003", b"get_combat_results_proto_1003", "get_contest_data_proto_2105", b"get_contest_data_proto_2105", "get_contest_entry_proto_2154", b"get_contest_entry_proto_2154", "get_contest_friend_entry_proto_2153", b"get_contest_friend_entry_proto_2153", "get_contests_unclaimed_rewards_proto_2106", b"get_contests_unclaimed_rewards_proto_2106", "get_daily_bonus_spawn_proto_3066", b"get_daily_bonus_spawn_proto_3066", "get_daily_encounter_proto_1601", b"get_daily_encounter_proto_1601", "get_eligible_combat_leagues_proto_2009", b"get_eligible_combat_leagues_proto_2009", "get_entered_contest_proto_2108", b"get_entered_contest_proto_2108", "get_event_rsvp_count_proto_3036", b"get_event_rsvp_count_proto_3036", "get_event_rsvps_proto_3031", b"get_event_rsvps_proto_3031", "get_fitness_report_proto_5025", b"get_fitness_report_proto_5025", "get_fitness_report_proto_640001", b"get_fitness_report_proto_640001", "get_fitness_rewards_proto_980", b"get_fitness_rewards_proto_980", "get_friendship_rewards_proto_955", b"get_friendship_rewards_proto_955", "get_hatched_eggs_proto_126", b"get_hatched_eggs_proto_126", "get_holoholo_inventory_proto_4", b"get_holoholo_inventory_proto_4", "get_inbox_proto_10105", b"get_inbox_proto_10105", "get_inbox_proto_809", b"get_inbox_proto_809", "get_incense_pokemon_proto_142", b"get_incense_pokemon_proto_142", "get_incense_recap_proto_2002", b"get_incense_recap_proto_2002", "get_incomplete_battles_proto_3092", b"get_incomplete_battles_proto_3092", "get_inventory_proto_5005", b"get_inventory_proto_5005", "get_iris_social_scene_proto_3019", b"get_iris_social_scene_proto_3019", "get_local_time_proto_12", b"get_local_time_proto_12", "get_map_forts_proto_1401", b"get_map_forts_proto_1401", "get_map_objects_detail_for_campfire_proto_6013", b"get_map_objects_detail_for_campfire_proto_6013", "get_map_objects_for_campfire_proto_6012", b"get_map_objects_for_campfire_proto_6012", "get_map_objects_proto_106", b"get_map_objects_proto_106", "get_matchmaking_status_proto_1302", b"get_matchmaking_status_proto_1302", "get_mega_level_up_preview_proto_3080", b"get_mega_level_up_preview_proto_3080", "get_memento_list_proto_1913", b"get_memento_list_proto_1913", "get_milestones_preview_proto_1805", b"get_milestones_preview_proto_1805", "get_milestones_proto_1803", b"get_milestones_proto_1803", "get_mp_summary_proto_2467", b"get_mp_summary_proto_2467", "get_new_quests_proto_900", b"get_new_quests_proto_900", "get_nintendo_account_proto_1710", b"get_nintendo_account_proto_1710", "get_nintendo_o_auth2_url_proto_1712", b"get_nintendo_o_auth2_url_proto_1712", "get_non_remote_tradable_pokemon_proto_2604", b"get_non_remote_tradable_pokemon_proto_2604", "get_npc_combat_rewards_proto_1005", b"get_npc_combat_rewards_proto_1005", "get_num_pokemon_in_iris_social_scene_proto_6005", b"get_num_pokemon_in_iris_social_scene_proto_6005", "get_num_station_assists_proto_2476", b"get_num_station_assists_proto_2476", "get_outstanding_warnings_request_proto_200000", b"get_outstanding_warnings_request_proto_200000", "get_outstanding_warnings_request_proto_5039", b"get_outstanding_warnings_request_proto_5039", "get_party_proto_2304", b"get_party_proto_2304", "get_pending_remote_trade_proto_2605", b"get_pending_remote_trade_proto_2605", "get_photobomb_proto_1103", b"get_photobomb_proto_1103", "get_player_day_proto_9", b"get_player_day_proto_9", "get_player_pokemon_field_book_proto_3065", b"get_player_pokemon_field_book_proto_3065", "get_player_proto_2", b"get_player_proto_2", "get_player_raid_eligibility_proto_6003", b"get_player_raid_eligibility_proto_6003", "get_player_stamp_collections_proto_1901", b"get_player_stamp_collections_proto_1901", "get_player_status_proxy_proto_177", b"get_player_status_proxy_proto_177", "get_playergps_bookmarks_proto_22", b"get_playergps_bookmarks_proto_22", "get_pokemon_remote_trading_details_proto_2607", b"get_pokemon_remote_trading_details_proto_2607", "get_pokemon_size_leaderboard_entry_proto_2104", b"get_pokemon_size_leaderboard_entry_proto_2104", "get_pokemon_size_leaderboard_friend_entry_proto_2109", b"get_pokemon_size_leaderboard_friend_entry_proto_2109", "get_pokemon_tags_proto_1721", b"get_pokemon_tags_proto_1721", "get_pokemon_trading_cost_proto_2608", b"get_pokemon_trading_cost_proto_2608", "get_pokestop_encounter_proto_2005", b"get_pokestop_encounter_proto_2005", "get_published_routes_proto_1403", b"get_published_routes_proto_1403", "get_quest_details_proto_901", b"get_quest_details_proto_901", "get_quest_ui_proto_2008", b"get_quest_ui_proto_2008", "get_raid_details_proto_163", b"get_raid_details_proto_163", "get_raid_encounter_details_proto_3094", b"get_raid_encounter_details_proto_3094", "get_raid_lobby_counter_proto_2011", b"get_raid_lobby_counter_proto_2011", "get_raid_lobby_details_proto_3093", b"get_raid_lobby_details_proto_3093", "get_referral_code_proto_1800", b"get_referral_code_proto_1800", "get_remote_config_versions_proto_7", b"get_remote_config_versions_proto_7", "get_remote_tradable_pokemon_from_other_player_proto_2603", b"get_remote_tradable_pokemon_from_other_player_proto_2603", "get_reward_tiers_request_proto_310300", b"get_reward_tiers_request_proto_310300", "get_rocket_balloon_proto_1206", b"get_rocket_balloon_proto_1206", "get_route_by_short_code_proto_1429", b"get_route_by_short_code_proto_1429", "get_route_creations_proto_1424", b"get_route_creations_proto_1424", "get_route_draft_proto_1426", b"get_route_draft_proto_1426", "get_routes_proto_1405", b"get_routes_proto_1405", "get_save_for_later_entries_proto_2466", b"get_save_for_later_entries_proto_2466", "get_server_time_proto_11", b"get_server_time_proto_11", "get_simple_raid_details_proto_3091", b"get_simple_raid_details_proto_3091", "get_station_info_proto_3051", b"get_station_info_proto_3051", "get_stationed_pokemon_details_proto_2462", b"get_stationed_pokemon_details_proto_2462", "get_suggested_players_social_proto_3055", b"get_suggested_players_social_proto_3055", "get_supply_balloon_proto_3068", b"get_supply_balloon_proto_3068", "get_survey_eligibility_proto_3025", b"get_survey_eligibility_proto_3025", "get_time_travel_information_proto_3076", b"get_time_travel_information_proto_3076", "get_timedgroup_challenge_proto_1700", b"get_timedgroup_challenge_proto_1700", "get_trading_proto_974", b"get_trading_proto_974", "get_unfuse_pokemon_preview_request_proto_3023", b"get_unfuse_pokemon_preview_request_proto_3023", "get_vps_event_proto_3000", b"get_vps_event_proto_3000", "get_vs_seeker_status_proto_1304", b"get_vs_seeker_status_proto_1304", "get_web_token_proto_1107", b"get_web_token_proto_1107", "get_web_token_proto_5045", b"get_web_token_proto_5045", "get_weekly_challenge_info_proto_3041", b"get_weekly_challenge_info_proto_3041", "getcombat_downscaled_stats_proto_3090", b"getcombat_downscaled_stats_proto_3090", "getgame_config_versions_proto_21", b"getgame_config_versions_proto_21", "getgame_master_client_templates_proto_6", b"getgame_master_client_templates_proto_6", "getgeofenced_ad_proto_1820", b"getgeofenced_ad_proto_1820", "getgift_box_details_proto_952", b"getgift_box_details_proto_952", "getgmap_settings_proto_1105", b"getgmap_settings_proto_1105", "getgmap_settings_proto_5036", b"getgmap_settings_proto_5036", "getgym_badge_details_proto_812", b"getgym_badge_details_proto_812", "grant_expired_item_consolation_proto_3057", b"grant_expired_item_consolation_proto_3057", "gym_battle_attack_proto_158", b"gym_battle_attack_proto_158", "gym_deploy_proto_155", b"gym_deploy_proto_155", "gym_feed_pokemon_proto_164", b"gym_feed_pokemon_proto_164", "gym_start_session_proto_157", b"gym_start_session_proto_157", "gymget_info_proto_156", b"gymget_info_proto_156", "iap_get_active_subscriptions_request_proto_310201", b"iap_get_active_subscriptions_request_proto_310201", "iap_get_available_skus_and_balances_proto_310001", b"iap_get_available_skus_and_balances_proto_310001", "iap_get_available_skus_and_balances_proto_5020", b"iap_get_available_skus_and_balances_proto_5020", "iap_get_available_subscriptions_request_proto_310200", b"iap_get_available_subscriptions_request_proto_310200", "iap_get_user_request_proto_311101", b"iap_get_user_request_proto_311101", "iap_purchase_sku_proto_310000", b"iap_purchase_sku_proto_310000", "iap_purchase_sku_proto_5019", b"iap_purchase_sku_proto_5019", "iap_redeem_apple_receipt_proto_310101", b"iap_redeem_apple_receipt_proto_310101", "iap_redeem_apple_receipt_proto_5022", b"iap_redeem_apple_receipt_proto_5022", "iap_redeem_desktop_receipt_proto_310102", b"iap_redeem_desktop_receipt_proto_310102", "iap_redeem_desktop_receipt_proto_5023", b"iap_redeem_desktop_receipt_proto_5023", "iap_redeem_google_receipt_proto_310100", b"iap_redeem_google_receipt_proto_310100", "iap_redeem_google_receipt_proto_5021", b"iap_redeem_google_receipt_proto_5021", "iap_redeem_samsung_receipt_proto_310103", b"iap_redeem_samsung_receipt_proto_310103", "iap_redeem_samsung_receipt_proto_5037", b"iap_redeem_samsung_receipt_proto_5037", "iap_redeem_xsolla_receipt_request_proto_311100", b"iap_redeem_xsolla_receipt_request_proto_311100", "iap_setin_game_currency_exchange_rate_proto_310002", b"iap_setin_game_currency_exchange_rate_proto_310002", "incense_encounter_proto_143", b"incense_encounter_proto_143", "internal_accept_friendinvite_proto_10004", b"internal_accept_friendinvite_proto_10004", "internal_add_favorite_friend_request_10023", b"internal_add_favorite_friend_request_10023", "internal_add_login_action_proto_600000", b"internal_add_login_action_proto_600000", "internal_block_account_proto_10025", b"internal_block_account_proto_10025", "internal_cancel_friendinvite_proto_10003", b"internal_cancel_friendinvite_proto_10003", "internal_decline_friendinvite_proto_10005", b"internal_decline_friendinvite_proto_10005", "internal_dismiss_contact_list_update_request_20017", b"internal_dismiss_contact_list_update_request_20017", "internal_dismiss_outgoing_gameinvites_request_20012", b"internal_dismiss_outgoing_gameinvites_request_20012", "internal_gar_proxy_request_proto_600005", b"internal_gar_proxy_request_proto_600005", "internal_get_account_settings_proto_10022", b"internal_get_account_settings_proto_10022", "internal_get_client_feature_flags_request_20008", b"internal_get_client_feature_flags_request_20008", "internal_get_contact_listinfo_request_20016", b"internal_get_contact_listinfo_request_20016", "internal_get_facebook_friend_list_proto_10014", b"internal_get_facebook_friend_list_proto_10014", "internal_get_friend_code_proto_10013", b"internal_get_friend_code_proto_10013", "internal_get_friend_details_proto_10010", b"internal_get_friend_details_proto_10010", "internal_get_friend_details_proto_20007", b"internal_get_friend_details_proto_20007", "internal_get_friend_recommendation_request_20500", b"internal_get_friend_recommendation_request_20500", "internal_get_friends_list_proto_10006", b"internal_get_friends_list_proto_10006", "internal_get_outgoing_blocks_proto_10027", b"internal_get_outgoing_blocks_proto_10027", "internal_get_outgoing_friendinvites_proto_10007", b"internal_get_outgoing_friendinvites_proto_10007", "internal_get_photos_proto_10203", b"internal_get_photos_proto_10203", "internal_get_player_settings_proto_10017", b"internal_get_player_settings_proto_10017", "internal_get_player_settings_proto_818", b"internal_get_player_settings_proto_818", "internal_get_profile_request_20003", b"internal_get_profile_request_20003", "internal_get_signed_url_proto_10201", b"internal_get_signed_url_proto_10201", "internal_getincoming_friendinvites_proto_10008", b"internal_getincoming_friendinvites_proto_10008", "internal_getincoming_gameinvites_request_20010", b"internal_getincoming_gameinvites_request_20010", "internal_link_to_account_login_request_proto_600006", b"internal_link_to_account_login_request_proto_600006", "internal_list_friends_request_20006", b"internal_list_friends_request_20006", "internal_list_opt_out_notification_categories_request_proto_10106", b"internal_list_opt_out_notification_categories_request_proto_10106", "internal_notify_contact_list_friends_request_20018", b"internal_notify_contact_list_friends_request_20018", "internal_push_notification_registry_proto_10101", b"internal_push_notification_registry_proto_10101", "internal_refer_contact_list_friend_request_20015", b"internal_refer_contact_list_friend_request_20015", "internal_remove_favorite_friend_request_10024", b"internal_remove_favorite_friend_request_10024", "internal_remove_friend_proto_10009", b"internal_remove_friend_proto_10009", "internal_remove_login_action_proto_600001", b"internal_remove_login_action_proto_600001", "internal_replace_login_action_proto_600003", b"internal_replace_login_action_proto_600003", "internal_search_player_proto_10000", b"internal_search_player_proto_10000", "internal_send_contact_list_friendinvite_request_20014", b"internal_send_contact_list_friendinvite_request_20014", "internal_send_friendinvite_proto_10002", b"internal_send_friendinvite_proto_10002", "internal_set_account_settings_proto_10021", b"internal_set_account_settings_proto_10021", "internal_set_birthday_request_proto_600004", b"internal_set_birthday_request_proto_600004", "internal_setin_game_currency_exchange_rate_proto_5032", b"internal_setin_game_currency_exchange_rate_proto_5032", "internal_submitimage_proto_10202", b"internal_submitimage_proto_10202", "internal_sync_contact_list_request_20013", b"internal_sync_contact_list_request_20013", "internal_unblock_account_proto_10026", b"internal_unblock_account_proto_10026", "internal_update_facebook_status_proto_10015", b"internal_update_facebook_status_proto_10015", "internal_update_friendship_request_20002", b"internal_update_friendship_request_20002", "internal_update_notification_proto_10103", b"internal_update_notification_proto_10103", "internal_update_profile_request_20001", b"internal_update_profile_request_20001", "internal_updateincoming_gameinvite_request_20011", b"internal_updateincoming_gameinvite_request_20011", "internalinvite_facebook_friend_proto_10011", b"internalinvite_facebook_friend_proto_10011", "internalinvite_game_request_20004", b"internalinvite_game_request_20004", "internalis_account_blocked_proto_10028", b"internalis_account_blocked_proto_10028", "internalis_my_friend_proto_10012", b"internalis_my_friend_proto_10012", "invasion_encounter_proto_1204", b"invasion_encounter_proto_1204", "is_sku_available_proto_172", b"is_sku_available_proto_172", "join_bread_lobby_proto_2450", b"join_bread_lobby_proto_2450", "join_buddy_multiplayer_session_proto_1457", b"join_buddy_multiplayer_session_proto_1457", "join_lobby_proto_159", b"join_lobby_proto_159", "join_party_proto_2301", b"join_party_proto_2301", "kick_other_player_from_party_proto_3016", b"kick_other_player_from_party_proto_3016", "leave_breadlobby_proto_2455", b"leave_breadlobby_proto_2455", "leave_buddy_multiplayer_session_proto_1458", b"leave_buddy_multiplayer_session_proto_1458", "leave_party_proto_2303", b"leave_party_proto_2303", "leave_weekly_challenge_matchmaking_proto_3064", b"leave_weekly_challenge_matchmaking_proto_3064", "leavelobby_proto_160", b"leavelobby_proto_160", "level_up_rewards_proto_128", b"level_up_rewards_proto_128", "lift_user_age_gate_confirmation_proto_830", b"lift_user_age_gate_confirmation_proto_830", "like_route_pin_proto_1727", b"like_route_pin_proto_1727", "list_avatar_appearance_items_proto_410", b"list_avatar_appearance_items_proto_410", "list_avatar_customizations_proto_807", b"list_avatar_customizations_proto_807", "list_avatar_store_items_proto_409", b"list_avatar_store_items_proto_409", "list_device_verification_challenges_request_proto_250102", b"list_device_verification_challenges_request_proto_250102", "list_friend_activities_request_proto_10029", b"list_friend_activities_request_proto_10029", "list_gym_badges_proto_811", b"list_gym_badges_proto_811", "list_player_devices_request_proto_250101", b"list_player_devices_request_proto_250101", "list_route_badges_proto_1409", b"list_route_badges_proto_1409", "list_route_stamps_proto_1411", b"list_route_stamps_proto_1411", "location_ping_proto_360001", b"location_ping_proto_360001", "location_ping_proto_5034", b"location_ping_proto_5034", "loot_station_proto_2461", b"loot_station_proto_2461", "maps_client_telemetry_batch_proto_610000", b"maps_client_telemetry_batch_proto_610000", "mark_fieldbook_seen_request_proto_3078", b"mark_fieldbook_seen_request_proto_3078", "mark_read_news_article_proto_817", b"mark_read_news_article_proto_817", "mark_remote_tradable_proto_2602", b"mark_remote_tradable_proto_2602", "mark_save_for_later_proto_2463", b"mark_save_for_later_proto_2463", "mark_tutorial_complete_proto_406", b"mark_tutorial_complete_proto_406", "markmilestone_as_viewed_proto_1804", b"markmilestone_as_viewed_proto_1804", "mega_evolve_pokemon_proto_1502", b"mega_evolve_pokemon_proto_1502", "mega_level_up_proto_3079", b"mega_level_up_proto_3079", "natural_art_poi_encounter_proto_3070", b"natural_art_poi_encounter_proto_3070", "neutral_avatar_badge_reward_proto_450", b"neutral_avatar_badge_reward_proto_450", "nickname_pokemon_proto_149", b"nickname_pokemon_proto_149", "npc_open_gift_proto_2402", b"npc_open_gift_proto_2402", "npc_route_gift_proto_1423", b"npc_route_gift_proto_1423", "npc_send_gift_proto_2401", b"npc_send_gift_proto_2401", "npc_update_state_proto_2400", b"npc_update_state_proto_2400", "open_buddy_gift_proto_1353", b"open_buddy_gift_proto_1353", "open_combat_challenge_proto_993", b"open_combat_challenge_proto_993", "open_combat_session_proto_1000", b"open_combat_session_proto_1000", "open_gift_proto_951", b"open_gift_proto_951", "open_invasion_combat_session_proto_1202", b"open_invasion_combat_session_proto_1202", "open_npc_combat_session_proto_1007", b"open_npc_combat_session_proto_1007", "open_sponsored_gift_proto_1650", b"open_sponsored_gift_proto_1650", "open_supply_balloon_proto_3069", b"open_supply_balloon_proto_3069", "open_trading_proto_970", b"open_trading_proto_970", "party_send_dark_launch_logproto_2306", b"party_send_dark_launch_logproto_2306", "party_update_locationproto_2305", b"party_update_locationproto_2305", "ping_requestproto_5007", b"ping_requestproto_5007", "platform_fetch_newsfeed_request_5049", b"platform_fetch_newsfeed_request_5049", "platform_mark_newsfeed_read_request_5050", b"platform_mark_newsfeed_read_request_5050", "player_spawnablepokemonproto_2007", b"player_spawnablepokemonproto_2007", "playerprofileproto_121", b"playerprofileproto_121", "power_uppokestop_encounterproto_1900", b"power_uppokestop_encounterproto_1900", "prepare_bread_lobbyproto_2453", b"prepare_bread_lobbyproto_2453", "preview_contributeparty_itemproto_3015", b"preview_contributeparty_itemproto_3015", "process_tappableproto_1408", b"process_tappableproto_1408", "process_tappableproto_1416", b"process_tappableproto_1416", "processplayer_inboxproto_3024", b"processplayer_inboxproto_3024", "profanity_checkproto_1653", b"profanity_checkproto_1653", "progress_questproto_906", b"progress_questproto_906", "progress_routeproto_1406", b"progress_routeproto_1406", "propose_remote_tradeproto_2600", b"propose_remote_tradeproto_2600", "proxy_requestproto_5012", b"proxy_requestproto_5012", "purifypokemonproto_1205", b"purifypokemonproto_1205", "push_notification_registryproto_5000", b"push_notification_registryproto_5000", "quest_encounter_proto_904", b"quest_encounter_proto_904", "quit_combat_proto_1002", b"quit_combat_proto_1002", "rateroute_proto_1412", b"rateroute_proto_1412", "read_quest_dialog_proto_908", b"read_quest_dialog_proto_908", "reassign_player_proto_169", b"reassign_player_proto_169", "recallroute_draft_proto_1421", b"recallroute_draft_proto_1421", "recycle_item_proto_137", b"recycle_item_proto_137", "redeem_passcoderequest_proto_5006", b"redeem_passcoderequest_proto_5006", "redeem_premium_gift_for_user_proto_3089", b"redeem_premium_gift_for_user_proto_3089", "redeem_ticket_gift_for_friend_proto_2001", b"redeem_ticket_gift_for_friend_proto_2001", "refresh_proximity_tokensrequest_proto_362000", b"refresh_proximity_tokensrequest_proto_362000", "register_background_device_action_proto_230000", b"register_background_device_action_proto_230000", "register_background_device_action_proto_8", b"register_background_device_action_proto_8", "register_device_action_proto_250100", b"register_device_action_proto_250100", "register_sfidarequest_800", b"register_sfidarequest_800", "release_pokemon_proto_112", b"release_pokemon_proto_112", "release_stationed_pokemon_proto_2472", b"release_stationed_pokemon_proto_2472", "remote_gift_pingrequest_proto_1503", b"remote_gift_pingrequest_proto_1503", "remove_campfire_forreferee_proto_6002", b"remove_campfire_forreferee_proto_6002", "remove_login_action_proto_5009", b"remove_login_action_proto_5009", "remove_player_devicerequest_proto_250104", b"remove_player_devicerequest_proto_250104", "remove_pokemon_size_leaderboard_entry_proto_2103", b"remove_pokemon_size_leaderboard_entry_proto_2103", "remove_ptc_login_action_proto_3007", b"remove_ptc_login_action_proto_3007", "remove_quest_proto_903", b"remove_quest_proto_903", "remove_save_for_later_proto_2465", b"remove_save_for_later_proto_2465", "replace_login_action_proto_5015", b"replace_login_action_proto_5015", "report_ad_feedbackrequest_1716", b"report_ad_feedbackrequest_1716", "report_ad_interaction_proto_1651", b"report_ad_interaction_proto_1651", "report_proximity_contactsrequest_proto_362001", b"report_proximity_contactsrequest_proto_362001", "report_station_proto_2470", b"report_station_proto_2470", "reportroute_proto_1415", b"reportroute_proto_1415", "resend_device_verification_emailrequest_proto_250105", b"resend_device_verification_emailrequest_proto_250105", "respondremote_trade_proto_2606", b"respondremote_trade_proto_2606", "rotating_spawn_encounter_proto_3095", b"rotating_spawn_encounter_proto_3095", "route_nearby_notif_shown_proto_1422", b"route_nearby_notif_shown_proto_1422", "route_update_seen_proto_1420", b"route_update_seen_proto_1420", "saturday_complete_proto_828", b"saturday_complete_proto_828", "saturdaystart_proto_827", b"saturdaystart_proto_827", "save_combat_player_preferences_proto_999", b"save_combat_player_preferences_proto_999", "save_player_preferences_proto_1652", b"save_player_preferences_proto_1652", "save_playersnapshot_proto_954", b"save_playersnapshot_proto_954", "savesocial_playersettings_proto_10016", b"savesocial_playersettings_proto_10016", "savesocial_playersettings_proto_959", b"savesocial_playersettings_proto_959", "savestamp_proto_1902", b"savestamp_proto_1902", "send_bread_battle_invitation_proto_1505", b"send_bread_battle_invitation_proto_1505", "send_event_rsvp_invitation_proto_3039", b"send_event_rsvp_invitation_proto_3039", "send_friend_invite_via_referral_code_proto_1802", b"send_friend_invite_via_referral_code_proto_1802", "send_friend_request_via_player_id_proto_2010", b"send_friend_request_via_player_id_proto_2010", "send_gift_proto_950", b"send_gift_proto_950", "send_party_invitation_proto_2310", b"send_party_invitation_proto_2310", "send_party_invitation_proto_3008", b"send_party_invitation_proto_3008", "send_probe_proto_1020", b"send_probe_proto_1020", "send_raid_invitation_proto_1504", b"send_raid_invitation_proto_1504", "set_avatar_item_as_viewed_proto_808", b"set_avatar_item_as_viewed_proto_808", "set_avatar_proto_404", b"set_avatar_proto_404", "set_birthday_request_proto_5048", b"set_birthday_request_proto_5048", "set_bread_lobby_public_proto_2452", b"set_bread_lobby_public_proto_2452", "set_buddy_pokemon_proto_152", b"set_buddy_pokemon_proto_152", "set_contactsettings_proto_151", b"set_contactsettings_proto_151", "set_favorite_pokemon_proto_148", b"set_favorite_pokemon_proto_148", "set_friend_nickname_proto_957", b"set_friend_nickname_proto_957", "set_friend_premium_gift_preference_proto_963", b"set_friend_premium_gift_preference_proto_963", "set_lobby_pokemon_proto_162", b"set_lobby_pokemon_proto_162", "set_lobby_visibility_proto_161", b"set_lobby_visibility_proto_161", "set_neutral_avatar_proto_408", b"set_neutral_avatar_proto_408", "set_player_team_proto_405", b"set_player_team_proto_405", "set_playerstatus_proto_20", b"set_playerstatus_proto_20", "set_pokemon_tags_for_pokemon_proto_1720", b"set_pokemon_tags_for_pokemon_proto_1720", "sfida_associate_request_822", b"sfida_associate_request_822", "sfida_capture_request_806", b"sfida_capture_request_806", "sfida_certification_request_802", b"sfida_certification_request_802", "sfida_check_pairing_request_823", b"sfida_check_pairing_request_823", "sfida_disassociate_request_824", b"sfida_disassociate_request_824", "sfida_dowser_request_805", b"sfida_dowser_request_805", "sfida_update_request_803", b"sfida_update_request_803", "skip_enter_referral_code_proto_1915", b"skip_enter_referral_code_proto_1915", "smart_glassessyncsettings_request_proto_3027", b"smart_glassessyncsettings_request_proto_3027", "softsfida_capture_proto_833", b"softsfida_capture_proto_833", "softsfida_location_update_proto_834", b"softsfida_location_update_proto_834", "softsfida_pause_proto_832", b"softsfida_pause_proto_832", "softsfida_recap_proto_835", b"softsfida_recap_proto_835", "softsfidastart_proto_831", b"softsfidastart_proto_831", "spawn_debug_pokemon_proto_3096", b"spawn_debug_pokemon_proto_3096", "start_bread_battle_proto_2456", b"start_bread_battle_proto_2456", "start_incident_proto_1200", b"start_incident_proto_1200", "start_mp_walk_quest_proto_2458", b"start_mp_walk_quest_proto_2458", "start_party_proto_2302", b"start_party_proto_2302", "start_party_quest_proto_2308", b"start_party_quest_proto_2308", "start_pvp_battle_proto_3071", b"start_pvp_battle_proto_3071", "start_quest_incident_proto_907", b"start_quest_incident_proto_907", "start_raid_battle_proto_165", b"start_raid_battle_proto_165", "start_rocket_balloon_incident_proto_1207", b"start_rocket_balloon_incident_proto_1207", "start_route_proto_1404", b"start_route_proto_1404", "start_team_leader_battle_proto_3059", b"start_team_leader_battle_proto_3059", "start_tgr_battle_proto_3056", b"start_tgr_battle_proto_3056", "start_weekly_challenge_group_matchmaking_proto_3047", b"start_weekly_challenge_group_matchmaking_proto_3047", "station_pokemon_proto_2460", b"station_pokemon_proto_2460", "submit_combat_challenge_pokemons_proto_998", b"submit_combat_challenge_pokemons_proto_998", "submit_new_poi_proto_5011", b"submit_new_poi_proto_5011", "submit_route_draft_proto_1402", b"submit_route_draft_proto_1402", "sync_battle_inventory_proto_3011", b"sync_battle_inventory_proto_3011", "sync_weekly_challenge_matchmakingstatus_proto_3048", b"sync_weekly_challenge_matchmakingstatus_proto_3048", "titan_async_file_upload_complete_proto_620402", b"titan_async_file_upload_complete_proto_620402", "titan_generate_gmap_signed_url_proto_620300", b"titan_generate_gmap_signed_url_proto_620300", "titan_get_a_r_mapping_settings_proto_620403", b"titan_get_a_r_mapping_settings_proto_620403", "titan_get_available_submissions_proto_620001", b"titan_get_available_submissions_proto_620001", "titan_get_gmap_settings_proto_620301", b"titan_get_gmap_settings_proto_620301", "titan_get_grapeshot_upload_url_proto_620401", b"titan_get_grapeshot_upload_url_proto_620401", "titan_get_image_gallery_settings_proto_620502", b"titan_get_image_gallery_settings_proto_620502", "titan_get_images_for_poi_proto_620500", b"titan_get_images_for_poi_proto_620500", "titan_get_player_submission_validation_settings_proto_620003", b"titan_get_player_submission_validation_settings_proto_620003", "titan_get_pois_in_radius_proto_620601", b"titan_get_pois_in_radius_proto_620601", "titan_poi_video_submission_metadata_proto_620400", b"titan_poi_video_submission_metadata_proto_620400", "titan_submit_new_poi_proto_620000", b"titan_submit_new_poi_proto_620000", "titan_submit_player_image_vote_for_poi_proto_620501", b"titan_submit_player_image_vote_for_poi_proto_620501", "titan_submit_poi_category_vote_record_proto_620106", b"titan_submit_poi_category_vote_record_proto_620106", "titan_submit_poi_image_proto_5041", b"titan_submit_poi_image_proto_5041", "titan_submit_poi_image_proto_620100", b"titan_submit_poi_image_proto_620100", "titan_submit_poi_location_update_proto_5043", b"titan_submit_poi_location_update_proto_5043", "titan_submit_poi_location_update_proto_620102", b"titan_submit_poi_location_update_proto_620102", "titan_submit_poitakedown_request_proto_5044", b"titan_submit_poitakedown_request_proto_5044", "titan_submit_poitakedown_request_proto_620103", b"titan_submit_poitakedown_request_proto_620103", "titan_submit_poitext_metadata_update_proto_5042", b"titan_submit_poitext_metadata_update_proto_5042", "titan_submit_poitext_metadata_update_proto_620101", b"titan_submit_poitext_metadata_update_proto_620101", "titan_submit_sponsor_poi_location_update_proto_620105", b"titan_submit_sponsor_poi_location_update_proto_620105", "titan_submit_sponsor_poi_report_proto_620104", b"titan_submit_sponsor_poi_report_proto_620104", "transfer_contest_entry_proto_2152", b"transfer_contest_entry_proto_2152", "transfer_pokemon_size_leaderboard_entry_proto_2102", b"transfer_pokemon_size_leaderboard_entry_proto_2102", "transfer_pokemonto_pokemon_home_proto_1713", b"transfer_pokemonto_pokemon_home_proto_1713", "unfuse_pokemon_request_proto_3018", b"unfuse_pokemon_request_proto_3018", "unlink_nintendo_account_proto_1711", b"unlink_nintendo_account_proto_1711", "unlock_pokemon_move_proto_1004", b"unlock_pokemon_move_proto_1004", "unlock_temporary_evolution_level_proto_1506", b"unlock_temporary_evolution_level_proto_1506", "update_adventure_sync_fitness_request_proto_640004", b"update_adventure_sync_fitness_request_proto_640004", "update_adventure_sync_settings_request_proto_5047", b"update_adventure_sync_settings_request_proto_5047", "update_adventure_sync_settings_request_proto_640003", b"update_adventure_sync_settings_request_proto_640003", "update_breadcrumb_history_request_proto_361000", b"update_breadcrumb_history_request_proto_361000", "update_bulk_player_location_request_proto_360002", b"update_bulk_player_location_request_proto_360002", "update_combat_proto_1001", b"update_combat_proto_1001", "update_contest_entry_proto_2151", b"update_contest_entry_proto_2151", "update_device_verification_request_proto_250103", b"update_device_verification_request_proto_250103", "update_event_rsvp_selection_proto_3040", b"update_event_rsvp_selection_proto_3040", "update_field_book_post_catch_pokemon_proto_3075", b"update_field_book_post_catch_pokemon_proto_3075", "update_invasion_battle_proto_1203", b"update_invasion_battle_proto_1203", "update_iris_social_scene_proto_3020", b"update_iris_social_scene_proto_3020", "update_notification_proto_5002", b"update_notification_proto_5002", "update_player_gps_bookmarks_proto_23", b"update_player_gps_bookmarks_proto_23", "update_pokemon_size_leaderboard_entry_proto_2101", b"update_pokemon_size_leaderboard_entry_proto_2101", "update_postcard_proto_1911", b"update_postcard_proto_1911", "update_route_draft_proto_1400", b"update_route_draft_proto_1400", "update_survey_eligibility_proto_3026", b"update_survey_eligibility_proto_3026", "update_trading_proto_971", b"update_trading_proto_971", "update_vps_event_proto_3001", b"update_vps_event_proto_3001", "upgrade_pokemon_proto_147", b"upgrade_pokemon_proto_147", "upload_combat_client_log_proto_1916", b"upload_combat_client_log_proto_1916", "upload_raid_client_log_proto_1914", b"upload_raid_client_log_proto_1914", "use_incense_action_proto_141", b"use_incense_action_proto_141", "use_item_battle_boost_proto_174", b"use_item_battle_boost_proto_174", "use_item_bulk_heal_proto_173", b"use_item_bulk_heal_proto_173", "use_item_capture_proto_114", b"use_item_capture_proto_114", "use_item_egg_incubator_proto_140", b"use_item_egg_incubator_proto_140", "use_item_encounter_proto_154", b"use_item_encounter_proto_154", "use_item_lucky_friend_applicator_proto_175", b"use_item_lucky_friend_applicator_proto_175", "use_item_move_reroll_proto_813", b"use_item_move_reroll_proto_813", "use_item_mp_replenish_proto_2468", b"use_item_mp_replenish_proto_2468", "use_item_potion_proto_113", b"use_item_potion_proto_113", "use_item_rare_candy_proto_814", b"use_item_rare_candy_proto_814", "use_item_revive_proto_116", b"use_item_revive_proto_116", "use_item_stardust_boost_proto_168", b"use_item_stardust_boost_proto_168", "use_item_stat_increase_proto_176", b"use_item_stat_increase_proto_176", "use_item_xp_boost_proto_139", b"use_item_xp_boost_proto_139", "use_non_combat_move_request_proto_2014", b"use_non_combat_move_request_proto_2014", "use_save_for_later_proto_2464", b"use_save_for_later_proto_2464", "verify_challenge_proto_601", b"verify_challenge_proto_601", "view_route_pin_proto_1728", b"view_route_pin_proto_1728", "vs_seeker_reward_encounter_proto_1307", b"vs_seeker_reward_encounter_proto_1307", "vs_seeker_start_matchmaking_proto_1300", b"vs_seeker_start_matchmaking_proto_1300", "waina_get_rewards_request_825", b"waina_get_rewards_request_825", "waina_submit_sleep_data_request_826", b"waina_submit_sleep_data_request_826"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["accept_combat_challenge_proto_995", b"accept_combat_challenge_proto_995", "acknowledge_punishment_proto_10", b"acknowledge_punishment_proto_10", "acknowledge_view_latest_incense_recap_proto_2003", b"acknowledge_view_latest_incense_recap_proto_2003", "acknowledge_warnings_request_proto_200001", b"acknowledge_warnings_request_proto_200001", "acknowledge_warnings_request_proto_5040", b"acknowledge_warnings_request_proto_5040", "activate_vs_seeker_proto_1308", b"activate_vs_seeker_proto_1308", "add_fort_modifier_proto_144", b"add_fort_modifier_proto_144", "add_loginaction_proto_5008", b"add_loginaction_proto_5008", "add_ptc_loginaction_proto_3002", b"add_ptc_loginaction_proto_3002", "add_referrer_proto_1801", b"add_referrer_proto_1801", "age_confirmation_proto_3052", b"age_confirmation_proto_3052", "appeal_route_proto_1425", b"appeal_route_proto_1425", "asset_digest_request_proto_300", b"asset_digest_request_proto_300", "asset_version_proto_302", b"asset_version_proto_302", "attack_raid_battle_proto_166", b"attack_raid_battle_proto_166", "attracted_pokemon_encounter_proto_1417", b"attracted_pokemon_encounter_proto_1417", "auth_register_background_deviceaction_proto_5028", b"auth_register_background_deviceaction_proto_5028", "award_free_raid_ticket_proto_815", b"award_free_raid_ticket_proto_815", "badge_reward_encounter_request_proto_2360", b"badge_reward_encounter_request_proto_2360", "beluga_transaction_complete_proto_820", b"beluga_transaction_complete_proto_820", "beluga_transaction_start_proto_819", b"beluga_transaction_start_proto_819", "boot_raid_proto_2004", b"boot_raid_proto_2004", "buddy_feeding_proto_1352", b"buddy_feeding_proto_1352", "buddy_map_proto_1350", b"buddy_map_proto_1350", "buddy_petting_proto_1354", b"buddy_petting_proto_1354", "buddy_stats_proto_1351", b"buddy_stats_proto_1351", "butterfly_collector_reward_encounter_proto_request_1724", b"butterfly_collector_reward_encounter_proto_request_1724", "can_report_route_proto_1418", b"can_report_route_proto_1418", "cancel_event_rsvp_proto_3033", b"cancel_event_rsvp_proto_3033", "cancel_matchmaking_proto_1301", b"cancel_matchmaking_proto_1301", "cancel_party_invite_proto_2312", b"cancel_party_invite_proto_2312", "cancel_remote_trade_proto_2601", b"cancel_remote_trade_proto_2601", "cancel_route_proto_1410", b"cancel_route_proto_1410", "cancel_trading_proto_973", b"cancel_trading_proto_973", "cancelcombatchallenge_proto_997", b"cancelcombatchallenge_proto_997", "canclaim_ptc_reward_action_proto_3004", b"canclaim_ptc_reward_action_proto_3004", "catch_pokemon_proto_103", b"catch_pokemon_proto_103", "change_pokemon_form_proto_1722", b"change_pokemon_form_proto_1722", "change_stampcollection_player_data_proto_1905", b"change_stampcollection_player_data_proto_1905", "change_stat_increase_goal_proto_3053", b"change_stat_increase_goal_proto_3053", "change_team_proto_1106", b"change_team_proto_1106", "check_awarded_badges_proto_129", b"check_awarded_badges_proto_129", "check_gifting_eligibility_proto_2000", b"check_gifting_eligibility_proto_2000", "check_photobomb_proto_1101", b"check_photobomb_proto_1101", "check_pokemon_size_leaderboard_eligibility_proto_2100", b"check_pokemon_size_leaderboard_eligibility_proto_2100", "check_send_gift_proto_956", b"check_send_gift_proto_956", "check_stamp_giftability_proto_1906", b"check_stamp_giftability_proto_1906", "checkchallenge_proto_600", b"checkchallenge_proto_600", "checkcontest_eligibility_proto_2150", b"checkcontest_eligibility_proto_2150", "choose_global_ticketed_event_variant_proto_1723", b"choose_global_ticketed_event_variant_proto_1723", "claim_event_pass_rewards_request_proto_3034", b"claim_event_pass_rewards_request_proto_3034", "claim_event_pass_rewards_request_proto_3035", b"claim_event_pass_rewards_request_proto_3035", "claim_ptc_linking_reward_proto_3003", b"claim_ptc_linking_reward_proto_3003", "claim_stampcollection_reward_proto_1904", b"claim_stampcollection_reward_proto_1904", "claim_vs_seeker_rewards_proto_1306", b"claim_vs_seeker_rewards_proto_1306", "claimcodename_request_proto_403", b"claimcodename_request_proto_403", "claimcontests_rewards_proto_2107", b"claimcontests_rewards_proto_2107", "client_telemetry_batch_proto_5018", b"client_telemetry_batch_proto_5018", "client_telemetry_settings_request_proto_5026", b"client_telemetry_settings_request_proto_5026", "client_telemetry_settings_request_proto_610001", b"client_telemetry_settings_request_proto_610001", "collect_daily_bonus_proto_138", b"collect_daily_bonus_proto_138", "combat_friend_request_proto_1006", b"combat_friend_request_proto_1006", "combat_sync_server_offset_proto_1917", b"combat_sync_server_offset_proto_1917", "complete_all_quest_proto_3063", b"complete_all_quest_proto_3063", "complete_bread_battle_proto_2473", b"complete_bread_battle_proto_2473", "complete_invasion_dialogue_proto_1201", b"complete_invasion_dialogue_proto_1201", "complete_milestone_proto_1806", b"complete_milestone_proto_1806", "complete_party_quest_proto_2309", b"complete_party_quest_proto_2309", "complete_pvp_battle_proto_3072", b"complete_pvp_battle_proto_3072", "complete_quest_proto_902", b"complete_quest_proto_902", "complete_quest_stampcard_proto_905", b"complete_quest_stampcard_proto_905", "complete_raid_battle_proto_3010", b"complete_raid_battle_proto_3010", "complete_snapshot_session_proto_1110", b"complete_snapshot_session_proto_1110", "complete_team_leader_battle_proto_3060", b"complete_team_leader_battle_proto_3060", "complete_tgr_battle_proto_3058", b"complete_tgr_battle_proto_3058", "complete_visit_page_quest_proto_3030", b"complete_visit_page_quest_proto_3030", "complete_vs_seeker_and_restartcharging_proto_1303", b"complete_vs_seeker_and_restartcharging_proto_1303", "complete_wild_snapshot_session_proto_1111", b"complete_wild_snapshot_session_proto_1111", "completecompetitive_season_proto_1305", b"completecompetitive_season_proto_1305", "confirm_photobomb_proto_1102", b"confirm_photobomb_proto_1102", "confirm_trading_proto_972", b"confirm_trading_proto_972", "consume_party_items_proto_3006", b"consume_party_items_proto_3006", "consume_stickers_proto_3009", b"consume_stickers_proto_3009", "contribute_party_item_proto_3005", b"contribute_party_item_proto_3005", "convertcandy_to_xlcandy_proto_171", b"convertcandy_to_xlcandy_proto_171", "create_buddy_multiplayer_session_proto_1456", b"create_buddy_multiplayer_session_proto_1456", "create_bug_report_proto_3088", b"create_bug_report_proto_3088", "create_event_rsvp_proto_3032", b"create_event_rsvp_proto_3032", "create_party_proto_2300", b"create_party_proto_2300", "create_pokemon_tag_proto_1717", b"create_pokemon_tag_proto_1717", "create_postcard_proto_1910", b"create_postcard_proto_1910", "create_route_draft_proto_1413", b"create_route_draft_proto_1413", "create_route_pin_proto_1726", b"create_route_pin_proto_1726", "create_route_shortcode_proto_1428", b"create_route_shortcode_proto_1428", "createcombatchallenge_proto_992", b"createcombatchallenge_proto_992", "daily_bonus_spawn_encounter_proto_3067", b"daily_bonus_spawn_encounter_proto_3067", "daily_encounter_proto_1602", b"daily_encounter_proto_1602", "day_night_poi_encounter_proto_3077", b"day_night_poi_encounter_proto_3077", "debug_egg_statistics_proto_3083", b"debug_egg_statistics_proto_3083", "debug_encounter_statistics_proto_3061", b"debug_encounter_statistics_proto_3061", "debug_pokemon_encounter_proto_3086", b"debug_pokemon_encounter_proto_3086", "debug_resetdaily_mp_progress_proto_2471", b"debug_resetdaily_mp_progress_proto_2471", "debug_test_setup_proto_3085", b"debug_test_setup_proto_3085", "decline_combat_challenge_proto_996", b"decline_combat_challenge_proto_996", "delete_gift_from_inventory_proto_958", b"delete_gift_from_inventory_proto_958", "delete_gift_proto_953", b"delete_gift_proto_953", "delete_pokemon_tag_proto_1718", b"delete_pokemon_tag_proto_1718", "delete_postcards_proto_1909", b"delete_postcards_proto_1909", "delete_routedraft_proto_1414", b"delete_routedraft_proto_1414", "dequeue_questdialogue_proto_909", b"dequeue_questdialogue_proto_909", "disk_encounter_proto_145", b"disk_encounter_proto_145", "download_gm_templates_request_proto_5004", b"download_gm_templates_request_proto_5004", "download_settings_action_proto_5", b"download_settings_action_proto_5", "download_url_request_proto_301", b"download_url_request_proto_301", "echo_proto_666", b"echo_proto_666", "edit_pokemon_tag_proto_1719", b"edit_pokemon_tag_proto_1719", "enable_campfire_for_referee_proto_6001", b"enable_campfire_for_referee_proto_6001", "encounter_photobomb_proto_1104", b"encounter_photobomb_proto_1104", "encounter_pokestopencounter_proto_2006", b"encounter_pokestopencounter_proto_2006", "encounter_proto_102", b"encounter_proto_102", "encounter_station_spawn_proto_2475", b"encounter_station_spawn_proto_2475", "encounter_tutorial_complete_proto_127", b"encounter_tutorial_complete_proto_127", "end_pokemon_training_proto_3054", b"end_pokemon_training_proto_3054", "enhance_bread_move_proto_2459", b"enhance_bread_move_proto_2459", "evolve_pokemon_proto_125", b"evolve_pokemon_proto_125", "favorite_route_proto_1427", b"favorite_route_proto_1427", "fetch_all_news_proto_816", b"fetch_all_news_proto_816", "fitness_update_proto_5024", b"fitness_update_proto_5024", "fitness_update_proto_640000", b"fitness_update_proto_640000", "flee_battle_encounter_proto_3084", b"flee_battle_encounter_proto_3084", "fort_deploy_proto_110", b"fort_deploy_proto_110", "fort_details_proto_104", b"fort_details_proto_104", "fort_recall_proto_111", b"fort_recall_proto_111", "fort_search_proto_101", b"fort_search_proto_101", "fuse_pokemon_request_proto_3017", b"fuse_pokemon_request_proto_3017", "generate_combat_challenge_id_proto_991", b"generate_combat_challenge_id_proto_991", "generategmap_signed_url_proto_5035", b"generategmap_signed_url_proto_5035", "geofence_update_proto_360000", b"geofence_update_proto_360000", "geofence_update_proto_5033", b"geofence_update_proto_5033", "get_action_log_request_801", b"get_action_log_request_801", "get_additional_pokemon_details_proto_1725", b"get_additional_pokemon_details_proto_1725", "get_adventure_sync_fitness_report_request_proto_640005", b"get_adventure_sync_fitness_report_request_proto_640005", "get_adventure_sync_progress_proto_230002", b"get_adventure_sync_progress_proto_230002", "get_adventure_sync_settings_request_proto_5046", b"get_adventure_sync_settings_request_proto_5046", "get_adventure_sync_settings_request_proto_640002", b"get_adventure_sync_settings_request_proto_640002", "get_app_request_token_redirect_u_r_l_platform_request_proto_600007", b"get_app_request_token_redirect_u_r_l_platform_request_proto_600007", "get_available_submissions_proto_5014", b"get_available_submissions_proto_5014", "get_background_mode_settings_proto_230001", b"get_background_mode_settings_proto_230001", "get_battle_rejoin_status_proto_3062", b"get_battle_rejoin_status_proto_3062", "get_bonus_attracted_pokemon_proto_2350", b"get_bonus_attracted_pokemon_proto_2350", "get_bonuses_proto_2352", b"get_bonuses_proto_2352", "get_bread_lobby_details_proto_2457", b"get_bread_lobby_details_proto_2457", "get_buddy_history_proto_1355", b"get_buddy_history_proto_1355", "get_buddy_walked_proto_153", b"get_buddy_walked_proto_153", "get_change_pokemon_form_preview_request_proto_3021", b"get_change_pokemon_form_preview_request_proto_3021", "get_combat_challenge_proto_994", b"get_combat_challenge_proto_994", "get_combat_player_profile_proto_990", b"get_combat_player_profile_proto_990", "get_combat_results_proto_1003", b"get_combat_results_proto_1003", "get_contest_data_proto_2105", b"get_contest_data_proto_2105", "get_contest_entry_proto_2154", b"get_contest_entry_proto_2154", "get_contest_friend_entry_proto_2153", b"get_contest_friend_entry_proto_2153", "get_contests_unclaimed_rewards_proto_2106", b"get_contests_unclaimed_rewards_proto_2106", "get_daily_bonus_spawn_proto_3066", b"get_daily_bonus_spawn_proto_3066", "get_daily_encounter_proto_1601", b"get_daily_encounter_proto_1601", "get_eligible_combat_leagues_proto_2009", b"get_eligible_combat_leagues_proto_2009", "get_entered_contest_proto_2108", b"get_entered_contest_proto_2108", "get_event_rsvp_count_proto_3036", b"get_event_rsvp_count_proto_3036", "get_event_rsvps_proto_3031", b"get_event_rsvps_proto_3031", "get_fitness_report_proto_5025", b"get_fitness_report_proto_5025", "get_fitness_report_proto_640001", b"get_fitness_report_proto_640001", "get_fitness_rewards_proto_980", b"get_fitness_rewards_proto_980", "get_friendship_rewards_proto_955", b"get_friendship_rewards_proto_955", "get_hatched_eggs_proto_126", b"get_hatched_eggs_proto_126", "get_holoholo_inventory_proto_4", b"get_holoholo_inventory_proto_4", "get_inbox_proto_10105", b"get_inbox_proto_10105", "get_inbox_proto_809", b"get_inbox_proto_809", "get_incense_pokemon_proto_142", b"get_incense_pokemon_proto_142", "get_incense_recap_proto_2002", b"get_incense_recap_proto_2002", "get_incomplete_battles_proto_3092", b"get_incomplete_battles_proto_3092", "get_inventory_proto_5005", b"get_inventory_proto_5005", "get_iris_social_scene_proto_3019", b"get_iris_social_scene_proto_3019", "get_local_time_proto_12", b"get_local_time_proto_12", "get_map_forts_proto_1401", b"get_map_forts_proto_1401", "get_map_objects_detail_for_campfire_proto_6013", b"get_map_objects_detail_for_campfire_proto_6013", "get_map_objects_for_campfire_proto_6012", b"get_map_objects_for_campfire_proto_6012", "get_map_objects_proto_106", b"get_map_objects_proto_106", "get_matchmaking_status_proto_1302", b"get_matchmaking_status_proto_1302", "get_mega_level_up_preview_proto_3080", b"get_mega_level_up_preview_proto_3080", "get_memento_list_proto_1913", b"get_memento_list_proto_1913", "get_milestones_preview_proto_1805", b"get_milestones_preview_proto_1805", "get_milestones_proto_1803", b"get_milestones_proto_1803", "get_mp_summary_proto_2467", b"get_mp_summary_proto_2467", "get_new_quests_proto_900", b"get_new_quests_proto_900", "get_nintendo_account_proto_1710", b"get_nintendo_account_proto_1710", "get_nintendo_o_auth2_url_proto_1712", b"get_nintendo_o_auth2_url_proto_1712", "get_non_remote_tradable_pokemon_proto_2604", b"get_non_remote_tradable_pokemon_proto_2604", "get_npc_combat_rewards_proto_1005", b"get_npc_combat_rewards_proto_1005", "get_num_pokemon_in_iris_social_scene_proto_6005", b"get_num_pokemon_in_iris_social_scene_proto_6005", "get_num_station_assists_proto_2476", b"get_num_station_assists_proto_2476", "get_outstanding_warnings_request_proto_200000", b"get_outstanding_warnings_request_proto_200000", "get_outstanding_warnings_request_proto_5039", b"get_outstanding_warnings_request_proto_5039", "get_party_proto_2304", b"get_party_proto_2304", "get_pending_remote_trade_proto_2605", b"get_pending_remote_trade_proto_2605", "get_photobomb_proto_1103", b"get_photobomb_proto_1103", "get_player_arena_roster_proto_3100", b"get_player_arena_roster_proto_3100", "get_player_day_proto_9", b"get_player_day_proto_9", "get_player_pokemon_field_book_proto_3065", b"get_player_pokemon_field_book_proto_3065", "get_player_proto_2", b"get_player_proto_2", "get_player_raid_eligibility_proto_6003", b"get_player_raid_eligibility_proto_6003", "get_player_stamp_collections_proto_1901", b"get_player_stamp_collections_proto_1901", "get_player_status_proxy_proto_177", b"get_player_status_proxy_proto_177", "get_playergps_bookmarks_proto_22", b"get_playergps_bookmarks_proto_22", "get_pokemon_remote_trading_details_proto_2607", b"get_pokemon_remote_trading_details_proto_2607", "get_pokemon_size_leaderboard_entry_proto_2104", b"get_pokemon_size_leaderboard_entry_proto_2104", "get_pokemon_size_leaderboard_friend_entry_proto_2109", b"get_pokemon_size_leaderboard_friend_entry_proto_2109", "get_pokemon_tags_proto_1721", b"get_pokemon_tags_proto_1721", "get_pokemon_trading_cost_proto_2608", b"get_pokemon_trading_cost_proto_2608", "get_pokestop_encounter_proto_2005", b"get_pokestop_encounter_proto_2005", "get_published_routes_proto_1403", b"get_published_routes_proto_1403", "get_quest_details_proto_901", b"get_quest_details_proto_901", "get_quest_ui_proto_2008", b"get_quest_ui_proto_2008", "get_raid_details_proto_163", b"get_raid_details_proto_163", "get_raid_encounter_details_proto_3094", b"get_raid_encounter_details_proto_3094", "get_raid_lobby_counter_proto_2011", b"get_raid_lobby_counter_proto_2011", "get_raid_lobby_details_proto_3093", b"get_raid_lobby_details_proto_3093", "get_referral_code_proto_1800", b"get_referral_code_proto_1800", "get_remote_config_versions_proto_7", b"get_remote_config_versions_proto_7", "get_remote_tradable_pokemon_from_other_player_proto_2603", b"get_remote_tradable_pokemon_from_other_player_proto_2603", "get_reward_tiers_request_proto_310300", b"get_reward_tiers_request_proto_310300", "get_rocket_balloon_proto_1206", b"get_rocket_balloon_proto_1206", "get_route_by_short_code_proto_1429", b"get_route_by_short_code_proto_1429", "get_route_creations_proto_1424", b"get_route_creations_proto_1424", "get_route_draft_proto_1426", b"get_route_draft_proto_1426", "get_routes_proto_1405", b"get_routes_proto_1405", "get_save_for_later_entries_proto_2466", b"get_save_for_later_entries_proto_2466", "get_server_time_proto_11", b"get_server_time_proto_11", "get_simple_raid_details_proto_3091", b"get_simple_raid_details_proto_3091", "get_station_info_proto_3051", b"get_station_info_proto_3051", "get_stationed_pokemon_details_proto_2462", b"get_stationed_pokemon_details_proto_2462", "get_suggested_players_social_proto_3055", b"get_suggested_players_social_proto_3055", "get_supply_balloon_proto_3068", b"get_supply_balloon_proto_3068", "get_survey_eligibility_proto_3025", b"get_survey_eligibility_proto_3025", "get_time_travel_information_proto_3076", b"get_time_travel_information_proto_3076", "get_timedgroup_challenge_proto_1700", b"get_timedgroup_challenge_proto_1700", "get_trading_proto_974", b"get_trading_proto_974", "get_unfuse_pokemon_preview_request_proto_3023", b"get_unfuse_pokemon_preview_request_proto_3023", "get_vps_event_proto_3000", b"get_vps_event_proto_3000", "get_vs_seeker_status_proto_1304", b"get_vs_seeker_status_proto_1304", "get_web_token_proto_1107", b"get_web_token_proto_1107", "get_web_token_proto_5045", b"get_web_token_proto_5045", "get_weekly_challenge_info_proto_3041", b"get_weekly_challenge_info_proto_3041", "getcombat_downscaled_stats_proto_3090", b"getcombat_downscaled_stats_proto_3090", "getgame_config_versions_proto_21", b"getgame_config_versions_proto_21", "getgame_master_client_templates_proto_6", b"getgame_master_client_templates_proto_6", "getgeofenced_ad_proto_1820", b"getgeofenced_ad_proto_1820", "getgift_box_details_proto_952", b"getgift_box_details_proto_952", "getgmap_settings_proto_1105", b"getgmap_settings_proto_1105", "getgmap_settings_proto_5036", b"getgmap_settings_proto_5036", "getgym_badge_details_proto_812", b"getgym_badge_details_proto_812", "grant_expired_item_consolation_proto_3057", b"grant_expired_item_consolation_proto_3057", "gym_battle_attack_proto_158", b"gym_battle_attack_proto_158", "gym_deploy_proto_155", b"gym_deploy_proto_155", "gym_feed_pokemon_proto_164", b"gym_feed_pokemon_proto_164", "gym_start_session_proto_157", b"gym_start_session_proto_157", "gymget_info_proto_156", b"gymget_info_proto_156", "iap_get_active_subscriptions_request_proto_310201", b"iap_get_active_subscriptions_request_proto_310201", "iap_get_available_skus_and_balances_proto_310001", b"iap_get_available_skus_and_balances_proto_310001", "iap_get_available_skus_and_balances_proto_5020", b"iap_get_available_skus_and_balances_proto_5020", "iap_get_available_subscriptions_request_proto_310200", b"iap_get_available_subscriptions_request_proto_310200", "iap_get_user_request_proto_311101", b"iap_get_user_request_proto_311101", "iap_purchase_sku_proto_310000", b"iap_purchase_sku_proto_310000", "iap_purchase_sku_proto_5019", b"iap_purchase_sku_proto_5019", "iap_redeem_apple_receipt_proto_310101", b"iap_redeem_apple_receipt_proto_310101", "iap_redeem_apple_receipt_proto_5022", b"iap_redeem_apple_receipt_proto_5022", "iap_redeem_desktop_receipt_proto_310102", b"iap_redeem_desktop_receipt_proto_310102", "iap_redeem_desktop_receipt_proto_5023", b"iap_redeem_desktop_receipt_proto_5023", "iap_redeem_google_receipt_proto_310100", b"iap_redeem_google_receipt_proto_310100", "iap_redeem_google_receipt_proto_5021", b"iap_redeem_google_receipt_proto_5021", "iap_redeem_samsung_receipt_proto_310103", b"iap_redeem_samsung_receipt_proto_310103", "iap_redeem_samsung_receipt_proto_5037", b"iap_redeem_samsung_receipt_proto_5037", "iap_redeem_xsolla_receipt_request_proto_311100", b"iap_redeem_xsolla_receipt_request_proto_311100", "iap_setin_game_currency_exchange_rate_proto_310002", b"iap_setin_game_currency_exchange_rate_proto_310002", "incense_encounter_proto_143", b"incense_encounter_proto_143", "internal_accept_friendinvite_proto_10004", b"internal_accept_friendinvite_proto_10004", "internal_add_favorite_friend_request_10023", b"internal_add_favorite_friend_request_10023", "internal_add_login_action_proto_600000", b"internal_add_login_action_proto_600000", "internal_block_account_proto_10025", b"internal_block_account_proto_10025", "internal_cancel_friendinvite_proto_10003", b"internal_cancel_friendinvite_proto_10003", "internal_decline_friendinvite_proto_10005", b"internal_decline_friendinvite_proto_10005", "internal_dismiss_contact_list_update_request_20017", b"internal_dismiss_contact_list_update_request_20017", "internal_dismiss_outgoing_gameinvites_request_20012", b"internal_dismiss_outgoing_gameinvites_request_20012", "internal_gar_proxy_request_proto_600005", b"internal_gar_proxy_request_proto_600005", "internal_get_account_settings_proto_10022", b"internal_get_account_settings_proto_10022", "internal_get_client_feature_flags_request_20008", b"internal_get_client_feature_flags_request_20008", "internal_get_contact_listinfo_request_20016", b"internal_get_contact_listinfo_request_20016", "internal_get_facebook_friend_list_proto_10014", b"internal_get_facebook_friend_list_proto_10014", "internal_get_friend_code_proto_10013", b"internal_get_friend_code_proto_10013", "internal_get_friend_details_proto_10010", b"internal_get_friend_details_proto_10010", "internal_get_friend_details_proto_20007", b"internal_get_friend_details_proto_20007", "internal_get_friend_recommendation_request_20500", b"internal_get_friend_recommendation_request_20500", "internal_get_friends_list_proto_10006", b"internal_get_friends_list_proto_10006", "internal_get_outgoing_blocks_proto_10027", b"internal_get_outgoing_blocks_proto_10027", "internal_get_outgoing_friendinvites_proto_10007", b"internal_get_outgoing_friendinvites_proto_10007", "internal_get_photos_proto_10203", b"internal_get_photos_proto_10203", "internal_get_player_settings_proto_10017", b"internal_get_player_settings_proto_10017", "internal_get_player_settings_proto_818", b"internal_get_player_settings_proto_818", "internal_get_profile_request_20003", b"internal_get_profile_request_20003", "internal_get_signed_url_proto_10201", b"internal_get_signed_url_proto_10201", "internal_getincoming_friendinvites_proto_10008", b"internal_getincoming_friendinvites_proto_10008", "internal_getincoming_gameinvites_request_20010", b"internal_getincoming_gameinvites_request_20010", "internal_link_to_account_login_request_proto_600006", b"internal_link_to_account_login_request_proto_600006", "internal_list_friends_request_20006", b"internal_list_friends_request_20006", "internal_list_opt_out_notification_categories_request_proto_10106", b"internal_list_opt_out_notification_categories_request_proto_10106", "internal_notify_contact_list_friends_request_20018", b"internal_notify_contact_list_friends_request_20018", "internal_push_notification_registry_proto_10101", b"internal_push_notification_registry_proto_10101", "internal_refer_contact_list_friend_request_20015", b"internal_refer_contact_list_friend_request_20015", "internal_remove_favorite_friend_request_10024", b"internal_remove_favorite_friend_request_10024", "internal_remove_friend_proto_10009", b"internal_remove_friend_proto_10009", "internal_remove_login_action_proto_600001", b"internal_remove_login_action_proto_600001", "internal_replace_login_action_proto_600003", b"internal_replace_login_action_proto_600003", "internal_search_player_proto_10000", b"internal_search_player_proto_10000", "internal_send_contact_list_friendinvite_request_20014", b"internal_send_contact_list_friendinvite_request_20014", "internal_send_friendinvite_proto_10002", b"internal_send_friendinvite_proto_10002", "internal_set_account_settings_proto_10021", b"internal_set_account_settings_proto_10021", "internal_set_birthday_request_proto_600004", b"internal_set_birthday_request_proto_600004", "internal_setin_game_currency_exchange_rate_proto_5032", b"internal_setin_game_currency_exchange_rate_proto_5032", "internal_submitimage_proto_10202", b"internal_submitimage_proto_10202", "internal_sync_contact_list_request_20013", b"internal_sync_contact_list_request_20013", "internal_unblock_account_proto_10026", b"internal_unblock_account_proto_10026", "internal_update_facebook_status_proto_10015", b"internal_update_facebook_status_proto_10015", "internal_update_friendship_request_20002", b"internal_update_friendship_request_20002", "internal_update_notification_proto_10103", b"internal_update_notification_proto_10103", "internal_update_profile_request_20001", b"internal_update_profile_request_20001", "internal_updateincoming_gameinvite_request_20011", b"internal_updateincoming_gameinvite_request_20011", "internalinvite_facebook_friend_proto_10011", b"internalinvite_facebook_friend_proto_10011", "internalinvite_game_request_20004", b"internalinvite_game_request_20004", "internalis_account_blocked_proto_10028", b"internalis_account_blocked_proto_10028", "internalis_my_friend_proto_10012", b"internalis_my_friend_proto_10012", "invasion_encounter_proto_1204", b"invasion_encounter_proto_1204", "is_sku_available_proto_172", b"is_sku_available_proto_172", "join_bread_lobby_proto_2450", b"join_bread_lobby_proto_2450", "join_buddy_multiplayer_session_proto_1457", b"join_buddy_multiplayer_session_proto_1457", "join_lobby_proto_159", b"join_lobby_proto_159", "join_party_proto_2301", b"join_party_proto_2301", "kick_other_player_from_party_proto_3016", b"kick_other_player_from_party_proto_3016", "leave_breadlobby_proto_2455", b"leave_breadlobby_proto_2455", "leave_buddy_multiplayer_session_proto_1458", b"leave_buddy_multiplayer_session_proto_1458", "leave_party_proto_2303", b"leave_party_proto_2303", "leave_weekly_challenge_matchmaking_proto_3064", b"leave_weekly_challenge_matchmaking_proto_3064", "leavelobby_proto_160", b"leavelobby_proto_160", "level_up_rewards_proto_128", b"level_up_rewards_proto_128", "lift_user_age_gate_confirmation_proto_830", b"lift_user_age_gate_confirmation_proto_830", "like_route_pin_proto_1727", b"like_route_pin_proto_1727", "list_avatar_appearance_items_proto_410", b"list_avatar_appearance_items_proto_410", "list_avatar_customizations_proto_807", b"list_avatar_customizations_proto_807", "list_avatar_store_items_proto_409", b"list_avatar_store_items_proto_409", "list_device_verification_challenges_request_proto_250102", b"list_device_verification_challenges_request_proto_250102", "list_friend_activities_request_proto_10029", b"list_friend_activities_request_proto_10029", "list_gym_badges_proto_811", b"list_gym_badges_proto_811", "list_player_devices_request_proto_250101", b"list_player_devices_request_proto_250101", "list_route_badges_proto_1409", b"list_route_badges_proto_1409", "list_route_stamps_proto_1411", b"list_route_stamps_proto_1411", "location_ping_proto_360001", b"location_ping_proto_360001", "location_ping_proto_5034", b"location_ping_proto_5034", "loot_station_proto_2461", b"loot_station_proto_2461", "maps_client_telemetry_batch_proto_610000", b"maps_client_telemetry_batch_proto_610000", "mark_fieldbook_seen_request_proto_3078", b"mark_fieldbook_seen_request_proto_3078", "mark_read_news_article_proto_817", b"mark_read_news_article_proto_817", "mark_remote_tradable_proto_2602", b"mark_remote_tradable_proto_2602", "mark_save_for_later_proto_2463", b"mark_save_for_later_proto_2463", "mark_tutorial_complete_proto_406", b"mark_tutorial_complete_proto_406", "markmilestone_as_viewed_proto_1804", b"markmilestone_as_viewed_proto_1804", "mega_evolve_pokemon_proto_1502", b"mega_evolve_pokemon_proto_1502", "mega_level_up_proto_3079", b"mega_level_up_proto_3079", "natural_art_poi_encounter_proto_3070", b"natural_art_poi_encounter_proto_3070", "neutral_avatar_badge_reward_proto_450", b"neutral_avatar_badge_reward_proto_450", "nickname_pokemon_proto_149", b"nickname_pokemon_proto_149", "npc_open_gift_proto_2402", b"npc_open_gift_proto_2402", "npc_route_gift_proto_1423", b"npc_route_gift_proto_1423", "npc_send_gift_proto_2401", b"npc_send_gift_proto_2401", "npc_update_state_proto_2400", b"npc_update_state_proto_2400", "open_buddy_gift_proto_1353", b"open_buddy_gift_proto_1353", "open_combat_challenge_proto_993", b"open_combat_challenge_proto_993", "open_combat_session_proto_1000", b"open_combat_session_proto_1000", "open_gift_proto_951", b"open_gift_proto_951", "open_invasion_combat_session_proto_1202", b"open_invasion_combat_session_proto_1202", "open_npc_combat_session_proto_1007", b"open_npc_combat_session_proto_1007", "open_sponsored_gift_proto_1650", b"open_sponsored_gift_proto_1650", "open_supply_balloon_proto_3069", b"open_supply_balloon_proto_3069", "open_trading_proto_970", b"open_trading_proto_970", "party_send_dark_launch_logproto_2306", b"party_send_dark_launch_logproto_2306", "party_update_locationproto_2305", b"party_update_locationproto_2305", "ping_requestproto_5007", b"ping_requestproto_5007", "platform_fetch_newsfeed_request_5049", b"platform_fetch_newsfeed_request_5049", "platform_mark_newsfeed_read_request_5050", b"platform_mark_newsfeed_read_request_5050", "player_spawnablepokemonproto_2007", b"player_spawnablepokemonproto_2007", "playerprofileproto_121", b"playerprofileproto_121", "power_uppokestop_encounterproto_1900", b"power_uppokestop_encounterproto_1900", "prepare_bread_lobbyproto_2453", b"prepare_bread_lobbyproto_2453", "preview_contributeparty_itemproto_3015", b"preview_contributeparty_itemproto_3015", "process_tappableproto_1408", b"process_tappableproto_1408", "process_tappableproto_1416", b"process_tappableproto_1416", "processplayer_inboxproto_3024", b"processplayer_inboxproto_3024", "profanity_checkproto_1653", b"profanity_checkproto_1653", "progress_questproto_906", b"progress_questproto_906", "progress_routeproto_1406", b"progress_routeproto_1406", "propose_remote_tradeproto_2600", b"propose_remote_tradeproto_2600", "proxy_requestproto_5012", b"proxy_requestproto_5012", "pt_fiveproto_2504", b"pt_fiveproto_2504", "pt_fourproto_2503", b"pt_fourproto_2503", "purifypokemonproto_1205", b"purifypokemonproto_1205", "push_notification_registryproto_5000", b"push_notification_registryproto_5000", "quest_encounter_proto_904", b"quest_encounter_proto_904", "quit_combat_proto_1002", b"quit_combat_proto_1002", "rateroute_proto_1412", b"rateroute_proto_1412", "read_quest_dialog_proto_908", b"read_quest_dialog_proto_908", "reassign_player_proto_169", b"reassign_player_proto_169", "recall_arenaroster_proto_3099", b"recall_arenaroster_proto_3099", "recallroute_draft_proto_1421", b"recallroute_draft_proto_1421", "recycle_item_proto_137", b"recycle_item_proto_137", "redeem_passcoderequest_proto_5006", b"redeem_passcoderequest_proto_5006", "redeem_premium_gift_for_user_proto_3089", b"redeem_premium_gift_for_user_proto_3089", "redeem_ticket_gift_for_friend_proto_2001", b"redeem_ticket_gift_for_friend_proto_2001", "refresh_proximity_tokensrequest_proto_362000", b"refresh_proximity_tokensrequest_proto_362000", "register_background_device_action_proto_230000", b"register_background_device_action_proto_230000", "register_background_device_action_proto_8", b"register_background_device_action_proto_8", "register_device_action_proto_250100", b"register_device_action_proto_250100", "register_sfidarequest_800", b"register_sfidarequest_800", "release_pokemon_proto_112", b"release_pokemon_proto_112", "release_stationed_pokemon_proto_2472", b"release_stationed_pokemon_proto_2472", "remote_gift_pingrequest_proto_1503", b"remote_gift_pingrequest_proto_1503", "remove_campfire_forreferee_proto_6002", b"remove_campfire_forreferee_proto_6002", "remove_login_action_proto_5009", b"remove_login_action_proto_5009", "remove_player_devicerequest_proto_250104", b"remove_player_devicerequest_proto_250104", "remove_pokemon_size_leaderboard_entry_proto_2103", b"remove_pokemon_size_leaderboard_entry_proto_2103", "remove_ptc_login_action_proto_3007", b"remove_ptc_login_action_proto_3007", "remove_quest_proto_903", b"remove_quest_proto_903", "remove_save_for_later_proto_2465", b"remove_save_for_later_proto_2465", "replace_login_action_proto_5015", b"replace_login_action_proto_5015", "report_ad_feedbackrequest_1716", b"report_ad_feedbackrequest_1716", "report_ad_interaction_proto_1651", b"report_ad_interaction_proto_1651", "report_proximity_contactsrequest_proto_362001", b"report_proximity_contactsrequest_proto_362001", "report_station_proto_2470", b"report_station_proto_2470", "reportroute_proto_1415", b"reportroute_proto_1415", "resend_device_verification_emailrequest_proto_250105", b"resend_device_verification_emailrequest_proto_250105", "respondremote_trade_proto_2606", b"respondremote_trade_proto_2606", "rotating_spawn_encounter_proto_3095", b"rotating_spawn_encounter_proto_3095", "route_nearby_notif_shown_proto_1422", b"route_nearby_notif_shown_proto_1422", "route_update_seen_proto_1420", b"route_update_seen_proto_1420", "saturday_complete_proto_828", b"saturday_complete_proto_828", "saturdaystart_proto_827", b"saturdaystart_proto_827", "save_combat_player_preferences_proto_999", b"save_combat_player_preferences_proto_999", "save_player_preferences_proto_1652", b"save_player_preferences_proto_1652", "save_playersnapshot_proto_954", b"save_playersnapshot_proto_954", "savesocial_playersettings_proto_10016", b"savesocial_playersettings_proto_10016", "savesocial_playersettings_proto_959", b"savesocial_playersettings_proto_959", "savestamp_proto_1902", b"savestamp_proto_1902", "send_bread_battle_invitation_proto_1505", b"send_bread_battle_invitation_proto_1505", "send_event_rsvp_invitation_proto_3039", b"send_event_rsvp_invitation_proto_3039", "send_friend_invite_via_referral_code_proto_1802", b"send_friend_invite_via_referral_code_proto_1802", "send_friend_request_via_player_id_proto_2010", b"send_friend_request_via_player_id_proto_2010", "send_gift_proto_950", b"send_gift_proto_950", "send_party_invitation_proto_2310", b"send_party_invitation_proto_2310", "send_party_invitation_proto_3008", b"send_party_invitation_proto_3008", "send_probe_proto_1020", b"send_probe_proto_1020", "send_raid_invitation_proto_1504", b"send_raid_invitation_proto_1504", "set_avatar_item_as_viewed_proto_808", b"set_avatar_item_as_viewed_proto_808", "set_avatar_proto_404", b"set_avatar_proto_404", "set_birthday_request_proto_5048", b"set_birthday_request_proto_5048", "set_bread_lobby_public_proto_2452", b"set_bread_lobby_public_proto_2452", "set_buddy_pokemon_proto_152", b"set_buddy_pokemon_proto_152", "set_contactsettings_proto_151", b"set_contactsettings_proto_151", "set_favorite_pokemon_proto_148", b"set_favorite_pokemon_proto_148", "set_friend_nickname_proto_957", b"set_friend_nickname_proto_957", "set_friend_premium_gift_preference_proto_963", b"set_friend_premium_gift_preference_proto_963", "set_lobby_pokemon_proto_162", b"set_lobby_pokemon_proto_162", "set_lobby_visibility_proto_161", b"set_lobby_visibility_proto_161", "set_neutral_avatar_proto_408", b"set_neutral_avatar_proto_408", "set_player_team_proto_405", b"set_player_team_proto_405", "set_playerstatus_proto_20", b"set_playerstatus_proto_20", "set_pokemon_tags_for_pokemon_proto_1720", b"set_pokemon_tags_for_pokemon_proto_1720", "sfida_associate_request_822", b"sfida_associate_request_822", "sfida_capture_request_806", b"sfida_capture_request_806", "sfida_certification_request_802", b"sfida_certification_request_802", "sfida_check_pairing_request_823", b"sfida_check_pairing_request_823", "sfida_disassociate_request_824", b"sfida_disassociate_request_824", "sfida_dowser_request_805", b"sfida_dowser_request_805", "sfida_update_request_803", b"sfida_update_request_803", "skip_enter_referral_code_proto_1915", b"skip_enter_referral_code_proto_1915", "smart_glassessyncsettings_request_proto_3027", b"smart_glassessyncsettings_request_proto_3027", "softsfida_capture_proto_833", b"softsfida_capture_proto_833", "softsfida_location_update_proto_834", b"softsfida_location_update_proto_834", "softsfida_pause_proto_832", b"softsfida_pause_proto_832", "softsfida_recap_proto_835", b"softsfida_recap_proto_835", "softsfidastart_proto_831", b"softsfidastart_proto_831", "spawn_debug_pokemon_proto_3096", b"spawn_debug_pokemon_proto_3096", "start_bread_battle_proto_2456", b"start_bread_battle_proto_2456", "start_incident_proto_1200", b"start_incident_proto_1200", "start_mp_walk_quest_proto_2458", b"start_mp_walk_quest_proto_2458", "start_party_proto_2302", b"start_party_proto_2302", "start_party_quest_proto_2308", b"start_party_quest_proto_2308", "start_pvp_battle_proto_3071", b"start_pvp_battle_proto_3071", "start_quest_incident_proto_907", b"start_quest_incident_proto_907", "start_raid_battle_proto_165", b"start_raid_battle_proto_165", "start_rocket_balloon_incident_proto_1207", b"start_rocket_balloon_incident_proto_1207", "start_route_proto_1404", b"start_route_proto_1404", "start_team_leader_battle_proto_3059", b"start_team_leader_battle_proto_3059", "start_tgr_battle_proto_3056", b"start_tgr_battle_proto_3056", "start_weekly_challenge_group_matchmaking_proto_3047", b"start_weekly_challenge_group_matchmaking_proto_3047", "station_arena_roster_proto_3098", b"station_arena_roster_proto_3098", "station_pokemon_proto_2460", b"station_pokemon_proto_2460", "submit_combat_challenge_pokemons_proto_998", b"submit_combat_challenge_pokemons_proto_998", "submit_new_poi_proto_5011", b"submit_new_poi_proto_5011", "submit_route_draft_proto_1402", b"submit_route_draft_proto_1402", "sync_battle_inventory_proto_3011", b"sync_battle_inventory_proto_3011", "sync_weekly_challenge_matchmakingstatus_proto_3048", b"sync_weekly_challenge_matchmakingstatus_proto_3048", "titan_async_file_upload_complete_proto_620402", b"titan_async_file_upload_complete_proto_620402", "titan_generate_gmap_signed_url_proto_620300", b"titan_generate_gmap_signed_url_proto_620300", "titan_get_a_r_mapping_settings_proto_620403", b"titan_get_a_r_mapping_settings_proto_620403", "titan_get_available_submissions_proto_620001", b"titan_get_available_submissions_proto_620001", "titan_get_gmap_settings_proto_620301", b"titan_get_gmap_settings_proto_620301", "titan_get_grapeshot_upload_url_proto_620401", b"titan_get_grapeshot_upload_url_proto_620401", "titan_get_image_gallery_settings_proto_620502", b"titan_get_image_gallery_settings_proto_620502", "titan_get_images_for_poi_proto_620500", b"titan_get_images_for_poi_proto_620500", "titan_get_player_submission_validation_settings_proto_620003", b"titan_get_player_submission_validation_settings_proto_620003", "titan_get_pois_in_radius_proto_620601", b"titan_get_pois_in_radius_proto_620601", "titan_poi_video_submission_metadata_proto_620400", b"titan_poi_video_submission_metadata_proto_620400", "titan_submit_new_poi_proto_620000", b"titan_submit_new_poi_proto_620000", "titan_submit_player_image_vote_for_poi_proto_620501", b"titan_submit_player_image_vote_for_poi_proto_620501", "titan_submit_poi_category_vote_record_proto_620106", b"titan_submit_poi_category_vote_record_proto_620106", "titan_submit_poi_image_proto_5041", b"titan_submit_poi_image_proto_5041", "titan_submit_poi_image_proto_620100", b"titan_submit_poi_image_proto_620100", "titan_submit_poi_location_update_proto_5043", b"titan_submit_poi_location_update_proto_5043", "titan_submit_poi_location_update_proto_620102", b"titan_submit_poi_location_update_proto_620102", "titan_submit_poitakedown_request_proto_5044", b"titan_submit_poitakedown_request_proto_5044", "titan_submit_poitakedown_request_proto_620103", b"titan_submit_poitakedown_request_proto_620103", "titan_submit_poitext_metadata_update_proto_5042", b"titan_submit_poitext_metadata_update_proto_5042", "titan_submit_poitext_metadata_update_proto_620101", b"titan_submit_poitext_metadata_update_proto_620101", "titan_submit_sponsor_poi_location_update_proto_620105", b"titan_submit_sponsor_poi_location_update_proto_620105", "titan_submit_sponsor_poi_report_proto_620104", b"titan_submit_sponsor_poi_report_proto_620104", "transfer_contest_entry_proto_2152", b"transfer_contest_entry_proto_2152", "transfer_pokemon_size_leaderboard_entry_proto_2102", b"transfer_pokemon_size_leaderboard_entry_proto_2102", "transfer_pokemonto_pokemon_home_proto_1713", b"transfer_pokemonto_pokemon_home_proto_1713", "unfuse_pokemon_request_proto_3018", b"unfuse_pokemon_request_proto_3018", "unlink_nintendo_account_proto_1711", b"unlink_nintendo_account_proto_1711", "unlock_pokemon_move_proto_1004", b"unlock_pokemon_move_proto_1004", "unlock_temporary_evolution_level_proto_1506", b"unlock_temporary_evolution_level_proto_1506", "update_adventure_sync_fitness_request_proto_640004", b"update_adventure_sync_fitness_request_proto_640004", "update_adventure_sync_settings_request_proto_5047", b"update_adventure_sync_settings_request_proto_5047", "update_adventure_sync_settings_request_proto_640003", b"update_adventure_sync_settings_request_proto_640003", "update_breadcrumb_history_request_proto_361000", b"update_breadcrumb_history_request_proto_361000", "update_bulk_player_location_request_proto_360002", b"update_bulk_player_location_request_proto_360002", "update_combat_proto_1001", b"update_combat_proto_1001", "update_contest_entry_proto_2151", b"update_contest_entry_proto_2151", "update_device_verification_request_proto_250103", b"update_device_verification_request_proto_250103", "update_event_rsvp_selection_proto_3040", b"update_event_rsvp_selection_proto_3040", "update_field_book_post_catch_pokemon_proto_3075", b"update_field_book_post_catch_pokemon_proto_3075", "update_invasion_battle_proto_1203", b"update_invasion_battle_proto_1203", "update_iris_social_scene_proto_3020", b"update_iris_social_scene_proto_3020", "update_notification_proto_5002", b"update_notification_proto_5002", "update_player_gps_bookmarks_proto_23", b"update_player_gps_bookmarks_proto_23", "update_pokemon_size_leaderboard_entry_proto_2101", b"update_pokemon_size_leaderboard_entry_proto_2101", "update_postcard_proto_1911", b"update_postcard_proto_1911", "update_route_draft_proto_1400", b"update_route_draft_proto_1400", "update_survey_eligibility_proto_3026", b"update_survey_eligibility_proto_3026", "update_trading_proto_971", b"update_trading_proto_971", "update_vps_event_proto_3001", b"update_vps_event_proto_3001", "upgrade_pokemon_proto_147", b"upgrade_pokemon_proto_147", "upload_combat_client_log_proto_1916", b"upload_combat_client_log_proto_1916", "upload_raid_client_log_proto_1914", b"upload_raid_client_log_proto_1914", "use_incense_action_proto_141", b"use_incense_action_proto_141", "use_item_battle_boost_proto_174", b"use_item_battle_boost_proto_174", "use_item_bulk_heal_proto_173", b"use_item_bulk_heal_proto_173", "use_item_capture_proto_114", b"use_item_capture_proto_114", "use_item_egg_incubator_proto_140", b"use_item_egg_incubator_proto_140", "use_item_encounter_proto_154", b"use_item_encounter_proto_154", "use_item_lucky_friend_applicator_proto_175", b"use_item_lucky_friend_applicator_proto_175", "use_item_move_reroll_proto_813", b"use_item_move_reroll_proto_813", "use_item_mp_replenish_proto_2468", b"use_item_mp_replenish_proto_2468", "use_item_potion_proto_113", b"use_item_potion_proto_113", "use_item_rare_candy_proto_814", b"use_item_rare_candy_proto_814", "use_item_revive_proto_116", b"use_item_revive_proto_116", "use_item_stardust_boost_proto_168", b"use_item_stardust_boost_proto_168", "use_item_stat_increase_proto_176", b"use_item_stat_increase_proto_176", "use_item_xp_boost_proto_139", b"use_item_xp_boost_proto_139", "use_non_combat_move_request_proto_2014", b"use_non_combat_move_request_proto_2014", "use_save_for_later_proto_2464", b"use_save_for_later_proto_2464", "verify_challenge_proto_601", b"verify_challenge_proto_601", "view_route_pin_proto_1728", b"view_route_pin_proto_1728", "vs_seeker_reward_encounter_proto_1307", b"vs_seeker_reward_encounter_proto_1307", "vs_seeker_start_matchmaking_proto_1300", b"vs_seeker_start_matchmaking_proto_1300", "waina_get_rewards_request_825", b"waina_get_rewards_request_825", "waina_submit_sleep_data_request_826", b"waina_submit_sleep_data_request_826", "worldwide_roaming_encounter_proto_3097", b"worldwide_roaming_encounter_proto_3097"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["accept_combat_challenge_proto_995", b"accept_combat_challenge_proto_995", "acknowledge_punishment_proto_10", b"acknowledge_punishment_proto_10", "acknowledge_view_latest_incense_recap_proto_2003", b"acknowledge_view_latest_incense_recap_proto_2003", "acknowledge_warnings_request_proto_200001", b"acknowledge_warnings_request_proto_200001", "acknowledge_warnings_request_proto_5040", b"acknowledge_warnings_request_proto_5040", "activate_vs_seeker_proto_1308", b"activate_vs_seeker_proto_1308", "add_fort_modifier_proto_144", b"add_fort_modifier_proto_144", "add_loginaction_proto_5008", b"add_loginaction_proto_5008", "add_ptc_loginaction_proto_3002", b"add_ptc_loginaction_proto_3002", "add_referrer_proto_1801", b"add_referrer_proto_1801", "age_confirmation_proto_3052", b"age_confirmation_proto_3052", "appeal_route_proto_1425", b"appeal_route_proto_1425", "asset_digest_request_proto_300", b"asset_digest_request_proto_300", "asset_version_proto_302", b"asset_version_proto_302", "attack_raid_battle_proto_166", b"attack_raid_battle_proto_166", "attracted_pokemon_encounter_proto_1417", b"attracted_pokemon_encounter_proto_1417", "auth_register_background_deviceaction_proto_5028", b"auth_register_background_deviceaction_proto_5028", "award_free_raid_ticket_proto_815", b"award_free_raid_ticket_proto_815", "badge_reward_encounter_request_proto_2360", b"badge_reward_encounter_request_proto_2360", "beluga_transaction_complete_proto_820", b"beluga_transaction_complete_proto_820", "beluga_transaction_start_proto_819", b"beluga_transaction_start_proto_819", "boot_raid_proto_2004", b"boot_raid_proto_2004", "buddy_feeding_proto_1352", b"buddy_feeding_proto_1352", "buddy_map_proto_1350", b"buddy_map_proto_1350", "buddy_petting_proto_1354", b"buddy_petting_proto_1354", "buddy_stats_proto_1351", b"buddy_stats_proto_1351", "butterfly_collector_reward_encounter_proto_request_1724", b"butterfly_collector_reward_encounter_proto_request_1724", "can_report_route_proto_1418", b"can_report_route_proto_1418", "cancel_event_rsvp_proto_3033", b"cancel_event_rsvp_proto_3033", "cancel_matchmaking_proto_1301", b"cancel_matchmaking_proto_1301", "cancel_party_invite_proto_2312", b"cancel_party_invite_proto_2312", "cancel_remote_trade_proto_2601", b"cancel_remote_trade_proto_2601", "cancel_route_proto_1410", b"cancel_route_proto_1410", "cancel_trading_proto_973", b"cancel_trading_proto_973", "cancelcombatchallenge_proto_997", b"cancelcombatchallenge_proto_997", "canclaim_ptc_reward_action_proto_3004", b"canclaim_ptc_reward_action_proto_3004", "catch_pokemon_proto_103", b"catch_pokemon_proto_103", "change_pokemon_form_proto_1722", b"change_pokemon_form_proto_1722", "change_stampcollection_player_data_proto_1905", b"change_stampcollection_player_data_proto_1905", "change_stat_increase_goal_proto_3053", b"change_stat_increase_goal_proto_3053", "change_team_proto_1106", b"change_team_proto_1106", "check_awarded_badges_proto_129", b"check_awarded_badges_proto_129", "check_gifting_eligibility_proto_2000", b"check_gifting_eligibility_proto_2000", "check_photobomb_proto_1101", b"check_photobomb_proto_1101", "check_pokemon_size_leaderboard_eligibility_proto_2100", b"check_pokemon_size_leaderboard_eligibility_proto_2100", "check_send_gift_proto_956", b"check_send_gift_proto_956", "check_stamp_giftability_proto_1906", b"check_stamp_giftability_proto_1906", "checkchallenge_proto_600", b"checkchallenge_proto_600", "checkcontest_eligibility_proto_2150", b"checkcontest_eligibility_proto_2150", "choose_global_ticketed_event_variant_proto_1723", b"choose_global_ticketed_event_variant_proto_1723", "claim_event_pass_rewards_request_proto_3034", b"claim_event_pass_rewards_request_proto_3034", "claim_event_pass_rewards_request_proto_3035", b"claim_event_pass_rewards_request_proto_3035", "claim_ptc_linking_reward_proto_3003", b"claim_ptc_linking_reward_proto_3003", "claim_stampcollection_reward_proto_1904", b"claim_stampcollection_reward_proto_1904", "claim_vs_seeker_rewards_proto_1306", b"claim_vs_seeker_rewards_proto_1306", "claimcodename_request_proto_403", b"claimcodename_request_proto_403", "claimcontests_rewards_proto_2107", b"claimcontests_rewards_proto_2107", "client_telemetry_batch_proto_5018", b"client_telemetry_batch_proto_5018", "client_telemetry_settings_request_proto_5026", b"client_telemetry_settings_request_proto_5026", "client_telemetry_settings_request_proto_610001", b"client_telemetry_settings_request_proto_610001", "collect_daily_bonus_proto_138", b"collect_daily_bonus_proto_138", "combat_friend_request_proto_1006", b"combat_friend_request_proto_1006", "combat_sync_server_offset_proto_1917", b"combat_sync_server_offset_proto_1917", "complete_all_quest_proto_3063", b"complete_all_quest_proto_3063", "complete_bread_battle_proto_2473", b"complete_bread_battle_proto_2473", "complete_invasion_dialogue_proto_1201", b"complete_invasion_dialogue_proto_1201", "complete_milestone_proto_1806", b"complete_milestone_proto_1806", "complete_party_quest_proto_2309", b"complete_party_quest_proto_2309", "complete_pvp_battle_proto_3072", b"complete_pvp_battle_proto_3072", "complete_quest_proto_902", b"complete_quest_proto_902", "complete_quest_stampcard_proto_905", b"complete_quest_stampcard_proto_905", "complete_raid_battle_proto_3010", b"complete_raid_battle_proto_3010", "complete_snapshot_session_proto_1110", b"complete_snapshot_session_proto_1110", "complete_team_leader_battle_proto_3060", b"complete_team_leader_battle_proto_3060", "complete_tgr_battle_proto_3058", b"complete_tgr_battle_proto_3058", "complete_visit_page_quest_proto_3030", b"complete_visit_page_quest_proto_3030", "complete_vs_seeker_and_restartcharging_proto_1303", b"complete_vs_seeker_and_restartcharging_proto_1303", "complete_wild_snapshot_session_proto_1111", b"complete_wild_snapshot_session_proto_1111", "completecompetitive_season_proto_1305", b"completecompetitive_season_proto_1305", "confirm_photobomb_proto_1102", b"confirm_photobomb_proto_1102", "confirm_trading_proto_972", b"confirm_trading_proto_972", "consume_party_items_proto_3006", b"consume_party_items_proto_3006", "consume_stickers_proto_3009", b"consume_stickers_proto_3009", "contribute_party_item_proto_3005", b"contribute_party_item_proto_3005", "convertcandy_to_xlcandy_proto_171", b"convertcandy_to_xlcandy_proto_171", "create_buddy_multiplayer_session_proto_1456", b"create_buddy_multiplayer_session_proto_1456", "create_bug_report_proto_3088", b"create_bug_report_proto_3088", "create_event_rsvp_proto_3032", b"create_event_rsvp_proto_3032", "create_party_proto_2300", b"create_party_proto_2300", "create_pokemon_tag_proto_1717", b"create_pokemon_tag_proto_1717", "create_postcard_proto_1910", b"create_postcard_proto_1910", "create_route_draft_proto_1413", b"create_route_draft_proto_1413", "create_route_pin_proto_1726", b"create_route_pin_proto_1726", "create_route_shortcode_proto_1428", b"create_route_shortcode_proto_1428", "createcombatchallenge_proto_992", b"createcombatchallenge_proto_992", "daily_bonus_spawn_encounter_proto_3067", b"daily_bonus_spawn_encounter_proto_3067", "daily_encounter_proto_1602", b"daily_encounter_proto_1602", "day_night_poi_encounter_proto_3077", b"day_night_poi_encounter_proto_3077", "debug_egg_statistics_proto_3083", b"debug_egg_statistics_proto_3083", "debug_encounter_statistics_proto_3061", b"debug_encounter_statistics_proto_3061", "debug_pokemon_encounter_proto_3086", b"debug_pokemon_encounter_proto_3086", "debug_resetdaily_mp_progress_proto_2471", b"debug_resetdaily_mp_progress_proto_2471", "debug_test_setup_proto_3085", b"debug_test_setup_proto_3085", "decline_combat_challenge_proto_996", b"decline_combat_challenge_proto_996", "delete_gift_from_inventory_proto_958", b"delete_gift_from_inventory_proto_958", "delete_gift_proto_953", b"delete_gift_proto_953", "delete_pokemon_tag_proto_1718", b"delete_pokemon_tag_proto_1718", "delete_postcards_proto_1909", b"delete_postcards_proto_1909", "delete_routedraft_proto_1414", b"delete_routedraft_proto_1414", "dequeue_questdialogue_proto_909", b"dequeue_questdialogue_proto_909", "disk_encounter_proto_145", b"disk_encounter_proto_145", "download_gm_templates_request_proto_5004", b"download_gm_templates_request_proto_5004", "download_settings_action_proto_5", b"download_settings_action_proto_5", "download_url_request_proto_301", b"download_url_request_proto_301", "echo_proto_666", b"echo_proto_666", "edit_pokemon_tag_proto_1719", b"edit_pokemon_tag_proto_1719", "enable_campfire_for_referee_proto_6001", b"enable_campfire_for_referee_proto_6001", "encounter_photobomb_proto_1104", b"encounter_photobomb_proto_1104", "encounter_pokestopencounter_proto_2006", b"encounter_pokestopencounter_proto_2006", "encounter_proto_102", b"encounter_proto_102", "encounter_station_spawn_proto_2475", b"encounter_station_spawn_proto_2475", "encounter_tutorial_complete_proto_127", b"encounter_tutorial_complete_proto_127", "end_pokemon_training_proto_3054", b"end_pokemon_training_proto_3054", "enhance_bread_move_proto_2459", b"enhance_bread_move_proto_2459", "evolve_pokemon_proto_125", b"evolve_pokemon_proto_125", "favorite_route_proto_1427", b"favorite_route_proto_1427", "fetch_all_news_proto_816", b"fetch_all_news_proto_816", "fitness_update_proto_5024", b"fitness_update_proto_5024", "fitness_update_proto_640000", b"fitness_update_proto_640000", "flee_battle_encounter_proto_3084", b"flee_battle_encounter_proto_3084", "fort_deploy_proto_110", b"fort_deploy_proto_110", "fort_details_proto_104", b"fort_details_proto_104", "fort_recall_proto_111", b"fort_recall_proto_111", "fort_search_proto_101", b"fort_search_proto_101", "fuse_pokemon_request_proto_3017", b"fuse_pokemon_request_proto_3017", "generate_combat_challenge_id_proto_991", b"generate_combat_challenge_id_proto_991", "generategmap_signed_url_proto_5035", b"generategmap_signed_url_proto_5035", "geofence_update_proto_360000", b"geofence_update_proto_360000", "geofence_update_proto_5033", b"geofence_update_proto_5033", "get_action_log_request_801", b"get_action_log_request_801", "get_additional_pokemon_details_proto_1725", b"get_additional_pokemon_details_proto_1725", "get_adventure_sync_fitness_report_request_proto_640005", b"get_adventure_sync_fitness_report_request_proto_640005", "get_adventure_sync_progress_proto_230002", b"get_adventure_sync_progress_proto_230002", "get_adventure_sync_settings_request_proto_5046", b"get_adventure_sync_settings_request_proto_5046", "get_adventure_sync_settings_request_proto_640002", b"get_adventure_sync_settings_request_proto_640002", "get_app_request_token_redirect_u_r_l_platform_request_proto_600007", b"get_app_request_token_redirect_u_r_l_platform_request_proto_600007", "get_available_submissions_proto_5014", b"get_available_submissions_proto_5014", "get_battle_rejoin_status_proto_3062", b"get_battle_rejoin_status_proto_3062", "get_bonus_attracted_pokemon_proto_2350", b"get_bonus_attracted_pokemon_proto_2350", "get_bonuses_proto_2352", b"get_bonuses_proto_2352", "get_bread_lobby_details_proto_2457", b"get_bread_lobby_details_proto_2457", "get_buddy_history_proto_1355", b"get_buddy_history_proto_1355", "get_buddy_walked_proto_153", b"get_buddy_walked_proto_153", "get_change_pokemon_form_preview_request_proto_3021", b"get_change_pokemon_form_preview_request_proto_3021", "get_combat_challenge_proto_994", b"get_combat_challenge_proto_994", "get_combat_player_profile_proto_990", b"get_combat_player_profile_proto_990", "get_combat_results_proto_1003", b"get_combat_results_proto_1003", "get_contest_data_proto_2105", b"get_contest_data_proto_2105", "get_contest_entry_proto_2154", b"get_contest_entry_proto_2154", "get_contest_friend_entry_proto_2153", b"get_contest_friend_entry_proto_2153", "get_contests_unclaimed_rewards_proto_2106", b"get_contests_unclaimed_rewards_proto_2106", "get_daily_bonus_spawn_proto_3066", b"get_daily_bonus_spawn_proto_3066", "get_daily_encounter_proto_1601", b"get_daily_encounter_proto_1601", "get_eligible_combat_leagues_proto_2009", b"get_eligible_combat_leagues_proto_2009", "get_entered_contest_proto_2108", b"get_entered_contest_proto_2108", "get_event_rsvp_count_proto_3036", b"get_event_rsvp_count_proto_3036", "get_event_rsvps_proto_3031", b"get_event_rsvps_proto_3031", "get_fitness_report_proto_5025", b"get_fitness_report_proto_5025", "get_fitness_report_proto_640001", b"get_fitness_report_proto_640001", "get_fitness_rewards_proto_980", b"get_fitness_rewards_proto_980", "get_friendship_rewards_proto_955", b"get_friendship_rewards_proto_955", "get_hatched_eggs_proto_126", b"get_hatched_eggs_proto_126", "get_holoholo_inventory_proto_4", b"get_holoholo_inventory_proto_4", "get_inbox_proto_10105", b"get_inbox_proto_10105", "get_inbox_proto_809", b"get_inbox_proto_809", "get_incense_pokemon_proto_142", b"get_incense_pokemon_proto_142", "get_incense_recap_proto_2002", b"get_incense_recap_proto_2002", "get_incomplete_battles_proto_3092", b"get_incomplete_battles_proto_3092", "get_inventory_proto_5005", b"get_inventory_proto_5005", "get_iris_social_scene_proto_3019", b"get_iris_social_scene_proto_3019", "get_local_time_proto_12", b"get_local_time_proto_12", "get_map_forts_proto_1401", b"get_map_forts_proto_1401", "get_map_objects_detail_for_campfire_proto_6013", b"get_map_objects_detail_for_campfire_proto_6013", "get_map_objects_for_campfire_proto_6012", b"get_map_objects_for_campfire_proto_6012", "get_map_objects_proto_106", b"get_map_objects_proto_106", "get_matchmaking_status_proto_1302", b"get_matchmaking_status_proto_1302", "get_mega_level_up_preview_proto_3080", b"get_mega_level_up_preview_proto_3080", "get_memento_list_proto_1913", b"get_memento_list_proto_1913", "get_milestones_preview_proto_1805", b"get_milestones_preview_proto_1805", "get_milestones_proto_1803", b"get_milestones_proto_1803", "get_mp_summary_proto_2467", b"get_mp_summary_proto_2467", "get_new_quests_proto_900", b"get_new_quests_proto_900", "get_nintendo_account_proto_1710", b"get_nintendo_account_proto_1710", "get_nintendo_o_auth2_url_proto_1712", b"get_nintendo_o_auth2_url_proto_1712", "get_non_remote_tradable_pokemon_proto_2604", b"get_non_remote_tradable_pokemon_proto_2604", "get_npc_combat_rewards_proto_1005", b"get_npc_combat_rewards_proto_1005", "get_num_pokemon_in_iris_social_scene_proto_6005", b"get_num_pokemon_in_iris_social_scene_proto_6005", "get_num_station_assists_proto_2476", b"get_num_station_assists_proto_2476", "get_outstanding_warnings_request_proto_200000", b"get_outstanding_warnings_request_proto_200000", "get_outstanding_warnings_request_proto_5039", b"get_outstanding_warnings_request_proto_5039", "get_party_proto_2304", b"get_party_proto_2304", "get_pending_remote_trade_proto_2605", b"get_pending_remote_trade_proto_2605", "get_photobomb_proto_1103", b"get_photobomb_proto_1103", "get_player_day_proto_9", b"get_player_day_proto_9", "get_player_pokemon_field_book_proto_3065", b"get_player_pokemon_field_book_proto_3065", "get_player_proto_2", b"get_player_proto_2", "get_player_raid_eligibility_proto_6003", b"get_player_raid_eligibility_proto_6003", "get_player_stamp_collections_proto_1901", b"get_player_stamp_collections_proto_1901", "get_player_status_proxy_proto_177", b"get_player_status_proxy_proto_177", "get_playergps_bookmarks_proto_22", b"get_playergps_bookmarks_proto_22", "get_pokemon_remote_trading_details_proto_2607", b"get_pokemon_remote_trading_details_proto_2607", "get_pokemon_size_leaderboard_entry_proto_2104", b"get_pokemon_size_leaderboard_entry_proto_2104", "get_pokemon_size_leaderboard_friend_entry_proto_2109", b"get_pokemon_size_leaderboard_friend_entry_proto_2109", "get_pokemon_tags_proto_1721", b"get_pokemon_tags_proto_1721", "get_pokemon_trading_cost_proto_2608", b"get_pokemon_trading_cost_proto_2608", "get_pokestop_encounter_proto_2005", b"get_pokestop_encounter_proto_2005", "get_published_routes_proto_1403", b"get_published_routes_proto_1403", "get_quest_details_proto_901", b"get_quest_details_proto_901", "get_quest_ui_proto_2008", b"get_quest_ui_proto_2008", "get_raid_details_proto_163", b"get_raid_details_proto_163", "get_raid_encounter_details_proto_3094", b"get_raid_encounter_details_proto_3094", "get_raid_lobby_counter_proto_2011", b"get_raid_lobby_counter_proto_2011", "get_raid_lobby_details_proto_3093", b"get_raid_lobby_details_proto_3093", "get_referral_code_proto_1800", b"get_referral_code_proto_1800", "get_remote_config_versions_proto_7", b"get_remote_config_versions_proto_7", "get_remote_tradable_pokemon_from_other_player_proto_2603", b"get_remote_tradable_pokemon_from_other_player_proto_2603", "get_reward_tiers_request_proto_310300", b"get_reward_tiers_request_proto_310300", "get_rocket_balloon_proto_1206", b"get_rocket_balloon_proto_1206", "get_route_by_short_code_proto_1429", b"get_route_by_short_code_proto_1429", "get_route_creations_proto_1424", b"get_route_creations_proto_1424", "get_route_draft_proto_1426", b"get_route_draft_proto_1426", "get_routes_proto_1405", b"get_routes_proto_1405", "get_save_for_later_entries_proto_2466", b"get_save_for_later_entries_proto_2466", "get_server_time_proto_11", b"get_server_time_proto_11", "get_simple_raid_details_proto_3091", b"get_simple_raid_details_proto_3091", "get_station_info_proto_3051", b"get_station_info_proto_3051", "get_stationed_pokemon_details_proto_2462", b"get_stationed_pokemon_details_proto_2462", "get_suggested_players_social_proto_3055", b"get_suggested_players_social_proto_3055", "get_supply_balloon_proto_3068", b"get_supply_balloon_proto_3068", "get_survey_eligibility_proto_3025", b"get_survey_eligibility_proto_3025", "get_time_travel_information_proto_3076", b"get_time_travel_information_proto_3076", "get_timedgroup_challenge_proto_1700", b"get_timedgroup_challenge_proto_1700", "get_trading_proto_974", b"get_trading_proto_974", "get_unfuse_pokemon_preview_request_proto_3023", b"get_unfuse_pokemon_preview_request_proto_3023", "get_vps_event_proto_3000", b"get_vps_event_proto_3000", "get_vs_seeker_status_proto_1304", b"get_vs_seeker_status_proto_1304", "get_web_token_proto_1107", b"get_web_token_proto_1107", "get_web_token_proto_5045", b"get_web_token_proto_5045", "get_weekly_challenge_info_proto_3041", b"get_weekly_challenge_info_proto_3041", "getcombat_downscaled_stats_proto_3090", b"getcombat_downscaled_stats_proto_3090", "getgame_config_versions_proto_21", b"getgame_config_versions_proto_21", "getgame_master_client_templates_proto_6", b"getgame_master_client_templates_proto_6", "getgeofenced_ad_proto_1820", b"getgeofenced_ad_proto_1820", "getgift_box_details_proto_952", b"getgift_box_details_proto_952", "getgmap_settings_proto_1105", b"getgmap_settings_proto_1105", "getgmap_settings_proto_5036", b"getgmap_settings_proto_5036", "getgym_badge_details_proto_812", b"getgym_badge_details_proto_812", "grant_expired_item_consolation_proto_3057", b"grant_expired_item_consolation_proto_3057", "gym_battle_attack_proto_158", b"gym_battle_attack_proto_158", "gym_deploy_proto_155", b"gym_deploy_proto_155", "gym_feed_pokemon_proto_164", b"gym_feed_pokemon_proto_164", "gym_start_session_proto_157", b"gym_start_session_proto_157", "gymget_info_proto_156", b"gymget_info_proto_156", "iap_get_active_subscriptions_request_proto_310201", b"iap_get_active_subscriptions_request_proto_310201", "iap_get_available_skus_and_balances_proto_310001", b"iap_get_available_skus_and_balances_proto_310001", "iap_get_available_skus_and_balances_proto_5020", b"iap_get_available_skus_and_balances_proto_5020", "iap_get_available_subscriptions_request_proto_310200", b"iap_get_available_subscriptions_request_proto_310200", "iap_get_user_request_proto_311101", b"iap_get_user_request_proto_311101", "iap_purchase_sku_proto_310000", b"iap_purchase_sku_proto_310000", "iap_purchase_sku_proto_5019", b"iap_purchase_sku_proto_5019", "iap_redeem_apple_receipt_proto_310101", b"iap_redeem_apple_receipt_proto_310101", "iap_redeem_apple_receipt_proto_5022", b"iap_redeem_apple_receipt_proto_5022", "iap_redeem_desktop_receipt_proto_310102", b"iap_redeem_desktop_receipt_proto_310102", "iap_redeem_desktop_receipt_proto_5023", b"iap_redeem_desktop_receipt_proto_5023", "iap_redeem_google_receipt_proto_310100", b"iap_redeem_google_receipt_proto_310100", "iap_redeem_google_receipt_proto_5021", b"iap_redeem_google_receipt_proto_5021", "iap_redeem_samsung_receipt_proto_310103", b"iap_redeem_samsung_receipt_proto_310103", "iap_redeem_samsung_receipt_proto_5037", b"iap_redeem_samsung_receipt_proto_5037", "iap_redeem_xsolla_receipt_request_proto_311100", b"iap_redeem_xsolla_receipt_request_proto_311100", "iap_setin_game_currency_exchange_rate_proto_310002", b"iap_setin_game_currency_exchange_rate_proto_310002", "incense_encounter_proto_143", b"incense_encounter_proto_143", "internal_accept_friendinvite_proto_10004", b"internal_accept_friendinvite_proto_10004", "internal_add_favorite_friend_request_10023", b"internal_add_favorite_friend_request_10023", "internal_add_login_action_proto_600000", b"internal_add_login_action_proto_600000", "internal_block_account_proto_10025", b"internal_block_account_proto_10025", "internal_cancel_friendinvite_proto_10003", b"internal_cancel_friendinvite_proto_10003", "internal_decline_friendinvite_proto_10005", b"internal_decline_friendinvite_proto_10005", "internal_dismiss_contact_list_update_request_20017", b"internal_dismiss_contact_list_update_request_20017", "internal_dismiss_outgoing_gameinvites_request_20012", b"internal_dismiss_outgoing_gameinvites_request_20012", "internal_gar_proxy_request_proto_600005", b"internal_gar_proxy_request_proto_600005", "internal_get_account_settings_proto_10022", b"internal_get_account_settings_proto_10022", "internal_get_client_feature_flags_request_20008", b"internal_get_client_feature_flags_request_20008", "internal_get_contact_listinfo_request_20016", b"internal_get_contact_listinfo_request_20016", "internal_get_facebook_friend_list_proto_10014", b"internal_get_facebook_friend_list_proto_10014", "internal_get_friend_code_proto_10013", b"internal_get_friend_code_proto_10013", "internal_get_friend_details_proto_10010", b"internal_get_friend_details_proto_10010", "internal_get_friend_details_proto_20007", b"internal_get_friend_details_proto_20007", "internal_get_friend_recommendation_request_20500", b"internal_get_friend_recommendation_request_20500", "internal_get_friends_list_proto_10006", b"internal_get_friends_list_proto_10006", "internal_get_outgoing_blocks_proto_10027", b"internal_get_outgoing_blocks_proto_10027", "internal_get_outgoing_friendinvites_proto_10007", b"internal_get_outgoing_friendinvites_proto_10007", "internal_get_photos_proto_10203", b"internal_get_photos_proto_10203", "internal_get_player_settings_proto_10017", b"internal_get_player_settings_proto_10017", "internal_get_player_settings_proto_818", b"internal_get_player_settings_proto_818", "internal_get_profile_request_20003", b"internal_get_profile_request_20003", "internal_get_signed_url_proto_10201", b"internal_get_signed_url_proto_10201", "internal_getincoming_friendinvites_proto_10008", b"internal_getincoming_friendinvites_proto_10008", "internal_getincoming_gameinvites_request_20010", b"internal_getincoming_gameinvites_request_20010", "internal_link_to_account_login_request_proto_600006", b"internal_link_to_account_login_request_proto_600006", "internal_list_friends_request_20006", b"internal_list_friends_request_20006", "internal_list_opt_out_notification_categories_request_proto_10106", b"internal_list_opt_out_notification_categories_request_proto_10106", "internal_notify_contact_list_friends_request_20018", b"internal_notify_contact_list_friends_request_20018", "internal_push_notification_registry_proto_10101", b"internal_push_notification_registry_proto_10101", "internal_refer_contact_list_friend_request_20015", b"internal_refer_contact_list_friend_request_20015", "internal_remove_favorite_friend_request_10024", b"internal_remove_favorite_friend_request_10024", "internal_remove_friend_proto_10009", b"internal_remove_friend_proto_10009", "internal_remove_login_action_proto_600001", b"internal_remove_login_action_proto_600001", "internal_replace_login_action_proto_600003", b"internal_replace_login_action_proto_600003", "internal_search_player_proto_10000", b"internal_search_player_proto_10000", "internal_send_contact_list_friendinvite_request_20014", b"internal_send_contact_list_friendinvite_request_20014", "internal_send_friendinvite_proto_10002", b"internal_send_friendinvite_proto_10002", "internal_set_account_settings_proto_10021", b"internal_set_account_settings_proto_10021", "internal_set_birthday_request_proto_600004", b"internal_set_birthday_request_proto_600004", "internal_setin_game_currency_exchange_rate_proto_5032", b"internal_setin_game_currency_exchange_rate_proto_5032", "internal_submitimage_proto_10202", b"internal_submitimage_proto_10202", "internal_sync_contact_list_request_20013", b"internal_sync_contact_list_request_20013", "internal_unblock_account_proto_10026", b"internal_unblock_account_proto_10026", "internal_update_facebook_status_proto_10015", b"internal_update_facebook_status_proto_10015", "internal_update_friendship_request_20002", b"internal_update_friendship_request_20002", "internal_update_notification_proto_10103", b"internal_update_notification_proto_10103", "internal_update_profile_request_20001", b"internal_update_profile_request_20001", "internal_updateincoming_gameinvite_request_20011", b"internal_updateincoming_gameinvite_request_20011", "internalinvite_facebook_friend_proto_10011", b"internalinvite_facebook_friend_proto_10011", "internalinvite_game_request_20004", b"internalinvite_game_request_20004", "internalis_account_blocked_proto_10028", b"internalis_account_blocked_proto_10028", "internalis_my_friend_proto_10012", b"internalis_my_friend_proto_10012", "invasion_encounter_proto_1204", b"invasion_encounter_proto_1204", "is_sku_available_proto_172", b"is_sku_available_proto_172", "join_bread_lobby_proto_2450", b"join_bread_lobby_proto_2450", "join_buddy_multiplayer_session_proto_1457", b"join_buddy_multiplayer_session_proto_1457", "join_lobby_proto_159", b"join_lobby_proto_159", "join_party_proto_2301", b"join_party_proto_2301", "kick_other_player_from_party_proto_3016", b"kick_other_player_from_party_proto_3016", "leave_breadlobby_proto_2455", b"leave_breadlobby_proto_2455", "leave_buddy_multiplayer_session_proto_1458", b"leave_buddy_multiplayer_session_proto_1458", "leave_party_proto_2303", b"leave_party_proto_2303", "leave_weekly_challenge_matchmaking_proto_3064", b"leave_weekly_challenge_matchmaking_proto_3064", "leavelobby_proto_160", b"leavelobby_proto_160", "level_up_rewards_proto_128", b"level_up_rewards_proto_128", "lift_user_age_gate_confirmation_proto_830", b"lift_user_age_gate_confirmation_proto_830", "like_route_pin_proto_1727", b"like_route_pin_proto_1727", "list_avatar_appearance_items_proto_410", b"list_avatar_appearance_items_proto_410", "list_avatar_customizations_proto_807", b"list_avatar_customizations_proto_807", "list_avatar_store_items_proto_409", b"list_avatar_store_items_proto_409", "list_device_verification_challenges_request_proto_250102", b"list_device_verification_challenges_request_proto_250102", "list_friend_activities_request_proto_10029", b"list_friend_activities_request_proto_10029", "list_gym_badges_proto_811", b"list_gym_badges_proto_811", "list_player_devices_request_proto_250101", b"list_player_devices_request_proto_250101", "list_route_badges_proto_1409", b"list_route_badges_proto_1409", "list_route_stamps_proto_1411", b"list_route_stamps_proto_1411", "location_ping_proto_360001", b"location_ping_proto_360001", "location_ping_proto_5034", b"location_ping_proto_5034", "loot_station_proto_2461", b"loot_station_proto_2461", "maps_client_telemetry_batch_proto_610000", b"maps_client_telemetry_batch_proto_610000", "mark_fieldbook_seen_request_proto_3078", b"mark_fieldbook_seen_request_proto_3078", "mark_read_news_article_proto_817", b"mark_read_news_article_proto_817", "mark_remote_tradable_proto_2602", b"mark_remote_tradable_proto_2602", "mark_save_for_later_proto_2463", b"mark_save_for_later_proto_2463", "mark_tutorial_complete_proto_406", b"mark_tutorial_complete_proto_406", "markmilestone_as_viewed_proto_1804", b"markmilestone_as_viewed_proto_1804", "mega_evolve_pokemon_proto_1502", b"mega_evolve_pokemon_proto_1502", "mega_level_up_proto_3079", b"mega_level_up_proto_3079", "natural_art_poi_encounter_proto_3070", b"natural_art_poi_encounter_proto_3070", "neutral_avatar_badge_reward_proto_450", b"neutral_avatar_badge_reward_proto_450", "nickname_pokemon_proto_149", b"nickname_pokemon_proto_149", "npc_open_gift_proto_2402", b"npc_open_gift_proto_2402", "npc_route_gift_proto_1423", b"npc_route_gift_proto_1423", "npc_send_gift_proto_2401", b"npc_send_gift_proto_2401", "npc_update_state_proto_2400", b"npc_update_state_proto_2400", "open_buddy_gift_proto_1353", b"open_buddy_gift_proto_1353", "open_combat_challenge_proto_993", b"open_combat_challenge_proto_993", "open_combat_session_proto_1000", b"open_combat_session_proto_1000", "open_gift_proto_951", b"open_gift_proto_951", "open_invasion_combat_session_proto_1202", b"open_invasion_combat_session_proto_1202", "open_npc_combat_session_proto_1007", b"open_npc_combat_session_proto_1007", "open_sponsored_gift_proto_1650", b"open_sponsored_gift_proto_1650", "open_supply_balloon_proto_3069", b"open_supply_balloon_proto_3069", "open_trading_proto_970", b"open_trading_proto_970", "party_send_dark_launch_logproto_2306", b"party_send_dark_launch_logproto_2306", "party_update_locationproto_2305", b"party_update_locationproto_2305", "ping_requestproto_5007", b"ping_requestproto_5007", "platform_fetch_newsfeed_request_5049", b"platform_fetch_newsfeed_request_5049", "platform_mark_newsfeed_read_request_5050", b"platform_mark_newsfeed_read_request_5050", "player_spawnablepokemonproto_2007", b"player_spawnablepokemonproto_2007", "playerprofileproto_121", b"playerprofileproto_121", "power_uppokestop_encounterproto_1900", b"power_uppokestop_encounterproto_1900", "prepare_bread_lobbyproto_2453", b"prepare_bread_lobbyproto_2453", "preview_contributeparty_itemproto_3015", b"preview_contributeparty_itemproto_3015", "process_tappableproto_1408", b"process_tappableproto_1408", "process_tappableproto_1416", b"process_tappableproto_1416", "processplayer_inboxproto_3024", b"processplayer_inboxproto_3024", "profanity_checkproto_1653", b"profanity_checkproto_1653", "progress_questproto_906", b"progress_questproto_906", "progress_routeproto_1406", b"progress_routeproto_1406", "propose_remote_tradeproto_2600", b"propose_remote_tradeproto_2600", "proxy_requestproto_5012", b"proxy_requestproto_5012", "purifypokemonproto_1205", b"purifypokemonproto_1205", "push_notification_registryproto_5000", b"push_notification_registryproto_5000", "quest_encounter_proto_904", b"quest_encounter_proto_904", "quit_combat_proto_1002", b"quit_combat_proto_1002", "rateroute_proto_1412", b"rateroute_proto_1412", "read_quest_dialog_proto_908", b"read_quest_dialog_proto_908", "reassign_player_proto_169", b"reassign_player_proto_169", "recallroute_draft_proto_1421", b"recallroute_draft_proto_1421", "recycle_item_proto_137", b"recycle_item_proto_137", "redeem_passcoderequest_proto_5006", b"redeem_passcoderequest_proto_5006", "redeem_premium_gift_for_user_proto_3089", b"redeem_premium_gift_for_user_proto_3089", "redeem_ticket_gift_for_friend_proto_2001", b"redeem_ticket_gift_for_friend_proto_2001", "refresh_proximity_tokensrequest_proto_362000", b"refresh_proximity_tokensrequest_proto_362000", "register_background_device_action_proto_230000", b"register_background_device_action_proto_230000", "register_background_device_action_proto_8", b"register_background_device_action_proto_8", "register_device_action_proto_250100", b"register_device_action_proto_250100", "register_sfidarequest_800", b"register_sfidarequest_800", "release_pokemon_proto_112", b"release_pokemon_proto_112", "release_stationed_pokemon_proto_2472", b"release_stationed_pokemon_proto_2472", "remote_gift_pingrequest_proto_1503", b"remote_gift_pingrequest_proto_1503", "remove_campfire_forreferee_proto_6002", b"remove_campfire_forreferee_proto_6002", "remove_login_action_proto_5009", b"remove_login_action_proto_5009", "remove_player_devicerequest_proto_250104", b"remove_player_devicerequest_proto_250104", "remove_pokemon_size_leaderboard_entry_proto_2103", b"remove_pokemon_size_leaderboard_entry_proto_2103", "remove_ptc_login_action_proto_3007", b"remove_ptc_login_action_proto_3007", "remove_quest_proto_903", b"remove_quest_proto_903", "remove_save_for_later_proto_2465", b"remove_save_for_later_proto_2465", "replace_login_action_proto_5015", b"replace_login_action_proto_5015", "report_ad_feedbackrequest_1716", b"report_ad_feedbackrequest_1716", "report_ad_interaction_proto_1651", b"report_ad_interaction_proto_1651", "report_proximity_contactsrequest_proto_362001", b"report_proximity_contactsrequest_proto_362001", "report_station_proto_2470", b"report_station_proto_2470", "reportroute_proto_1415", b"reportroute_proto_1415", "resend_device_verification_emailrequest_proto_250105", b"resend_device_verification_emailrequest_proto_250105", "respondremote_trade_proto_2606", b"respondremote_trade_proto_2606", "rotating_spawn_encounter_proto_3095", b"rotating_spawn_encounter_proto_3095", "route_nearby_notif_shown_proto_1422", b"route_nearby_notif_shown_proto_1422", "route_update_seen_proto_1420", b"route_update_seen_proto_1420", "saturday_complete_proto_828", b"saturday_complete_proto_828", "saturdaystart_proto_827", b"saturdaystart_proto_827", "save_combat_player_preferences_proto_999", b"save_combat_player_preferences_proto_999", "save_player_preferences_proto_1652", b"save_player_preferences_proto_1652", "save_playersnapshot_proto_954", b"save_playersnapshot_proto_954", "savesocial_playersettings_proto_10016", b"savesocial_playersettings_proto_10016", "savesocial_playersettings_proto_959", b"savesocial_playersettings_proto_959", "savestamp_proto_1902", b"savestamp_proto_1902", "send_bread_battle_invitation_proto_1505", b"send_bread_battle_invitation_proto_1505", "send_event_rsvp_invitation_proto_3039", b"send_event_rsvp_invitation_proto_3039", "send_friend_invite_via_referral_code_proto_1802", b"send_friend_invite_via_referral_code_proto_1802", "send_friend_request_via_player_id_proto_2010", b"send_friend_request_via_player_id_proto_2010", "send_gift_proto_950", b"send_gift_proto_950", "send_party_invitation_proto_2310", b"send_party_invitation_proto_2310", "send_party_invitation_proto_3008", b"send_party_invitation_proto_3008", "send_probe_proto_1020", b"send_probe_proto_1020", "send_raid_invitation_proto_1504", b"send_raid_invitation_proto_1504", "set_avatar_item_as_viewed_proto_808", b"set_avatar_item_as_viewed_proto_808", "set_avatar_proto_404", b"set_avatar_proto_404", "set_birthday_request_proto_5048", b"set_birthday_request_proto_5048", "set_bread_lobby_public_proto_2452", b"set_bread_lobby_public_proto_2452", "set_buddy_pokemon_proto_152", b"set_buddy_pokemon_proto_152", "set_contactsettings_proto_151", b"set_contactsettings_proto_151", "set_favorite_pokemon_proto_148", b"set_favorite_pokemon_proto_148", "set_friend_nickname_proto_957", b"set_friend_nickname_proto_957", "set_friend_premium_gift_preference_proto_963", b"set_friend_premium_gift_preference_proto_963", "set_lobby_pokemon_proto_162", b"set_lobby_pokemon_proto_162", "set_lobby_visibility_proto_161", b"set_lobby_visibility_proto_161", "set_neutral_avatar_proto_408", b"set_neutral_avatar_proto_408", "set_player_team_proto_405", b"set_player_team_proto_405", "set_playerstatus_proto_20", b"set_playerstatus_proto_20", "set_pokemon_tags_for_pokemon_proto_1720", b"set_pokemon_tags_for_pokemon_proto_1720", "sfida_associate_request_822", b"sfida_associate_request_822", "sfida_capture_request_806", b"sfida_capture_request_806", "sfida_certification_request_802", b"sfida_certification_request_802", "sfida_check_pairing_request_823", b"sfida_check_pairing_request_823", "sfida_disassociate_request_824", b"sfida_disassociate_request_824", "sfida_dowser_request_805", b"sfida_dowser_request_805", "sfida_update_request_803", b"sfida_update_request_803", "skip_enter_referral_code_proto_1915", b"skip_enter_referral_code_proto_1915", "smart_glassessyncsettings_request_proto_3027", b"smart_glassessyncsettings_request_proto_3027", "softsfida_capture_proto_833", b"softsfida_capture_proto_833", "softsfida_location_update_proto_834", b"softsfida_location_update_proto_834", "softsfida_pause_proto_832", b"softsfida_pause_proto_832", "softsfida_recap_proto_835", b"softsfida_recap_proto_835", "softsfidastart_proto_831", b"softsfidastart_proto_831", "spawn_debug_pokemon_proto_3096", b"spawn_debug_pokemon_proto_3096", "start_bread_battle_proto_2456", b"start_bread_battle_proto_2456", "start_incident_proto_1200", b"start_incident_proto_1200", "start_mp_walk_quest_proto_2458", b"start_mp_walk_quest_proto_2458", "start_party_proto_2302", b"start_party_proto_2302", "start_party_quest_proto_2308", b"start_party_quest_proto_2308", "start_pvp_battle_proto_3071", b"start_pvp_battle_proto_3071", "start_quest_incident_proto_907", b"start_quest_incident_proto_907", "start_raid_battle_proto_165", b"start_raid_battle_proto_165", "start_rocket_balloon_incident_proto_1207", b"start_rocket_balloon_incident_proto_1207", "start_route_proto_1404", b"start_route_proto_1404", "start_team_leader_battle_proto_3059", b"start_team_leader_battle_proto_3059", "start_tgr_battle_proto_3056", b"start_tgr_battle_proto_3056", "start_weekly_challenge_group_matchmaking_proto_3047", b"start_weekly_challenge_group_matchmaking_proto_3047", "station_pokemon_proto_2460", b"station_pokemon_proto_2460", "submit_combat_challenge_pokemons_proto_998", b"submit_combat_challenge_pokemons_proto_998", "submit_new_poi_proto_5011", b"submit_new_poi_proto_5011", "submit_route_draft_proto_1402", b"submit_route_draft_proto_1402", "sync_battle_inventory_proto_3011", b"sync_battle_inventory_proto_3011", "sync_weekly_challenge_matchmakingstatus_proto_3048", b"sync_weekly_challenge_matchmakingstatus_proto_3048", "titan_async_file_upload_complete_proto_620402", b"titan_async_file_upload_complete_proto_620402", "titan_generate_gmap_signed_url_proto_620300", b"titan_generate_gmap_signed_url_proto_620300", "titan_get_a_r_mapping_settings_proto_620403", b"titan_get_a_r_mapping_settings_proto_620403", "titan_get_available_submissions_proto_620001", b"titan_get_available_submissions_proto_620001", "titan_get_gmap_settings_proto_620301", b"titan_get_gmap_settings_proto_620301", "titan_get_grapeshot_upload_url_proto_620401", b"titan_get_grapeshot_upload_url_proto_620401", "titan_get_image_gallery_settings_proto_620502", b"titan_get_image_gallery_settings_proto_620502", "titan_get_images_for_poi_proto_620500", b"titan_get_images_for_poi_proto_620500", "titan_get_player_submission_validation_settings_proto_620003", b"titan_get_player_submission_validation_settings_proto_620003", "titan_get_pois_in_radius_proto_620601", b"titan_get_pois_in_radius_proto_620601", "titan_poi_video_submission_metadata_proto_620400", b"titan_poi_video_submission_metadata_proto_620400", "titan_submit_new_poi_proto_620000", b"titan_submit_new_poi_proto_620000", "titan_submit_player_image_vote_for_poi_proto_620501", b"titan_submit_player_image_vote_for_poi_proto_620501", "titan_submit_poi_category_vote_record_proto_620106", b"titan_submit_poi_category_vote_record_proto_620106", "titan_submit_poi_image_proto_5041", b"titan_submit_poi_image_proto_5041", "titan_submit_poi_image_proto_620100", b"titan_submit_poi_image_proto_620100", "titan_submit_poi_location_update_proto_5043", b"titan_submit_poi_location_update_proto_5043", "titan_submit_poi_location_update_proto_620102", b"titan_submit_poi_location_update_proto_620102", "titan_submit_poitakedown_request_proto_5044", b"titan_submit_poitakedown_request_proto_5044", "titan_submit_poitakedown_request_proto_620103", b"titan_submit_poitakedown_request_proto_620103", "titan_submit_poitext_metadata_update_proto_5042", b"titan_submit_poitext_metadata_update_proto_5042", "titan_submit_poitext_metadata_update_proto_620101", b"titan_submit_poitext_metadata_update_proto_620101", "titan_submit_sponsor_poi_location_update_proto_620105", b"titan_submit_sponsor_poi_location_update_proto_620105", "titan_submit_sponsor_poi_report_proto_620104", b"titan_submit_sponsor_poi_report_proto_620104", "transfer_contest_entry_proto_2152", b"transfer_contest_entry_proto_2152", "transfer_pokemon_size_leaderboard_entry_proto_2102", b"transfer_pokemon_size_leaderboard_entry_proto_2102", "transfer_pokemonto_pokemon_home_proto_1713", b"transfer_pokemonto_pokemon_home_proto_1713", "unfuse_pokemon_request_proto_3018", b"unfuse_pokemon_request_proto_3018", "unlink_nintendo_account_proto_1711", b"unlink_nintendo_account_proto_1711", "unlock_pokemon_move_proto_1004", b"unlock_pokemon_move_proto_1004", "unlock_temporary_evolution_level_proto_1506", b"unlock_temporary_evolution_level_proto_1506", "update_adventure_sync_fitness_request_proto_640004", b"update_adventure_sync_fitness_request_proto_640004", "update_adventure_sync_settings_request_proto_5047", b"update_adventure_sync_settings_request_proto_5047", "update_adventure_sync_settings_request_proto_640003", b"update_adventure_sync_settings_request_proto_640003", "update_breadcrumb_history_request_proto_361000", b"update_breadcrumb_history_request_proto_361000", "update_bulk_player_location_request_proto_360002", b"update_bulk_player_location_request_proto_360002", "update_combat_proto_1001", b"update_combat_proto_1001", "update_contest_entry_proto_2151", b"update_contest_entry_proto_2151", "update_device_verification_request_proto_250103", b"update_device_verification_request_proto_250103", "update_event_rsvp_selection_proto_3040", b"update_event_rsvp_selection_proto_3040", "update_field_book_post_catch_pokemon_proto_3075", b"update_field_book_post_catch_pokemon_proto_3075", "update_invasion_battle_proto_1203", b"update_invasion_battle_proto_1203", "update_iris_social_scene_proto_3020", b"update_iris_social_scene_proto_3020", "update_notification_proto_5002", b"update_notification_proto_5002", "update_player_gps_bookmarks_proto_23", b"update_player_gps_bookmarks_proto_23", "update_pokemon_size_leaderboard_entry_proto_2101", b"update_pokemon_size_leaderboard_entry_proto_2101", "update_postcard_proto_1911", b"update_postcard_proto_1911", "update_route_draft_proto_1400", b"update_route_draft_proto_1400", "update_survey_eligibility_proto_3026", b"update_survey_eligibility_proto_3026", "update_trading_proto_971", b"update_trading_proto_971", "update_vps_event_proto_3001", b"update_vps_event_proto_3001", "upgrade_pokemon_proto_147", b"upgrade_pokemon_proto_147", "upload_combat_client_log_proto_1916", b"upload_combat_client_log_proto_1916", "upload_raid_client_log_proto_1914", b"upload_raid_client_log_proto_1914", "use_incense_action_proto_141", b"use_incense_action_proto_141", "use_item_battle_boost_proto_174", b"use_item_battle_boost_proto_174", "use_item_bulk_heal_proto_173", b"use_item_bulk_heal_proto_173", "use_item_capture_proto_114", b"use_item_capture_proto_114", "use_item_egg_incubator_proto_140", b"use_item_egg_incubator_proto_140", "use_item_encounter_proto_154", b"use_item_encounter_proto_154", "use_item_lucky_friend_applicator_proto_175", b"use_item_lucky_friend_applicator_proto_175", "use_item_move_reroll_proto_813", b"use_item_move_reroll_proto_813", "use_item_mp_replenish_proto_2468", b"use_item_mp_replenish_proto_2468", "use_item_potion_proto_113", b"use_item_potion_proto_113", "use_item_rare_candy_proto_814", b"use_item_rare_candy_proto_814", "use_item_revive_proto_116", b"use_item_revive_proto_116", "use_item_stardust_boost_proto_168", b"use_item_stardust_boost_proto_168", "use_item_stat_increase_proto_176", b"use_item_stat_increase_proto_176", "use_item_xp_boost_proto_139", b"use_item_xp_boost_proto_139", "use_non_combat_move_request_proto_2014", b"use_non_combat_move_request_proto_2014", "use_save_for_later_proto_2464", b"use_save_for_later_proto_2464", "verify_challenge_proto_601", b"verify_challenge_proto_601", "view_route_pin_proto_1728", b"view_route_pin_proto_1728", "vs_seeker_reward_encounter_proto_1307", b"vs_seeker_reward_encounter_proto_1307", "vs_seeker_start_matchmaking_proto_1300", b"vs_seeker_start_matchmaking_proto_1300", "waina_get_rewards_request_825", b"waina_get_rewards_request_825", "waina_submit_sleep_data_request_826", b"waina_submit_sleep_data_request_826"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["accept_combat_challenge_proto_995", b"accept_combat_challenge_proto_995", "acknowledge_punishment_proto_10", b"acknowledge_punishment_proto_10", "acknowledge_view_latest_incense_recap_proto_2003", b"acknowledge_view_latest_incense_recap_proto_2003", "acknowledge_warnings_request_proto_200001", b"acknowledge_warnings_request_proto_200001", "acknowledge_warnings_request_proto_5040", b"acknowledge_warnings_request_proto_5040", "activate_vs_seeker_proto_1308", b"activate_vs_seeker_proto_1308", "add_fort_modifier_proto_144", b"add_fort_modifier_proto_144", "add_loginaction_proto_5008", b"add_loginaction_proto_5008", "add_ptc_loginaction_proto_3002", b"add_ptc_loginaction_proto_3002", "add_referrer_proto_1801", b"add_referrer_proto_1801", "age_confirmation_proto_3052", b"age_confirmation_proto_3052", "appeal_route_proto_1425", b"appeal_route_proto_1425", "asset_digest_request_proto_300", b"asset_digest_request_proto_300", "asset_version_proto_302", b"asset_version_proto_302", "attack_raid_battle_proto_166", b"attack_raid_battle_proto_166", "attracted_pokemon_encounter_proto_1417", b"attracted_pokemon_encounter_proto_1417", "auth_register_background_deviceaction_proto_5028", b"auth_register_background_deviceaction_proto_5028", "award_free_raid_ticket_proto_815", b"award_free_raid_ticket_proto_815", "badge_reward_encounter_request_proto_2360", b"badge_reward_encounter_request_proto_2360", "beluga_transaction_complete_proto_820", b"beluga_transaction_complete_proto_820", "beluga_transaction_start_proto_819", b"beluga_transaction_start_proto_819", "boot_raid_proto_2004", b"boot_raid_proto_2004", "buddy_feeding_proto_1352", b"buddy_feeding_proto_1352", "buddy_map_proto_1350", b"buddy_map_proto_1350", "buddy_petting_proto_1354", b"buddy_petting_proto_1354", "buddy_stats_proto_1351", b"buddy_stats_proto_1351", "butterfly_collector_reward_encounter_proto_request_1724", b"butterfly_collector_reward_encounter_proto_request_1724", "can_report_route_proto_1418", b"can_report_route_proto_1418", "cancel_event_rsvp_proto_3033", b"cancel_event_rsvp_proto_3033", "cancel_matchmaking_proto_1301", b"cancel_matchmaking_proto_1301", "cancel_party_invite_proto_2312", b"cancel_party_invite_proto_2312", "cancel_remote_trade_proto_2601", b"cancel_remote_trade_proto_2601", "cancel_route_proto_1410", b"cancel_route_proto_1410", "cancel_trading_proto_973", b"cancel_trading_proto_973", "cancelcombatchallenge_proto_997", b"cancelcombatchallenge_proto_997", "canclaim_ptc_reward_action_proto_3004", b"canclaim_ptc_reward_action_proto_3004", "catch_pokemon_proto_103", b"catch_pokemon_proto_103", "change_pokemon_form_proto_1722", b"change_pokemon_form_proto_1722", "change_stampcollection_player_data_proto_1905", b"change_stampcollection_player_data_proto_1905", "change_stat_increase_goal_proto_3053", b"change_stat_increase_goal_proto_3053", "change_team_proto_1106", b"change_team_proto_1106", "check_awarded_badges_proto_129", b"check_awarded_badges_proto_129", "check_gifting_eligibility_proto_2000", b"check_gifting_eligibility_proto_2000", "check_photobomb_proto_1101", b"check_photobomb_proto_1101", "check_pokemon_size_leaderboard_eligibility_proto_2100", b"check_pokemon_size_leaderboard_eligibility_proto_2100", "check_send_gift_proto_956", b"check_send_gift_proto_956", "check_stamp_giftability_proto_1906", b"check_stamp_giftability_proto_1906", "checkchallenge_proto_600", b"checkchallenge_proto_600", "checkcontest_eligibility_proto_2150", b"checkcontest_eligibility_proto_2150", "choose_global_ticketed_event_variant_proto_1723", b"choose_global_ticketed_event_variant_proto_1723", "claim_event_pass_rewards_request_proto_3034", b"claim_event_pass_rewards_request_proto_3034", "claim_event_pass_rewards_request_proto_3035", b"claim_event_pass_rewards_request_proto_3035", "claim_ptc_linking_reward_proto_3003", b"claim_ptc_linking_reward_proto_3003", "claim_stampcollection_reward_proto_1904", b"claim_stampcollection_reward_proto_1904", "claim_vs_seeker_rewards_proto_1306", b"claim_vs_seeker_rewards_proto_1306", "claimcodename_request_proto_403", b"claimcodename_request_proto_403", "claimcontests_rewards_proto_2107", b"claimcontests_rewards_proto_2107", "client_telemetry_batch_proto_5018", b"client_telemetry_batch_proto_5018", "client_telemetry_settings_request_proto_5026", b"client_telemetry_settings_request_proto_5026", "client_telemetry_settings_request_proto_610001", b"client_telemetry_settings_request_proto_610001", "collect_daily_bonus_proto_138", b"collect_daily_bonus_proto_138", "combat_friend_request_proto_1006", b"combat_friend_request_proto_1006", "combat_sync_server_offset_proto_1917", b"combat_sync_server_offset_proto_1917", "complete_all_quest_proto_3063", b"complete_all_quest_proto_3063", "complete_bread_battle_proto_2473", b"complete_bread_battle_proto_2473", "complete_invasion_dialogue_proto_1201", b"complete_invasion_dialogue_proto_1201", "complete_milestone_proto_1806", b"complete_milestone_proto_1806", "complete_party_quest_proto_2309", b"complete_party_quest_proto_2309", "complete_pvp_battle_proto_3072", b"complete_pvp_battle_proto_3072", "complete_quest_proto_902", b"complete_quest_proto_902", "complete_quest_stampcard_proto_905", b"complete_quest_stampcard_proto_905", "complete_raid_battle_proto_3010", b"complete_raid_battle_proto_3010", "complete_snapshot_session_proto_1110", b"complete_snapshot_session_proto_1110", "complete_team_leader_battle_proto_3060", b"complete_team_leader_battle_proto_3060", "complete_tgr_battle_proto_3058", b"complete_tgr_battle_proto_3058", "complete_visit_page_quest_proto_3030", b"complete_visit_page_quest_proto_3030", "complete_vs_seeker_and_restartcharging_proto_1303", b"complete_vs_seeker_and_restartcharging_proto_1303", "complete_wild_snapshot_session_proto_1111", b"complete_wild_snapshot_session_proto_1111", "completecompetitive_season_proto_1305", b"completecompetitive_season_proto_1305", "confirm_photobomb_proto_1102", b"confirm_photobomb_proto_1102", "confirm_trading_proto_972", b"confirm_trading_proto_972", "consume_party_items_proto_3006", b"consume_party_items_proto_3006", "consume_stickers_proto_3009", b"consume_stickers_proto_3009", "contribute_party_item_proto_3005", b"contribute_party_item_proto_3005", "convertcandy_to_xlcandy_proto_171", b"convertcandy_to_xlcandy_proto_171", "create_buddy_multiplayer_session_proto_1456", b"create_buddy_multiplayer_session_proto_1456", "create_bug_report_proto_3088", b"create_bug_report_proto_3088", "create_event_rsvp_proto_3032", b"create_event_rsvp_proto_3032", "create_party_proto_2300", b"create_party_proto_2300", "create_pokemon_tag_proto_1717", b"create_pokemon_tag_proto_1717", "create_postcard_proto_1910", b"create_postcard_proto_1910", "create_route_draft_proto_1413", b"create_route_draft_proto_1413", "create_route_pin_proto_1726", b"create_route_pin_proto_1726", "create_route_shortcode_proto_1428", b"create_route_shortcode_proto_1428", "createcombatchallenge_proto_992", b"createcombatchallenge_proto_992", "daily_bonus_spawn_encounter_proto_3067", b"daily_bonus_spawn_encounter_proto_3067", "daily_encounter_proto_1602", b"daily_encounter_proto_1602", "day_night_poi_encounter_proto_3077", b"day_night_poi_encounter_proto_3077", "debug_egg_statistics_proto_3083", b"debug_egg_statistics_proto_3083", "debug_encounter_statistics_proto_3061", b"debug_encounter_statistics_proto_3061", "debug_pokemon_encounter_proto_3086", b"debug_pokemon_encounter_proto_3086", "debug_resetdaily_mp_progress_proto_2471", b"debug_resetdaily_mp_progress_proto_2471", "debug_test_setup_proto_3085", b"debug_test_setup_proto_3085", "decline_combat_challenge_proto_996", b"decline_combat_challenge_proto_996", "delete_gift_from_inventory_proto_958", b"delete_gift_from_inventory_proto_958", "delete_gift_proto_953", b"delete_gift_proto_953", "delete_pokemon_tag_proto_1718", b"delete_pokemon_tag_proto_1718", "delete_postcards_proto_1909", b"delete_postcards_proto_1909", "delete_routedraft_proto_1414", b"delete_routedraft_proto_1414", "dequeue_questdialogue_proto_909", b"dequeue_questdialogue_proto_909", "disk_encounter_proto_145", b"disk_encounter_proto_145", "download_gm_templates_request_proto_5004", b"download_gm_templates_request_proto_5004", "download_settings_action_proto_5", b"download_settings_action_proto_5", "download_url_request_proto_301", b"download_url_request_proto_301", "echo_proto_666", b"echo_proto_666", "edit_pokemon_tag_proto_1719", b"edit_pokemon_tag_proto_1719", "enable_campfire_for_referee_proto_6001", b"enable_campfire_for_referee_proto_6001", "encounter_photobomb_proto_1104", b"encounter_photobomb_proto_1104", "encounter_pokestopencounter_proto_2006", b"encounter_pokestopencounter_proto_2006", "encounter_proto_102", b"encounter_proto_102", "encounter_station_spawn_proto_2475", b"encounter_station_spawn_proto_2475", "encounter_tutorial_complete_proto_127", b"encounter_tutorial_complete_proto_127", "end_pokemon_training_proto_3054", b"end_pokemon_training_proto_3054", "enhance_bread_move_proto_2459", b"enhance_bread_move_proto_2459", "evolve_pokemon_proto_125", b"evolve_pokemon_proto_125", "favorite_route_proto_1427", b"favorite_route_proto_1427", "fetch_all_news_proto_816", b"fetch_all_news_proto_816", "fitness_update_proto_5024", b"fitness_update_proto_5024", "fitness_update_proto_640000", b"fitness_update_proto_640000", "flee_battle_encounter_proto_3084", b"flee_battle_encounter_proto_3084", "fort_deploy_proto_110", b"fort_deploy_proto_110", "fort_details_proto_104", b"fort_details_proto_104", "fort_recall_proto_111", b"fort_recall_proto_111", "fort_search_proto_101", b"fort_search_proto_101", "fuse_pokemon_request_proto_3017", b"fuse_pokemon_request_proto_3017", "generate_combat_challenge_id_proto_991", b"generate_combat_challenge_id_proto_991", "generategmap_signed_url_proto_5035", b"generategmap_signed_url_proto_5035", "geofence_update_proto_360000", b"geofence_update_proto_360000", "geofence_update_proto_5033", b"geofence_update_proto_5033", "get_action_log_request_801", b"get_action_log_request_801", "get_additional_pokemon_details_proto_1725", b"get_additional_pokemon_details_proto_1725", "get_adventure_sync_fitness_report_request_proto_640005", b"get_adventure_sync_fitness_report_request_proto_640005", "get_adventure_sync_progress_proto_230002", b"get_adventure_sync_progress_proto_230002", "get_adventure_sync_settings_request_proto_5046", b"get_adventure_sync_settings_request_proto_5046", "get_adventure_sync_settings_request_proto_640002", b"get_adventure_sync_settings_request_proto_640002", "get_app_request_token_redirect_u_r_l_platform_request_proto_600007", b"get_app_request_token_redirect_u_r_l_platform_request_proto_600007", "get_available_submissions_proto_5014", b"get_available_submissions_proto_5014", "get_background_mode_settings_proto_230001", b"get_background_mode_settings_proto_230001", "get_battle_rejoin_status_proto_3062", b"get_battle_rejoin_status_proto_3062", "get_bonus_attracted_pokemon_proto_2350", b"get_bonus_attracted_pokemon_proto_2350", "get_bonuses_proto_2352", b"get_bonuses_proto_2352", "get_bread_lobby_details_proto_2457", b"get_bread_lobby_details_proto_2457", "get_buddy_history_proto_1355", b"get_buddy_history_proto_1355", "get_buddy_walked_proto_153", b"get_buddy_walked_proto_153", "get_change_pokemon_form_preview_request_proto_3021", b"get_change_pokemon_form_preview_request_proto_3021", "get_combat_challenge_proto_994", b"get_combat_challenge_proto_994", "get_combat_player_profile_proto_990", b"get_combat_player_profile_proto_990", "get_combat_results_proto_1003", b"get_combat_results_proto_1003", "get_contest_data_proto_2105", b"get_contest_data_proto_2105", "get_contest_entry_proto_2154", b"get_contest_entry_proto_2154", "get_contest_friend_entry_proto_2153", b"get_contest_friend_entry_proto_2153", "get_contests_unclaimed_rewards_proto_2106", b"get_contests_unclaimed_rewards_proto_2106", "get_daily_bonus_spawn_proto_3066", b"get_daily_bonus_spawn_proto_3066", "get_daily_encounter_proto_1601", b"get_daily_encounter_proto_1601", "get_eligible_combat_leagues_proto_2009", b"get_eligible_combat_leagues_proto_2009", "get_entered_contest_proto_2108", b"get_entered_contest_proto_2108", "get_event_rsvp_count_proto_3036", b"get_event_rsvp_count_proto_3036", "get_event_rsvps_proto_3031", b"get_event_rsvps_proto_3031", "get_fitness_report_proto_5025", b"get_fitness_report_proto_5025", "get_fitness_report_proto_640001", b"get_fitness_report_proto_640001", "get_fitness_rewards_proto_980", b"get_fitness_rewards_proto_980", "get_friendship_rewards_proto_955", b"get_friendship_rewards_proto_955", "get_hatched_eggs_proto_126", b"get_hatched_eggs_proto_126", "get_holoholo_inventory_proto_4", b"get_holoholo_inventory_proto_4", "get_inbox_proto_10105", b"get_inbox_proto_10105", "get_inbox_proto_809", b"get_inbox_proto_809", "get_incense_pokemon_proto_142", b"get_incense_pokemon_proto_142", "get_incense_recap_proto_2002", b"get_incense_recap_proto_2002", "get_incomplete_battles_proto_3092", b"get_incomplete_battles_proto_3092", "get_inventory_proto_5005", b"get_inventory_proto_5005", "get_iris_social_scene_proto_3019", b"get_iris_social_scene_proto_3019", "get_local_time_proto_12", b"get_local_time_proto_12", "get_map_forts_proto_1401", b"get_map_forts_proto_1401", "get_map_objects_detail_for_campfire_proto_6013", b"get_map_objects_detail_for_campfire_proto_6013", "get_map_objects_for_campfire_proto_6012", b"get_map_objects_for_campfire_proto_6012", "get_map_objects_proto_106", b"get_map_objects_proto_106", "get_matchmaking_status_proto_1302", b"get_matchmaking_status_proto_1302", "get_mega_level_up_preview_proto_3080", b"get_mega_level_up_preview_proto_3080", "get_memento_list_proto_1913", b"get_memento_list_proto_1913", "get_milestones_preview_proto_1805", b"get_milestones_preview_proto_1805", "get_milestones_proto_1803", b"get_milestones_proto_1803", "get_mp_summary_proto_2467", b"get_mp_summary_proto_2467", "get_new_quests_proto_900", b"get_new_quests_proto_900", "get_nintendo_account_proto_1710", b"get_nintendo_account_proto_1710", "get_nintendo_o_auth2_url_proto_1712", b"get_nintendo_o_auth2_url_proto_1712", "get_non_remote_tradable_pokemon_proto_2604", b"get_non_remote_tradable_pokemon_proto_2604", "get_npc_combat_rewards_proto_1005", b"get_npc_combat_rewards_proto_1005", "get_num_pokemon_in_iris_social_scene_proto_6005", b"get_num_pokemon_in_iris_social_scene_proto_6005", "get_num_station_assists_proto_2476", b"get_num_station_assists_proto_2476", "get_outstanding_warnings_request_proto_200000", b"get_outstanding_warnings_request_proto_200000", "get_outstanding_warnings_request_proto_5039", b"get_outstanding_warnings_request_proto_5039", "get_party_proto_2304", b"get_party_proto_2304", "get_pending_remote_trade_proto_2605", b"get_pending_remote_trade_proto_2605", "get_photobomb_proto_1103", b"get_photobomb_proto_1103", "get_player_arena_roster_proto_3100", b"get_player_arena_roster_proto_3100", "get_player_day_proto_9", b"get_player_day_proto_9", "get_player_pokemon_field_book_proto_3065", b"get_player_pokemon_field_book_proto_3065", "get_player_proto_2", b"get_player_proto_2", "get_player_raid_eligibility_proto_6003", b"get_player_raid_eligibility_proto_6003", "get_player_stamp_collections_proto_1901", b"get_player_stamp_collections_proto_1901", "get_player_status_proxy_proto_177", b"get_player_status_proxy_proto_177", "get_playergps_bookmarks_proto_22", b"get_playergps_bookmarks_proto_22", "get_pokemon_remote_trading_details_proto_2607", b"get_pokemon_remote_trading_details_proto_2607", "get_pokemon_size_leaderboard_entry_proto_2104", b"get_pokemon_size_leaderboard_entry_proto_2104", "get_pokemon_size_leaderboard_friend_entry_proto_2109", b"get_pokemon_size_leaderboard_friend_entry_proto_2109", "get_pokemon_tags_proto_1721", b"get_pokemon_tags_proto_1721", "get_pokemon_trading_cost_proto_2608", b"get_pokemon_trading_cost_proto_2608", "get_pokestop_encounter_proto_2005", b"get_pokestop_encounter_proto_2005", "get_published_routes_proto_1403", b"get_published_routes_proto_1403", "get_quest_details_proto_901", b"get_quest_details_proto_901", "get_quest_ui_proto_2008", b"get_quest_ui_proto_2008", "get_raid_details_proto_163", b"get_raid_details_proto_163", "get_raid_encounter_details_proto_3094", b"get_raid_encounter_details_proto_3094", "get_raid_lobby_counter_proto_2011", b"get_raid_lobby_counter_proto_2011", "get_raid_lobby_details_proto_3093", b"get_raid_lobby_details_proto_3093", "get_referral_code_proto_1800", b"get_referral_code_proto_1800", "get_remote_config_versions_proto_7", b"get_remote_config_versions_proto_7", "get_remote_tradable_pokemon_from_other_player_proto_2603", b"get_remote_tradable_pokemon_from_other_player_proto_2603", "get_reward_tiers_request_proto_310300", b"get_reward_tiers_request_proto_310300", "get_rocket_balloon_proto_1206", b"get_rocket_balloon_proto_1206", "get_route_by_short_code_proto_1429", b"get_route_by_short_code_proto_1429", "get_route_creations_proto_1424", b"get_route_creations_proto_1424", "get_route_draft_proto_1426", b"get_route_draft_proto_1426", "get_routes_proto_1405", b"get_routes_proto_1405", "get_save_for_later_entries_proto_2466", b"get_save_for_later_entries_proto_2466", "get_server_time_proto_11", b"get_server_time_proto_11", "get_simple_raid_details_proto_3091", b"get_simple_raid_details_proto_3091", "get_station_info_proto_3051", b"get_station_info_proto_3051", "get_stationed_pokemon_details_proto_2462", b"get_stationed_pokemon_details_proto_2462", "get_suggested_players_social_proto_3055", b"get_suggested_players_social_proto_3055", "get_supply_balloon_proto_3068", b"get_supply_balloon_proto_3068", "get_survey_eligibility_proto_3025", b"get_survey_eligibility_proto_3025", "get_time_travel_information_proto_3076", b"get_time_travel_information_proto_3076", "get_timedgroup_challenge_proto_1700", b"get_timedgroup_challenge_proto_1700", "get_trading_proto_974", b"get_trading_proto_974", "get_unfuse_pokemon_preview_request_proto_3023", b"get_unfuse_pokemon_preview_request_proto_3023", "get_vps_event_proto_3000", b"get_vps_event_proto_3000", "get_vs_seeker_status_proto_1304", b"get_vs_seeker_status_proto_1304", "get_web_token_proto_1107", b"get_web_token_proto_1107", "get_web_token_proto_5045", b"get_web_token_proto_5045", "get_weekly_challenge_info_proto_3041", b"get_weekly_challenge_info_proto_3041", "getcombat_downscaled_stats_proto_3090", b"getcombat_downscaled_stats_proto_3090", "getgame_config_versions_proto_21", b"getgame_config_versions_proto_21", "getgame_master_client_templates_proto_6", b"getgame_master_client_templates_proto_6", "getgeofenced_ad_proto_1820", b"getgeofenced_ad_proto_1820", "getgift_box_details_proto_952", b"getgift_box_details_proto_952", "getgmap_settings_proto_1105", b"getgmap_settings_proto_1105", "getgmap_settings_proto_5036", b"getgmap_settings_proto_5036", "getgym_badge_details_proto_812", b"getgym_badge_details_proto_812", "grant_expired_item_consolation_proto_3057", b"grant_expired_item_consolation_proto_3057", "gym_battle_attack_proto_158", b"gym_battle_attack_proto_158", "gym_deploy_proto_155", b"gym_deploy_proto_155", "gym_feed_pokemon_proto_164", b"gym_feed_pokemon_proto_164", "gym_start_session_proto_157", b"gym_start_session_proto_157", "gymget_info_proto_156", b"gymget_info_proto_156", "iap_get_active_subscriptions_request_proto_310201", b"iap_get_active_subscriptions_request_proto_310201", "iap_get_available_skus_and_balances_proto_310001", b"iap_get_available_skus_and_balances_proto_310001", "iap_get_available_skus_and_balances_proto_5020", b"iap_get_available_skus_and_balances_proto_5020", "iap_get_available_subscriptions_request_proto_310200", b"iap_get_available_subscriptions_request_proto_310200", "iap_get_user_request_proto_311101", b"iap_get_user_request_proto_311101", "iap_purchase_sku_proto_310000", b"iap_purchase_sku_proto_310000", "iap_purchase_sku_proto_5019", b"iap_purchase_sku_proto_5019", "iap_redeem_apple_receipt_proto_310101", b"iap_redeem_apple_receipt_proto_310101", "iap_redeem_apple_receipt_proto_5022", b"iap_redeem_apple_receipt_proto_5022", "iap_redeem_desktop_receipt_proto_310102", b"iap_redeem_desktop_receipt_proto_310102", "iap_redeem_desktop_receipt_proto_5023", b"iap_redeem_desktop_receipt_proto_5023", "iap_redeem_google_receipt_proto_310100", b"iap_redeem_google_receipt_proto_310100", "iap_redeem_google_receipt_proto_5021", b"iap_redeem_google_receipt_proto_5021", "iap_redeem_samsung_receipt_proto_310103", b"iap_redeem_samsung_receipt_proto_310103", "iap_redeem_samsung_receipt_proto_5037", b"iap_redeem_samsung_receipt_proto_5037", "iap_redeem_xsolla_receipt_request_proto_311100", b"iap_redeem_xsolla_receipt_request_proto_311100", "iap_setin_game_currency_exchange_rate_proto_310002", b"iap_setin_game_currency_exchange_rate_proto_310002", "incense_encounter_proto_143", b"incense_encounter_proto_143", "internal_accept_friendinvite_proto_10004", b"internal_accept_friendinvite_proto_10004", "internal_add_favorite_friend_request_10023", b"internal_add_favorite_friend_request_10023", "internal_add_login_action_proto_600000", b"internal_add_login_action_proto_600000", "internal_block_account_proto_10025", b"internal_block_account_proto_10025", "internal_cancel_friendinvite_proto_10003", b"internal_cancel_friendinvite_proto_10003", "internal_decline_friendinvite_proto_10005", b"internal_decline_friendinvite_proto_10005", "internal_dismiss_contact_list_update_request_20017", b"internal_dismiss_contact_list_update_request_20017", "internal_dismiss_outgoing_gameinvites_request_20012", b"internal_dismiss_outgoing_gameinvites_request_20012", "internal_gar_proxy_request_proto_600005", b"internal_gar_proxy_request_proto_600005", "internal_get_account_settings_proto_10022", b"internal_get_account_settings_proto_10022", "internal_get_client_feature_flags_request_20008", b"internal_get_client_feature_flags_request_20008", "internal_get_contact_listinfo_request_20016", b"internal_get_contact_listinfo_request_20016", "internal_get_facebook_friend_list_proto_10014", b"internal_get_facebook_friend_list_proto_10014", "internal_get_friend_code_proto_10013", b"internal_get_friend_code_proto_10013", "internal_get_friend_details_proto_10010", b"internal_get_friend_details_proto_10010", "internal_get_friend_details_proto_20007", b"internal_get_friend_details_proto_20007", "internal_get_friend_recommendation_request_20500", b"internal_get_friend_recommendation_request_20500", "internal_get_friends_list_proto_10006", b"internal_get_friends_list_proto_10006", "internal_get_outgoing_blocks_proto_10027", b"internal_get_outgoing_blocks_proto_10027", "internal_get_outgoing_friendinvites_proto_10007", b"internal_get_outgoing_friendinvites_proto_10007", "internal_get_photos_proto_10203", b"internal_get_photos_proto_10203", "internal_get_player_settings_proto_10017", b"internal_get_player_settings_proto_10017", "internal_get_player_settings_proto_818", b"internal_get_player_settings_proto_818", "internal_get_profile_request_20003", b"internal_get_profile_request_20003", "internal_get_signed_url_proto_10201", b"internal_get_signed_url_proto_10201", "internal_getincoming_friendinvites_proto_10008", b"internal_getincoming_friendinvites_proto_10008", "internal_getincoming_gameinvites_request_20010", b"internal_getincoming_gameinvites_request_20010", "internal_link_to_account_login_request_proto_600006", b"internal_link_to_account_login_request_proto_600006", "internal_list_friends_request_20006", b"internal_list_friends_request_20006", "internal_list_opt_out_notification_categories_request_proto_10106", b"internal_list_opt_out_notification_categories_request_proto_10106", "internal_notify_contact_list_friends_request_20018", b"internal_notify_contact_list_friends_request_20018", "internal_push_notification_registry_proto_10101", b"internal_push_notification_registry_proto_10101", "internal_refer_contact_list_friend_request_20015", b"internal_refer_contact_list_friend_request_20015", "internal_remove_favorite_friend_request_10024", b"internal_remove_favorite_friend_request_10024", "internal_remove_friend_proto_10009", b"internal_remove_friend_proto_10009", "internal_remove_login_action_proto_600001", b"internal_remove_login_action_proto_600001", "internal_replace_login_action_proto_600003", b"internal_replace_login_action_proto_600003", "internal_search_player_proto_10000", b"internal_search_player_proto_10000", "internal_send_contact_list_friendinvite_request_20014", b"internal_send_contact_list_friendinvite_request_20014", "internal_send_friendinvite_proto_10002", b"internal_send_friendinvite_proto_10002", "internal_set_account_settings_proto_10021", b"internal_set_account_settings_proto_10021", "internal_set_birthday_request_proto_600004", b"internal_set_birthday_request_proto_600004", "internal_setin_game_currency_exchange_rate_proto_5032", b"internal_setin_game_currency_exchange_rate_proto_5032", "internal_submitimage_proto_10202", b"internal_submitimage_proto_10202", "internal_sync_contact_list_request_20013", b"internal_sync_contact_list_request_20013", "internal_unblock_account_proto_10026", b"internal_unblock_account_proto_10026", "internal_update_facebook_status_proto_10015", b"internal_update_facebook_status_proto_10015", "internal_update_friendship_request_20002", b"internal_update_friendship_request_20002", "internal_update_notification_proto_10103", b"internal_update_notification_proto_10103", "internal_update_profile_request_20001", b"internal_update_profile_request_20001", "internal_updateincoming_gameinvite_request_20011", b"internal_updateincoming_gameinvite_request_20011", "internalinvite_facebook_friend_proto_10011", b"internalinvite_facebook_friend_proto_10011", "internalinvite_game_request_20004", b"internalinvite_game_request_20004", "internalis_account_blocked_proto_10028", b"internalis_account_blocked_proto_10028", "internalis_my_friend_proto_10012", b"internalis_my_friend_proto_10012", "invasion_encounter_proto_1204", b"invasion_encounter_proto_1204", "is_sku_available_proto_172", b"is_sku_available_proto_172", "join_bread_lobby_proto_2450", b"join_bread_lobby_proto_2450", "join_buddy_multiplayer_session_proto_1457", b"join_buddy_multiplayer_session_proto_1457", "join_lobby_proto_159", b"join_lobby_proto_159", "join_party_proto_2301", b"join_party_proto_2301", "kick_other_player_from_party_proto_3016", b"kick_other_player_from_party_proto_3016", "leave_breadlobby_proto_2455", b"leave_breadlobby_proto_2455", "leave_buddy_multiplayer_session_proto_1458", b"leave_buddy_multiplayer_session_proto_1458", "leave_party_proto_2303", b"leave_party_proto_2303", "leave_weekly_challenge_matchmaking_proto_3064", b"leave_weekly_challenge_matchmaking_proto_3064", "leavelobby_proto_160", b"leavelobby_proto_160", "level_up_rewards_proto_128", b"level_up_rewards_proto_128", "lift_user_age_gate_confirmation_proto_830", b"lift_user_age_gate_confirmation_proto_830", "like_route_pin_proto_1727", b"like_route_pin_proto_1727", "list_avatar_appearance_items_proto_410", b"list_avatar_appearance_items_proto_410", "list_avatar_customizations_proto_807", b"list_avatar_customizations_proto_807", "list_avatar_store_items_proto_409", b"list_avatar_store_items_proto_409", "list_device_verification_challenges_request_proto_250102", b"list_device_verification_challenges_request_proto_250102", "list_friend_activities_request_proto_10029", b"list_friend_activities_request_proto_10029", "list_gym_badges_proto_811", b"list_gym_badges_proto_811", "list_player_devices_request_proto_250101", b"list_player_devices_request_proto_250101", "list_route_badges_proto_1409", b"list_route_badges_proto_1409", "list_route_stamps_proto_1411", b"list_route_stamps_proto_1411", "location_ping_proto_360001", b"location_ping_proto_360001", "location_ping_proto_5034", b"location_ping_proto_5034", "loot_station_proto_2461", b"loot_station_proto_2461", "maps_client_telemetry_batch_proto_610000", b"maps_client_telemetry_batch_proto_610000", "mark_fieldbook_seen_request_proto_3078", b"mark_fieldbook_seen_request_proto_3078", "mark_read_news_article_proto_817", b"mark_read_news_article_proto_817", "mark_remote_tradable_proto_2602", b"mark_remote_tradable_proto_2602", "mark_save_for_later_proto_2463", b"mark_save_for_later_proto_2463", "mark_tutorial_complete_proto_406", b"mark_tutorial_complete_proto_406", "markmilestone_as_viewed_proto_1804", b"markmilestone_as_viewed_proto_1804", "mega_evolve_pokemon_proto_1502", b"mega_evolve_pokemon_proto_1502", "mega_level_up_proto_3079", b"mega_level_up_proto_3079", "natural_art_poi_encounter_proto_3070", b"natural_art_poi_encounter_proto_3070", "neutral_avatar_badge_reward_proto_450", b"neutral_avatar_badge_reward_proto_450", "nickname_pokemon_proto_149", b"nickname_pokemon_proto_149", "npc_open_gift_proto_2402", b"npc_open_gift_proto_2402", "npc_route_gift_proto_1423", b"npc_route_gift_proto_1423", "npc_send_gift_proto_2401", b"npc_send_gift_proto_2401", "npc_update_state_proto_2400", b"npc_update_state_proto_2400", "open_buddy_gift_proto_1353", b"open_buddy_gift_proto_1353", "open_combat_challenge_proto_993", b"open_combat_challenge_proto_993", "open_combat_session_proto_1000", b"open_combat_session_proto_1000", "open_gift_proto_951", b"open_gift_proto_951", "open_invasion_combat_session_proto_1202", b"open_invasion_combat_session_proto_1202", "open_npc_combat_session_proto_1007", b"open_npc_combat_session_proto_1007", "open_sponsored_gift_proto_1650", b"open_sponsored_gift_proto_1650", "open_supply_balloon_proto_3069", b"open_supply_balloon_proto_3069", "open_trading_proto_970", b"open_trading_proto_970", "party_send_dark_launch_logproto_2306", b"party_send_dark_launch_logproto_2306", "party_update_locationproto_2305", b"party_update_locationproto_2305", "ping_requestproto_5007", b"ping_requestproto_5007", "platform_fetch_newsfeed_request_5049", b"platform_fetch_newsfeed_request_5049", "platform_mark_newsfeed_read_request_5050", b"platform_mark_newsfeed_read_request_5050", "player_spawnablepokemonproto_2007", b"player_spawnablepokemonproto_2007", "playerprofileproto_121", b"playerprofileproto_121", "power_uppokestop_encounterproto_1900", b"power_uppokestop_encounterproto_1900", "prepare_bread_lobbyproto_2453", b"prepare_bread_lobbyproto_2453", "preview_contributeparty_itemproto_3015", b"preview_contributeparty_itemproto_3015", "process_tappableproto_1408", b"process_tappableproto_1408", "process_tappableproto_1416", b"process_tappableproto_1416", "processplayer_inboxproto_3024", b"processplayer_inboxproto_3024", "profanity_checkproto_1653", b"profanity_checkproto_1653", "progress_questproto_906", b"progress_questproto_906", "progress_routeproto_1406", b"progress_routeproto_1406", "propose_remote_tradeproto_2600", b"propose_remote_tradeproto_2600", "proxy_requestproto_5012", b"proxy_requestproto_5012", "pt_fiveproto_2504", b"pt_fiveproto_2504", "pt_fourproto_2503", b"pt_fourproto_2503", "purifypokemonproto_1205", b"purifypokemonproto_1205", "push_notification_registryproto_5000", b"push_notification_registryproto_5000", "quest_encounter_proto_904", b"quest_encounter_proto_904", "quit_combat_proto_1002", b"quit_combat_proto_1002", "rateroute_proto_1412", b"rateroute_proto_1412", "read_quest_dialog_proto_908", b"read_quest_dialog_proto_908", "reassign_player_proto_169", b"reassign_player_proto_169", "recall_arenaroster_proto_3099", b"recall_arenaroster_proto_3099", "recallroute_draft_proto_1421", b"recallroute_draft_proto_1421", "recycle_item_proto_137", b"recycle_item_proto_137", "redeem_passcoderequest_proto_5006", b"redeem_passcoderequest_proto_5006", "redeem_premium_gift_for_user_proto_3089", b"redeem_premium_gift_for_user_proto_3089", "redeem_ticket_gift_for_friend_proto_2001", b"redeem_ticket_gift_for_friend_proto_2001", "refresh_proximity_tokensrequest_proto_362000", b"refresh_proximity_tokensrequest_proto_362000", "register_background_device_action_proto_230000", b"register_background_device_action_proto_230000", "register_background_device_action_proto_8", b"register_background_device_action_proto_8", "register_device_action_proto_250100", b"register_device_action_proto_250100", "register_sfidarequest_800", b"register_sfidarequest_800", "release_pokemon_proto_112", b"release_pokemon_proto_112", "release_stationed_pokemon_proto_2472", b"release_stationed_pokemon_proto_2472", "remote_gift_pingrequest_proto_1503", b"remote_gift_pingrequest_proto_1503", "remove_campfire_forreferee_proto_6002", b"remove_campfire_forreferee_proto_6002", "remove_login_action_proto_5009", b"remove_login_action_proto_5009", "remove_player_devicerequest_proto_250104", b"remove_player_devicerequest_proto_250104", "remove_pokemon_size_leaderboard_entry_proto_2103", b"remove_pokemon_size_leaderboard_entry_proto_2103", "remove_ptc_login_action_proto_3007", b"remove_ptc_login_action_proto_3007", "remove_quest_proto_903", b"remove_quest_proto_903", "remove_save_for_later_proto_2465", b"remove_save_for_later_proto_2465", "replace_login_action_proto_5015", b"replace_login_action_proto_5015", "report_ad_feedbackrequest_1716", b"report_ad_feedbackrequest_1716", "report_ad_interaction_proto_1651", b"report_ad_interaction_proto_1651", "report_proximity_contactsrequest_proto_362001", b"report_proximity_contactsrequest_proto_362001", "report_station_proto_2470", b"report_station_proto_2470", "reportroute_proto_1415", b"reportroute_proto_1415", "resend_device_verification_emailrequest_proto_250105", b"resend_device_verification_emailrequest_proto_250105", "respondremote_trade_proto_2606", b"respondremote_trade_proto_2606", "rotating_spawn_encounter_proto_3095", b"rotating_spawn_encounter_proto_3095", "route_nearby_notif_shown_proto_1422", b"route_nearby_notif_shown_proto_1422", "route_update_seen_proto_1420", b"route_update_seen_proto_1420", "saturday_complete_proto_828", b"saturday_complete_proto_828", "saturdaystart_proto_827", b"saturdaystart_proto_827", "save_combat_player_preferences_proto_999", b"save_combat_player_preferences_proto_999", "save_player_preferences_proto_1652", b"save_player_preferences_proto_1652", "save_playersnapshot_proto_954", b"save_playersnapshot_proto_954", "savesocial_playersettings_proto_10016", b"savesocial_playersettings_proto_10016", "savesocial_playersettings_proto_959", b"savesocial_playersettings_proto_959", "savestamp_proto_1902", b"savestamp_proto_1902", "send_bread_battle_invitation_proto_1505", b"send_bread_battle_invitation_proto_1505", "send_event_rsvp_invitation_proto_3039", b"send_event_rsvp_invitation_proto_3039", "send_friend_invite_via_referral_code_proto_1802", b"send_friend_invite_via_referral_code_proto_1802", "send_friend_request_via_player_id_proto_2010", b"send_friend_request_via_player_id_proto_2010", "send_gift_proto_950", b"send_gift_proto_950", "send_party_invitation_proto_2310", b"send_party_invitation_proto_2310", "send_party_invitation_proto_3008", b"send_party_invitation_proto_3008", "send_probe_proto_1020", b"send_probe_proto_1020", "send_raid_invitation_proto_1504", b"send_raid_invitation_proto_1504", "set_avatar_item_as_viewed_proto_808", b"set_avatar_item_as_viewed_proto_808", "set_avatar_proto_404", b"set_avatar_proto_404", "set_birthday_request_proto_5048", b"set_birthday_request_proto_5048", "set_bread_lobby_public_proto_2452", b"set_bread_lobby_public_proto_2452", "set_buddy_pokemon_proto_152", b"set_buddy_pokemon_proto_152", "set_contactsettings_proto_151", b"set_contactsettings_proto_151", "set_favorite_pokemon_proto_148", b"set_favorite_pokemon_proto_148", "set_friend_nickname_proto_957", b"set_friend_nickname_proto_957", "set_friend_premium_gift_preference_proto_963", b"set_friend_premium_gift_preference_proto_963", "set_lobby_pokemon_proto_162", b"set_lobby_pokemon_proto_162", "set_lobby_visibility_proto_161", b"set_lobby_visibility_proto_161", "set_neutral_avatar_proto_408", b"set_neutral_avatar_proto_408", "set_player_team_proto_405", b"set_player_team_proto_405", "set_playerstatus_proto_20", b"set_playerstatus_proto_20", "set_pokemon_tags_for_pokemon_proto_1720", b"set_pokemon_tags_for_pokemon_proto_1720", "sfida_associate_request_822", b"sfida_associate_request_822", "sfida_capture_request_806", b"sfida_capture_request_806", "sfida_certification_request_802", b"sfida_certification_request_802", "sfida_check_pairing_request_823", b"sfida_check_pairing_request_823", "sfida_disassociate_request_824", b"sfida_disassociate_request_824", "sfida_dowser_request_805", b"sfida_dowser_request_805", "sfida_update_request_803", b"sfida_update_request_803", "skip_enter_referral_code_proto_1915", b"skip_enter_referral_code_proto_1915", "smart_glassessyncsettings_request_proto_3027", b"smart_glassessyncsettings_request_proto_3027", "softsfida_capture_proto_833", b"softsfida_capture_proto_833", "softsfida_location_update_proto_834", b"softsfida_location_update_proto_834", "softsfida_pause_proto_832", b"softsfida_pause_proto_832", "softsfida_recap_proto_835", b"softsfida_recap_proto_835", "softsfidastart_proto_831", b"softsfidastart_proto_831", "spawn_debug_pokemon_proto_3096", b"spawn_debug_pokemon_proto_3096", "start_bread_battle_proto_2456", b"start_bread_battle_proto_2456", "start_incident_proto_1200", b"start_incident_proto_1200", "start_mp_walk_quest_proto_2458", b"start_mp_walk_quest_proto_2458", "start_party_proto_2302", b"start_party_proto_2302", "start_party_quest_proto_2308", b"start_party_quest_proto_2308", "start_pvp_battle_proto_3071", b"start_pvp_battle_proto_3071", "start_quest_incident_proto_907", b"start_quest_incident_proto_907", "start_raid_battle_proto_165", b"start_raid_battle_proto_165", "start_rocket_balloon_incident_proto_1207", b"start_rocket_balloon_incident_proto_1207", "start_route_proto_1404", b"start_route_proto_1404", "start_team_leader_battle_proto_3059", b"start_team_leader_battle_proto_3059", "start_tgr_battle_proto_3056", b"start_tgr_battle_proto_3056", "start_weekly_challenge_group_matchmaking_proto_3047", b"start_weekly_challenge_group_matchmaking_proto_3047", "station_arena_roster_proto_3098", b"station_arena_roster_proto_3098", "station_pokemon_proto_2460", b"station_pokemon_proto_2460", "submit_combat_challenge_pokemons_proto_998", b"submit_combat_challenge_pokemons_proto_998", "submit_new_poi_proto_5011", b"submit_new_poi_proto_5011", "submit_route_draft_proto_1402", b"submit_route_draft_proto_1402", "sync_battle_inventory_proto_3011", b"sync_battle_inventory_proto_3011", "sync_weekly_challenge_matchmakingstatus_proto_3048", b"sync_weekly_challenge_matchmakingstatus_proto_3048", "titan_async_file_upload_complete_proto_620402", b"titan_async_file_upload_complete_proto_620402", "titan_generate_gmap_signed_url_proto_620300", b"titan_generate_gmap_signed_url_proto_620300", "titan_get_a_r_mapping_settings_proto_620403", b"titan_get_a_r_mapping_settings_proto_620403", "titan_get_available_submissions_proto_620001", b"titan_get_available_submissions_proto_620001", "titan_get_gmap_settings_proto_620301", b"titan_get_gmap_settings_proto_620301", "titan_get_grapeshot_upload_url_proto_620401", b"titan_get_grapeshot_upload_url_proto_620401", "titan_get_image_gallery_settings_proto_620502", b"titan_get_image_gallery_settings_proto_620502", "titan_get_images_for_poi_proto_620500", b"titan_get_images_for_poi_proto_620500", "titan_get_player_submission_validation_settings_proto_620003", b"titan_get_player_submission_validation_settings_proto_620003", "titan_get_pois_in_radius_proto_620601", b"titan_get_pois_in_radius_proto_620601", "titan_poi_video_submission_metadata_proto_620400", b"titan_poi_video_submission_metadata_proto_620400", "titan_submit_new_poi_proto_620000", b"titan_submit_new_poi_proto_620000", "titan_submit_player_image_vote_for_poi_proto_620501", b"titan_submit_player_image_vote_for_poi_proto_620501", "titan_submit_poi_category_vote_record_proto_620106", b"titan_submit_poi_category_vote_record_proto_620106", "titan_submit_poi_image_proto_5041", b"titan_submit_poi_image_proto_5041", "titan_submit_poi_image_proto_620100", b"titan_submit_poi_image_proto_620100", "titan_submit_poi_location_update_proto_5043", b"titan_submit_poi_location_update_proto_5043", "titan_submit_poi_location_update_proto_620102", b"titan_submit_poi_location_update_proto_620102", "titan_submit_poitakedown_request_proto_5044", b"titan_submit_poitakedown_request_proto_5044", "titan_submit_poitakedown_request_proto_620103", b"titan_submit_poitakedown_request_proto_620103", "titan_submit_poitext_metadata_update_proto_5042", b"titan_submit_poitext_metadata_update_proto_5042", "titan_submit_poitext_metadata_update_proto_620101", b"titan_submit_poitext_metadata_update_proto_620101", "titan_submit_sponsor_poi_location_update_proto_620105", b"titan_submit_sponsor_poi_location_update_proto_620105", "titan_submit_sponsor_poi_report_proto_620104", b"titan_submit_sponsor_poi_report_proto_620104", "transfer_contest_entry_proto_2152", b"transfer_contest_entry_proto_2152", "transfer_pokemon_size_leaderboard_entry_proto_2102", b"transfer_pokemon_size_leaderboard_entry_proto_2102", "transfer_pokemonto_pokemon_home_proto_1713", b"transfer_pokemonto_pokemon_home_proto_1713", "unfuse_pokemon_request_proto_3018", b"unfuse_pokemon_request_proto_3018", "unlink_nintendo_account_proto_1711", b"unlink_nintendo_account_proto_1711", "unlock_pokemon_move_proto_1004", b"unlock_pokemon_move_proto_1004", "unlock_temporary_evolution_level_proto_1506", b"unlock_temporary_evolution_level_proto_1506", "update_adventure_sync_fitness_request_proto_640004", b"update_adventure_sync_fitness_request_proto_640004", "update_adventure_sync_settings_request_proto_5047", b"update_adventure_sync_settings_request_proto_5047", "update_adventure_sync_settings_request_proto_640003", b"update_adventure_sync_settings_request_proto_640003", "update_breadcrumb_history_request_proto_361000", b"update_breadcrumb_history_request_proto_361000", "update_bulk_player_location_request_proto_360002", b"update_bulk_player_location_request_proto_360002", "update_combat_proto_1001", b"update_combat_proto_1001", "update_contest_entry_proto_2151", b"update_contest_entry_proto_2151", "update_device_verification_request_proto_250103", b"update_device_verification_request_proto_250103", "update_event_rsvp_selection_proto_3040", b"update_event_rsvp_selection_proto_3040", "update_field_book_post_catch_pokemon_proto_3075", b"update_field_book_post_catch_pokemon_proto_3075", "update_invasion_battle_proto_1203", b"update_invasion_battle_proto_1203", "update_iris_social_scene_proto_3020", b"update_iris_social_scene_proto_3020", "update_notification_proto_5002", b"update_notification_proto_5002", "update_player_gps_bookmarks_proto_23", b"update_player_gps_bookmarks_proto_23", "update_pokemon_size_leaderboard_entry_proto_2101", b"update_pokemon_size_leaderboard_entry_proto_2101", "update_postcard_proto_1911", b"update_postcard_proto_1911", "update_route_draft_proto_1400", b"update_route_draft_proto_1400", "update_survey_eligibility_proto_3026", b"update_survey_eligibility_proto_3026", "update_trading_proto_971", b"update_trading_proto_971", "update_vps_event_proto_3001", b"update_vps_event_proto_3001", "upgrade_pokemon_proto_147", b"upgrade_pokemon_proto_147", "upload_combat_client_log_proto_1916", b"upload_combat_client_log_proto_1916", "upload_raid_client_log_proto_1914", b"upload_raid_client_log_proto_1914", "use_incense_action_proto_141", b"use_incense_action_proto_141", "use_item_battle_boost_proto_174", b"use_item_battle_boost_proto_174", "use_item_bulk_heal_proto_173", b"use_item_bulk_heal_proto_173", "use_item_capture_proto_114", b"use_item_capture_proto_114", "use_item_egg_incubator_proto_140", b"use_item_egg_incubator_proto_140", "use_item_encounter_proto_154", b"use_item_encounter_proto_154", "use_item_lucky_friend_applicator_proto_175", b"use_item_lucky_friend_applicator_proto_175", "use_item_move_reroll_proto_813", b"use_item_move_reroll_proto_813", "use_item_mp_replenish_proto_2468", b"use_item_mp_replenish_proto_2468", "use_item_potion_proto_113", b"use_item_potion_proto_113", "use_item_rare_candy_proto_814", b"use_item_rare_candy_proto_814", "use_item_revive_proto_116", b"use_item_revive_proto_116", "use_item_stardust_boost_proto_168", b"use_item_stardust_boost_proto_168", "use_item_stat_increase_proto_176", b"use_item_stat_increase_proto_176", "use_item_xp_boost_proto_139", b"use_item_xp_boost_proto_139", "use_non_combat_move_request_proto_2014", b"use_non_combat_move_request_proto_2014", "use_save_for_later_proto_2464", b"use_save_for_later_proto_2464", "verify_challenge_proto_601", b"verify_challenge_proto_601", "view_route_pin_proto_1728", b"view_route_pin_proto_1728", "vs_seeker_reward_encounter_proto_1307", b"vs_seeker_reward_encounter_proto_1307", "vs_seeker_start_matchmaking_proto_1300", b"vs_seeker_start_matchmaking_proto_1300", "waina_get_rewards_request_825", b"waina_get_rewards_request_825", "waina_submit_sleep_data_request_826", b"waina_submit_sleep_data_request_826", "worldwide_roaming_encounter_proto_3097", b"worldwide_roaming_encounter_proto_3097"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -26193,6 +26621,8 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         COMPLETE_BREAD_BATTLE_OUT_PROTO_2473_FIELD_NUMBER: _builtins.int
         ENCOUNTER_STATION_SPAWN_OUT_PROTO_2475_FIELD_NUMBER: _builtins.int
         GET_NUM_STATION_ASSISTS_OUT_PROTO_2476_FIELD_NUMBER: _builtins.int
+        PT_FOUR_OUTPROTO_2503_FIELD_NUMBER: _builtins.int
+        PT_FIVE_OUTPROTO_2504_FIELD_NUMBER: _builtins.int
         PROPOSE_REMOTE_TRADE_OUTPROTO_2600_FIELD_NUMBER: _builtins.int
         CANCEL_REMOTE_TRADE_OUT_PROTO_2601_FIELD_NUMBER: _builtins.int
         MARK_REMOTE_TRADABLE_OUT_PROTO_2602_FIELD_NUMBER: _builtins.int
@@ -26279,6 +26709,10 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         GET_RAID_ENCOUNTER_DETAILS_OUT_PROTO_3094_FIELD_NUMBER: _builtins.int
         ROTATING_SPAWN_ENCOUNTER_OUT_PROTO_3095_FIELD_NUMBER: _builtins.int
         SPAWN_DEBUG_POKEMON_OUT_PROTO_3096_FIELD_NUMBER: _builtins.int
+        WORLDWIDE_ROAMING_ENCOUNTER_OUT_PROTO_3097_FIELD_NUMBER: _builtins.int
+        STATION_ARENA_ROSTER_OUT_PROTO_3098_FIELD_NUMBER: _builtins.int
+        RECALL_ARENAROSTER_OUT_PROTO_3099_FIELD_NUMBER: _builtins.int
+        GET_PLAYER_ARENA_ROSTER_OUT_PROTO_3100_FIELD_NUMBER: _builtins.int
         PUSH_NOTIFICATION_REGISTRY_OUTPROTO_5000_FIELD_NUMBER: _builtins.int
         UPDATE_NOTIFICATION_OUT_PROTO_5002_FIELD_NUMBER: _builtins.int
         OPTOUT_PROTO_5003_FIELD_NUMBER: _builtins.int
@@ -26376,6 +26810,7 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         GET_OUTSTANDING_WARNINGS_RESPONSE_PROTO_200000_FIELD_NUMBER: _builtins.int
         ACKNOWLEDGE_WARNINGS_RESPONSE_PROTO_200001_FIELD_NUMBER: _builtins.int
         REGISTER_BACKGROUND_DEVICERESPONSE_PROTO_230000_FIELD_NUMBER: _builtins.int
+        GET_BACKGROUND_MODE_SETTINGS_OUT_PROTO_230001_FIELD_NUMBER: _builtins.int
         GET_ADVENTURE_SYNC_PROGRESS_OUT_PROTO_230002_FIELD_NUMBER: _builtins.int
         REGISTER_DEVICERESPONSE_PROTO_250100_FIELD_NUMBER: _builtins.int
         LIST_PLAYER_DEVICES_RESPONSE_PROTO_250101_FIELD_NUMBER: _builtins.int
@@ -27112,6 +27547,10 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         @_builtins.property
         def get_num_station_assists_out_proto_2476(self) -> Global___GetNumStationAssistsOutProto: ...
         @_builtins.property
+        def pt_four_outproto_2503(self) -> Global___PtFourOutProto: ...
+        @_builtins.property
+        def pt_five_outproto_2504(self) -> Global___PtFiveOutProto: ...
+        @_builtins.property
         def propose_remote_trade_outproto_2600(self) -> Global___ProposeRemoteTradeOutProto: ...
         @_builtins.property
         def cancel_remote_trade_out_proto_2601(self) -> Global___CancelRemoteTradeOutProto: ...
@@ -27283,6 +27722,14 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         def rotating_spawn_encounter_out_proto_3095(self) -> Global___RotatingSpawnEncounterOutProto: ...
         @_builtins.property
         def spawn_debug_pokemon_out_proto_3096(self) -> Global___SpawnDebugPokemonOutProto: ...
+        @_builtins.property
+        def worldwide_roaming_encounter_out_proto_3097(self) -> Global___WorldwideRoamingEncounterOutProto: ...
+        @_builtins.property
+        def station_arena_roster_out_proto_3098(self) -> Global___StationArenaRosterOutProto: ...
+        @_builtins.property
+        def recall_arenaroster_out_proto_3099(self) -> Global___RecallArenaRosterOutProto: ...
+        @_builtins.property
+        def get_player_arena_roster_out_proto_3100(self) -> Global___GetPlayerArenaRosterOutProto: ...
         @_builtins.property
         def push_notification_registry_outproto_5000(self) -> Global___PushNotificationRegistryOutProto: ...
         @_builtins.property
@@ -27477,6 +27924,8 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
         def acknowledge_warnings_response_proto_200001(self) -> Global___AcknowledgeWarningsResponseProto: ...
         @_builtins.property
         def register_background_deviceresponse_proto_230000(self) -> Global___RegisterBackgroundDeviceResponseProto: ...
+        @_builtins.property
+        def get_background_mode_settings_out_proto_230001(self) -> Global___GetBackgroundModeSettingsOutProto: ...
         @_builtins.property
         def get_adventure_sync_progress_out_proto_230002(self) -> Global___GetAdventureSyncProgressOutProto: ...
         @_builtins.property
@@ -27927,6 +28376,8 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
             complete_bread_battle_out_proto_2473: Global___CompleteBreadBattleOutProto | None = ...,
             encounter_station_spawn_out_proto_2475: Global___EncounterStationSpawnOutProto | None = ...,
             get_num_station_assists_out_proto_2476: Global___GetNumStationAssistsOutProto | None = ...,
+            pt_four_outproto_2503: Global___PtFourOutProto | None = ...,
+            pt_five_outproto_2504: Global___PtFiveOutProto | None = ...,
             propose_remote_trade_outproto_2600: Global___ProposeRemoteTradeOutProto | None = ...,
             cancel_remote_trade_out_proto_2601: Global___CancelRemoteTradeOutProto | None = ...,
             mark_remote_tradable_out_proto_2602: Global___MarkRemoteTradableOutProto | None = ...,
@@ -28013,6 +28464,10 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
             get_raid_encounter_details_out_proto_3094: Global___GetRaidEncounterDetailsOutProto | None = ...,
             rotating_spawn_encounter_out_proto_3095: Global___RotatingSpawnEncounterOutProto | None = ...,
             spawn_debug_pokemon_out_proto_3096: Global___SpawnDebugPokemonOutProto | None = ...,
+            worldwide_roaming_encounter_out_proto_3097: Global___WorldwideRoamingEncounterOutProto | None = ...,
+            station_arena_roster_out_proto_3098: Global___StationArenaRosterOutProto | None = ...,
+            recall_arenaroster_out_proto_3099: Global___RecallArenaRosterOutProto | None = ...,
+            get_player_arena_roster_out_proto_3100: Global___GetPlayerArenaRosterOutProto | None = ...,
             push_notification_registry_outproto_5000: Global___PushNotificationRegistryOutProto | None = ...,
             update_notification_out_proto_5002: Global___UpdateNotificationOutProto | None = ...,
             optout_proto_5003: Global___OptOutProto | None = ...,
@@ -28110,6 +28565,7 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
             get_outstanding_warnings_response_proto_200000: Global___GetOutstandingWarningsResponseProto | None = ...,
             acknowledge_warnings_response_proto_200001: Global___AcknowledgeWarningsResponseProto | None = ...,
             register_background_deviceresponse_proto_230000: Global___RegisterBackgroundDeviceResponseProto | None = ...,
+            get_background_mode_settings_out_proto_230001: Global___GetBackgroundModeSettingsOutProto | None = ...,
             get_adventure_sync_progress_out_proto_230002: Global___GetAdventureSyncProgressOutProto | None = ...,
             register_deviceresponse_proto_250100: Global___RegisterDeviceResponseProto | None = ...,
             list_player_devices_response_proto_250101: Global___ListPlayerDevicesResponseProto | None = ...,
@@ -28164,9 +28620,9 @@ class AllTypesAndMessagesResponsesProto(_message.Message):
             update_adventure_sync_fitness_response_proto_640004: Global___UpdateAdventureSyncFitnessResponseProto | None = ...,
             get_adventure_sync_fitness_report_response_proto_640005: Global___GetAdventureSyncFitnessReportResponseProto | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["accept_combat_challenge_out_proto_995", b"accept_combat_challenge_out_proto_995", "acknowledge_punishment_out_proto_10", b"acknowledge_punishment_out_proto_10", "acknowledge_view_latest_incense_recap_out_proto_2003", b"acknowledge_view_latest_incense_recap_out_proto_2003", "acknowledge_warnings_response_proto_200001", b"acknowledge_warnings_response_proto_200001", "acknowledge_warnings_response_proto_5040", b"acknowledge_warnings_response_proto_5040", "activate_vs_seeker_out_proto_1308", b"activate_vs_seeker_out_proto_1308", "add_fort_modifier_out_proto_144", b"add_fort_modifier_out_proto_144", "add_loginaction_out_proto_5008", b"add_loginaction_out_proto_5008", "add_ptc_loginaction_out_proto_3002", b"add_ptc_loginaction_out_proto_3002", "add_referrer_out_proto_1801", b"add_referrer_out_proto_1801", "age_confirmation_out_proto_3052", b"age_confirmation_out_proto_3052", "appeal_route_out_proto_1425", b"appeal_route_out_proto_1425", "asset_digest_out_proto_300", b"asset_digest_out_proto_300", "asset_version_out_proto_302", b"asset_version_out_proto_302", "attack_raid_battle_out_proto_166", b"attack_raid_battle_out_proto_166", "attracted_pokemon_encounter_out_proto_1417", b"attracted_pokemon_encounter_out_proto_1417", "auth_register_background_device_response_proto_5028", b"auth_register_background_device_response_proto_5028", "award_free_raid_ticket_out_proto_815", b"award_free_raid_ticket_out_proto_815", "badge_reward_encounter_response_proto_2360", b"badge_reward_encounter_response_proto_2360", "beluga_transaction_complete_out_proto_820", b"beluga_transaction_complete_out_proto_820", "beluga_transaction_start_out_proto_819", b"beluga_transaction_start_out_proto_819", "boot_raid_out_proto_2004", b"boot_raid_out_proto_2004", "buddy_feeding_out_proto_1352", b"buddy_feeding_out_proto_1352", "buddy_map_out_proto_1350", b"buddy_map_out_proto_1350", "buddy_petting_out_proto_1354", b"buddy_petting_out_proto_1354", "buddy_stats_out_proto_1351", b"buddy_stats_out_proto_1351", "butterfly_collector_reward_encounter_proto_response_1724", b"butterfly_collector_reward_encounter_proto_response_1724", "can_report_route_out_proto_1418", b"can_report_route_out_proto_1418", "cancel_event_rsvp_out_proto_3033", b"cancel_event_rsvp_out_proto_3033", "cancel_matchmaking_out_proto_1301", b"cancel_matchmaking_out_proto_1301", "cancel_party_invite_out_proto_2312", b"cancel_party_invite_out_proto_2312", "cancel_remote_trade_out_proto_2601", b"cancel_remote_trade_out_proto_2601", "cancel_route_out_proto_1410", b"cancel_route_out_proto_1410", "cancel_trading_out_proto_973", b"cancel_trading_out_proto_973", "cancelcombatchallenge_out_proto_997", b"cancelcombatchallenge_out_proto_997", "canclaim_ptc_reward_action_out_proto_3004", b"canclaim_ptc_reward_action_out_proto_3004", "catch_pokemon_out_proto_103", b"catch_pokemon_out_proto_103", "change_pokemon_form_out_proto_1722", b"change_pokemon_form_out_proto_1722", "change_stampcollection_player_data_out_proto_1905", b"change_stampcollection_player_data_out_proto_1905", "change_stat_increase_goal_out_proto_3053", b"change_stat_increase_goal_out_proto_3053", "change_team_out_proto_1106", b"change_team_out_proto_1106", "check_awarded_badges_out_proto_129", b"check_awarded_badges_out_proto_129", "check_gifting_eligibility_out_proto_2000", b"check_gifting_eligibility_out_proto_2000", "check_photobomb_out_proto_1101", b"check_photobomb_out_proto_1101", "check_pokemon_size_leaderboard_eligibility_out_proto_2100", b"check_pokemon_size_leaderboard_eligibility_out_proto_2100", "check_send_gift_out_proto_956", b"check_send_gift_out_proto_956", "check_stamp_giftability_out_proto_1906", b"check_stamp_giftability_out_proto_1906", "checkchallenge_out_proto_600", b"checkchallenge_out_proto_600", "checkcontest_eligibility_out_proto_2150", b"checkcontest_eligibility_out_proto_2150", "choose_global_ticketed_event_variant_out_proto_1723", b"choose_global_ticketed_event_variant_out_proto_1723", "claim_event_pass_rewards_response_proto_3034", b"claim_event_pass_rewards_response_proto_3034", "claim_event_pass_rewards_response_proto_3035", b"claim_event_pass_rewards_response_proto_3035", "claim_ptc_linking_reward_out_proto_3003", b"claim_ptc_linking_reward_out_proto_3003", "claim_stampcollection_reward_out_proto_1904", b"claim_stampcollection_reward_out_proto_1904", "claim_vs_seeker_rewards_out_proto_1306", b"claim_vs_seeker_rewards_out_proto_1306", "claimcontests_rewards_out_proto_2107", b"claimcontests_rewards_out_proto_2107", "client_telemetryclient_settings_proto_5026", b"client_telemetryclient_settings_proto_5026", "client_telemetryclient_settings_proto_610001", b"client_telemetryclient_settings_proto_610001", "codename_result_proto_403", b"codename_result_proto_403", "collect_daily_bonus_out_proto_138", b"collect_daily_bonus_out_proto_138", "combat_friend_request_out_proto_1006", b"combat_friend_request_out_proto_1006", "combat_sync_server_offset_out_proto_1917", b"combat_sync_server_offset_out_proto_1917", "complete_all_quest_out_proto_3063", b"complete_all_quest_out_proto_3063", "complete_bread_battle_out_proto_2473", b"complete_bread_battle_out_proto_2473", "complete_invasion_dialogue_out_proto_1201", b"complete_invasion_dialogue_out_proto_1201", "complete_milestone_out_proto_1806", b"complete_milestone_out_proto_1806", "complete_party_quest_out_proto_2309", b"complete_party_quest_out_proto_2309", "complete_pvp_battle_out_proto_3072", b"complete_pvp_battle_out_proto_3072", "complete_quest_out_proto_902", b"complete_quest_out_proto_902", "complete_quest_stampcard_out_proto_905", b"complete_quest_stampcard_out_proto_905", "complete_raid_battle_out_proto_3010", b"complete_raid_battle_out_proto_3010", "complete_snapshot_session_out_proto_1110", b"complete_snapshot_session_out_proto_1110", "complete_team_leader_battle_out_proto_3060", b"complete_team_leader_battle_out_proto_3060", "complete_tgr_battle_out_proto_3058", b"complete_tgr_battle_out_proto_3058", "complete_visit_page_quest_out_proto_3030", b"complete_visit_page_quest_out_proto_3030", "complete_vs_seeker_and_restartcharging_out_proto_1303", b"complete_vs_seeker_and_restartcharging_out_proto_1303", "complete_wild_snapshot_session_out_proto_1111", b"complete_wild_snapshot_session_out_proto_1111", "completecompetitive_season_out_proto_1305", b"completecompetitive_season_out_proto_1305", "confirm_photobomb_out_proto_1102", b"confirm_photobomb_out_proto_1102", "confirm_trading_out_proto_972", b"confirm_trading_out_proto_972", "consume_party_items_out_proto_3006", b"consume_party_items_out_proto_3006", "consume_stickers_out_proto_3009", b"consume_stickers_out_proto_3009", "contribute_party_item_out_proto_3005", b"contribute_party_item_out_proto_3005", "convertcandy_to_xlcandy_out_proto_171", b"convertcandy_to_xlcandy_out_proto_171", "create_buddy_multiplayer_session_out_proto_1456", b"create_buddy_multiplayer_session_out_proto_1456", "create_bug_report_out_proto_3088", b"create_bug_report_out_proto_3088", "create_event_rsvp_out_proto_3032", b"create_event_rsvp_out_proto_3032", "create_party_out_proto_2300", b"create_party_out_proto_2300", "create_pokemon_tag_out_proto_1717", b"create_pokemon_tag_out_proto_1717", "create_postcard_out_proto_1910", b"create_postcard_out_proto_1910", "create_route_draft_out_proto_1413", b"create_route_draft_out_proto_1413", "create_route_pin_out_proto_1726", b"create_route_pin_out_proto_1726", "create_route_shortcode_out_proto_1428", b"create_route_shortcode_out_proto_1428", "createcombatchallenge_out_proto_992", b"createcombatchallenge_out_proto_992", "daily_bonus_spawn_encounter_out_proto_3067", b"daily_bonus_spawn_encounter_out_proto_3067", "daily_encounter_out_proto_1602", b"daily_encounter_out_proto_1602", "day_night_poi_encounter_out_proto_3077", b"day_night_poi_encounter_out_proto_3077", "debug_egg_statistics_out_proto_3083", b"debug_egg_statistics_out_proto_3083", "debug_encounter_statistics_out_proto_3061", b"debug_encounter_statistics_out_proto_3061", "debug_pokemon_encounter_out_proto_3086", b"debug_pokemon_encounter_out_proto_3086", "debug_resetdaily_mp_progress_out_proto_2471", b"debug_resetdaily_mp_progress_out_proto_2471", "debug_test_setup_out_proto_3085", b"debug_test_setup_out_proto_3085", "decline_combat_challenge_out_proto_996", b"decline_combat_challenge_out_proto_996", "delete_gift_from_inventory_out_proto_958", b"delete_gift_from_inventory_out_proto_958", "delete_gift_out_proto_953", b"delete_gift_out_proto_953", "delete_pokemon_tag_out_proto_1718", b"delete_pokemon_tag_out_proto_1718", "delete_postcards_out_proto_1909", b"delete_postcards_out_proto_1909", "delete_routedraft_out_proto_1414", b"delete_routedraft_out_proto_1414", "dequeue_questdialogue_out_proto_909", b"dequeue_questdialogue_out_proto_909", "disk_encounter_out_proto_145", b"disk_encounter_out_proto_145", "download_gm_templates_response_proto_5004", b"download_gm_templates_response_proto_5004", "download_settings_response_proto_5", b"download_settings_response_proto_5", "download_url_out_proto_301", b"download_url_out_proto_301", "echo_out_proto_666", b"echo_out_proto_666", "edit_pokemon_tag_out_proto_1719", b"edit_pokemon_tag_out_proto_1719", "enable_campfire_for_referee_out_proto_6001", b"enable_campfire_for_referee_out_proto_6001", "encounter_out_proto_102", b"encounter_out_proto_102", "encounter_photobomb_out_proto_1104", b"encounter_photobomb_out_proto_1104", "encounter_pokestopencounter_out_proto_2006", b"encounter_pokestopencounter_out_proto_2006", "encounter_station_spawn_out_proto_2475", b"encounter_station_spawn_out_proto_2475", "encounter_tutorial_complete_out_proto_127", b"encounter_tutorial_complete_out_proto_127", "end_pokemon_training_out_proto_3054", b"end_pokemon_training_out_proto_3054", "enhance_bread_move_out_proto_2459", b"enhance_bread_move_out_proto_2459", "evolve_pokemon_out_proto_125", b"evolve_pokemon_out_proto_125", "favorite_route_out_proto_1427", b"favorite_route_out_proto_1427", "fetch_all_news_out_proto_816", b"fetch_all_news_out_proto_816", "fetch_newsfeed_response_5049", b"fetch_newsfeed_response_5049", "fitness_update_out_proto_5024", b"fitness_update_out_proto_5024", "fitness_update_out_proto_640000", b"fitness_update_out_proto_640000", "flee_battle_encounter_out_proto_3084", b"flee_battle_encounter_out_proto_3084", "fort_deploy_out_proto_110", b"fort_deploy_out_proto_110", "fort_details_out_proto_104", b"fort_details_out_proto_104", "fort_recall_out_proto_111", b"fort_recall_out_proto_111", "fort_search_out_proto_101", b"fort_search_out_proto_101", "fuse_pokemon_response_proto_3017", b"fuse_pokemon_response_proto_3017", "generate_combat_challenge_id_out_proto_991", b"generate_combat_challenge_id_out_proto_991", "generategmap_signed_url_out_proto_5035", b"generategmap_signed_url_out_proto_5035", "geofence_update_out_proto_360000", b"geofence_update_out_proto_360000", "geofence_update_out_proto_5033", b"geofence_update_out_proto_5033", "get_action_log_response_801", b"get_action_log_response_801", "get_additional_pokemon_details_out_proto_1725", b"get_additional_pokemon_details_out_proto_1725", "get_adventure_sync_fitness_report_response_proto_640005", b"get_adventure_sync_fitness_report_response_proto_640005", "get_adventure_sync_progress_out_proto_230002", b"get_adventure_sync_progress_out_proto_230002", "get_adventure_sync_settings_response_proto_5046", b"get_adventure_sync_settings_response_proto_5046", "get_adventure_sync_settings_response_proto_640002", b"get_adventure_sync_settings_response_proto_640002", "get_app_request_token_redirect_u_r_l_platform_response_proto_600007", b"get_app_request_token_redirect_u_r_l_platform_response_proto_600007", "get_available_submissions_out_proto_5014", b"get_available_submissions_out_proto_5014", "get_battle_rejoin_status_out_proto_3062", b"get_battle_rejoin_status_out_proto_3062", "get_bonus_attracted_pokemon_out_proto_2350", b"get_bonus_attracted_pokemon_out_proto_2350", "get_bonuses_out_proto_2352", b"get_bonuses_out_proto_2352", "get_bread_lobby_details_out_proto_2457", b"get_bread_lobby_details_out_proto_2457", "get_buddy_history_out_proto_1355", b"get_buddy_history_out_proto_1355", "get_buddy_walked_out_proto_153", b"get_buddy_walked_out_proto_153", "get_change_pokemon_form_preview_response_proto_3021", b"get_change_pokemon_form_preview_response_proto_3021", "get_combat_challenge_out_proto_994", b"get_combat_challenge_out_proto_994", "get_combat_player_profile_out_proto_990", b"get_combat_player_profile_out_proto_990", "get_combat_results_out_proto_1003", b"get_combat_results_out_proto_1003", "get_contest_data_out_proto_2105", b"get_contest_data_out_proto_2105", "get_contest_entry_out_proto_2154", b"get_contest_entry_out_proto_2154", "get_contest_friend_entry_out_proto_2153", b"get_contest_friend_entry_out_proto_2153", "get_contests_unclaimed_rewards_out_proto_2106", b"get_contests_unclaimed_rewards_out_proto_2106", "get_daily_bonus_spawn_out_proto_3066", b"get_daily_bonus_spawn_out_proto_3066", "get_daily_encounter_out_proto_1601", b"get_daily_encounter_out_proto_1601", "get_eligible_combat_leagues_out_proto_2009", b"get_eligible_combat_leagues_out_proto_2009", "get_entered_contest_out_proto_2108", b"get_entered_contest_out_proto_2108", "get_event_rsvp_count_out_proto_3036", b"get_event_rsvp_count_out_proto_3036", "get_event_rsvps_out_proto_3031", b"get_event_rsvps_out_proto_3031", "get_fitness_report_out_proto_5025", b"get_fitness_report_out_proto_5025", "get_fitness_report_out_proto_640001", b"get_fitness_report_out_proto_640001", "get_fitness_rewards_out_proto_980", b"get_fitness_rewards_out_proto_980", "get_friendship_rewards_out_proto_955", b"get_friendship_rewards_out_proto_955", "get_hatched_eggs_out_proto_126", b"get_hatched_eggs_out_proto_126", "get_holoholo_inventory_out_proto_4", b"get_holoholo_inventory_out_proto_4", "get_inbox_out_proto_10105", b"get_inbox_out_proto_10105", "get_inbox_out_proto_809", b"get_inbox_out_proto_809", "get_incense_pokemon_out_proto_142", b"get_incense_pokemon_out_proto_142", "get_incense_recap_out_proto_2002", b"get_incense_recap_out_proto_2002", "get_incomplete_battles_out_proto_3092", b"get_incomplete_battles_out_proto_3092", "get_inventory_response_proto_5005", b"get_inventory_response_proto_5005", "get_iris_social_scene_out_proto_3019", b"get_iris_social_scene_out_proto_3019", "get_local_time_out_proto_12", b"get_local_time_out_proto_12", "get_map_forts_out_proto_1401", b"get_map_forts_out_proto_1401", "get_map_objects_detail_for_campfire_out_proto_6013", b"get_map_objects_detail_for_campfire_out_proto_6013", "get_map_objects_for_campfire_out_proto_6012", b"get_map_objects_for_campfire_out_proto_6012", "get_map_objects_out_proto_106", b"get_map_objects_out_proto_106", "get_matchmaking_status_out_proto_1302", b"get_matchmaking_status_out_proto_1302", "get_mega_level_up_preview_out_proto_3080", b"get_mega_level_up_preview_out_proto_3080", "get_memento_list_out_proto_1913", b"get_memento_list_out_proto_1913", "get_milestones_out_proto_1803", b"get_milestones_out_proto_1803", "get_milestones_preview_out_proto_1805", b"get_milestones_preview_out_proto_1805", "get_mp_summary_out_proto_2467", b"get_mp_summary_out_proto_2467", "get_new_quests_out_proto_900", b"get_new_quests_out_proto_900", "get_nintendo_account_out_proto_1710", b"get_nintendo_account_out_proto_1710", "get_nintendo_o_auth2_url_out_proto_1712", b"get_nintendo_o_auth2_url_out_proto_1712", "get_non_remote_tradable_pokemon_out_proto_2604", b"get_non_remote_tradable_pokemon_out_proto_2604", "get_npc_combat_rewards_out_proto_1005", b"get_npc_combat_rewards_out_proto_1005", "get_num_pokemon_in_iris_social_scene_out_proto_6005", b"get_num_pokemon_in_iris_social_scene_out_proto_6005", "get_num_station_assists_out_proto_2476", b"get_num_station_assists_out_proto_2476", "get_outstanding_warnings_response_proto_200000", b"get_outstanding_warnings_response_proto_200000", "get_outstanding_warnings_response_proto_5039", b"get_outstanding_warnings_response_proto_5039", "get_party_out_proto_2304", b"get_party_out_proto_2304", "get_pending_remote_trade_out_proto_2605", b"get_pending_remote_trade_out_proto_2605", "get_photobomb_out_proto_1103", b"get_photobomb_out_proto_1103", "get_player_day_out_proto_9", b"get_player_day_out_proto_9", "get_player_out_proto_2", b"get_player_out_proto_2", "get_player_pokemon_field_book_out_proto_3065", b"get_player_pokemon_field_book_out_proto_3065", "get_player_raid_eligibility_out_proto_6003", b"get_player_raid_eligibility_out_proto_6003", "get_player_stamp_collections_out_proto_1901", b"get_player_stamp_collections_out_proto_1901", "get_player_status_proxy_out_proto_177", b"get_player_status_proxy_out_proto_177", "get_playergps_bookmarks_out_proto_22", b"get_playergps_bookmarks_out_proto_22", "get_pokemon_remote_trading_details_out_proto_2607", b"get_pokemon_remote_trading_details_out_proto_2607", "get_pokemon_size_leaderboard_entry_out_proto_2104", b"get_pokemon_size_leaderboard_entry_out_proto_2104", "get_pokemon_size_leaderboard_friend_entry_out_proto_2109", b"get_pokemon_size_leaderboard_friend_entry_out_proto_2109", "get_pokemon_tags_out_proto_1721", b"get_pokemon_tags_out_proto_1721", "get_pokemon_trading_cost_out_proto_2608", b"get_pokemon_trading_cost_out_proto_2608", "get_pokestop_encounter_out_proto_2005", b"get_pokestop_encounter_out_proto_2005", "get_published_routes_out_proto_1403", b"get_published_routes_out_proto_1403", "get_quest_details_out_proto_901", b"get_quest_details_out_proto_901", "get_quest_ui_out_proto_2008", b"get_quest_ui_out_proto_2008", "get_raid_details_out_proto_163", b"get_raid_details_out_proto_163", "get_raid_encounter_details_out_proto_3094", b"get_raid_encounter_details_out_proto_3094", "get_raid_lobby_counter_out_proto_2011", b"get_raid_lobby_counter_out_proto_2011", "get_raid_lobby_details_out_proto_3093", b"get_raid_lobby_details_out_proto_3093", "get_referral_code_out_proto_1800", b"get_referral_code_out_proto_1800", "get_remote_config_versions_out_proto_7", b"get_remote_config_versions_out_proto_7", "get_remote_tradable_pokemon_from_other_player_out_proto_2603", b"get_remote_tradable_pokemon_from_other_player_out_proto_2603", "get_reward_tiers_response_proto_310300", b"get_reward_tiers_response_proto_310300", "get_rocket_balloon_out_proto_1206", b"get_rocket_balloon_out_proto_1206", "get_route_by_short_code_out_proto_1429", b"get_route_by_short_code_out_proto_1429", "get_route_creations_out_proto_1424", b"get_route_creations_out_proto_1424", "get_route_draft_out_proto_1426", b"get_route_draft_out_proto_1426", "get_routes_out_proto_1405", b"get_routes_out_proto_1405", "get_save_for_later_entries_out_proto_2466", b"get_save_for_later_entries_out_proto_2466", "get_server_time_out_proto_11", b"get_server_time_out_proto_11", "get_simple_raid_details_out_proto_3091", b"get_simple_raid_details_out_proto_3091", "get_station_info_out_proto_3051", b"get_station_info_out_proto_3051", "get_stationed_pokemon_details_out_proto_2462", b"get_stationed_pokemon_details_out_proto_2462", "get_suggested_players_social_out_proto_3055", b"get_suggested_players_social_out_proto_3055", "get_supply_balloon_out_proto_3068", b"get_supply_balloon_out_proto_3068", "get_survey_eligibility_out_proto_3025", b"get_survey_eligibility_out_proto_3025", "get_time_travel_information_out_proto_3076", b"get_time_travel_information_out_proto_3076", "get_timedgroup_challenge_out_proto_1700", b"get_timedgroup_challenge_out_proto_1700", "get_trading_out_proto_974", b"get_trading_out_proto_974", "get_unfuse_pokemon_preview_response_proto_3023", b"get_unfuse_pokemon_preview_response_proto_3023", "get_vps_event_out_proto_3000", b"get_vps_event_out_proto_3000", "get_vs_seeker_status_out_proto_1304", b"get_vs_seeker_status_out_proto_1304", "get_web_token_out_proto_1107", b"get_web_token_out_proto_1107", "get_web_token_out_proto_5045", b"get_web_token_out_proto_5045", "get_weekly_challenge_info_out_proto_3041", b"get_weekly_challenge_info_out_proto_3041", "getcombat_downscaled_stats_out_proto_3090", b"getcombat_downscaled_stats_out_proto_3090", "getgame_config_versions_out_proto_21", b"getgame_config_versions_out_proto_21", "getgame_master_client_templates_out_proto_6", b"getgame_master_client_templates_out_proto_6", "getgeofenced_ad_out_proto_1820", b"getgeofenced_ad_out_proto_1820", "getgift_box_details_out_proto_952", b"getgift_box_details_out_proto_952", "getgmap_settings_out_proto_1105", b"getgmap_settings_out_proto_1105", "getgmap_settings_out_proto_5036", b"getgmap_settings_out_proto_5036", "getgym_badge_details_out_proto_812", b"getgym_badge_details_out_proto_812", "grant_expired_item_consolation_out_proto_3057", b"grant_expired_item_consolation_out_proto_3057", "gym_battle_attack_out_proto_158", b"gym_battle_attack_out_proto_158", "gym_deploy_out_proto_155", b"gym_deploy_out_proto_155", "gym_feed_pokemon_out_proto_164", b"gym_feed_pokemon_out_proto_164", "gym_start_session_out_proto_157", b"gym_start_session_out_proto_157", "gymget_info_out_proto_156", b"gymget_info_out_proto_156", "iap_get_active_subscriptions_response_proto_310201", b"iap_get_active_subscriptions_response_proto_310201", "iap_get_available_skus_and_balances_out_proto_310001", b"iap_get_available_skus_and_balances_out_proto_310001", "iap_get_available_skus_and_balances_out_proto_5020", b"iap_get_available_skus_and_balances_out_proto_5020", "iap_get_available_subscriptions_response_proto_310200", b"iap_get_available_subscriptions_response_proto_310200", "iap_get_user_response_proto_311101", b"iap_get_user_response_proto_311101", "iap_purchase_sku_out_proto_310000", b"iap_purchase_sku_out_proto_310000", "iap_purchase_sku_out_proto_5019", b"iap_purchase_sku_out_proto_5019", "iap_redeem_apple_receipt_out_proto_310101", b"iap_redeem_apple_receipt_out_proto_310101", "iap_redeem_apple_receipt_out_proto_5022", b"iap_redeem_apple_receipt_out_proto_5022", "iap_redeem_desktop_receipt_out_proto_310102", b"iap_redeem_desktop_receipt_out_proto_310102", "iap_redeem_desktop_receipt_out_proto_5023", b"iap_redeem_desktop_receipt_out_proto_5023", "iap_redeem_google_receipt_out_proto_310100", b"iap_redeem_google_receipt_out_proto_310100", "iap_redeem_google_receipt_out_proto_5021", b"iap_redeem_google_receipt_out_proto_5021", "iap_redeem_samsung_receipt_out_proto_310103", b"iap_redeem_samsung_receipt_out_proto_310103", "iap_redeem_samsung_receipt_out_proto_5037", b"iap_redeem_samsung_receipt_out_proto_5037", "iap_redeem_xsolla_receipt_response_proto_311100", b"iap_redeem_xsolla_receipt_response_proto_311100", "iap_setin_game_currency_exchange_rate_out_proto_310002", b"iap_setin_game_currency_exchange_rate_out_proto_310002", "incense_encounter_out_proto_143", b"incense_encounter_out_proto_143", "internal_accept_friendinvite_out_proto_10004", b"internal_accept_friendinvite_out_proto_10004", "internal_add_favorite_friend_response_10023", b"internal_add_favorite_friend_response_10023", "internal_add_login_action_out_proto_600000", b"internal_add_login_action_out_proto_600000", "internal_block_account_out_proto_10025", b"internal_block_account_out_proto_10025", "internal_cancel_friendinvite_out_proto_10003", b"internal_cancel_friendinvite_out_proto_10003", "internal_decline_friendinvite_out_proto_10005", b"internal_decline_friendinvite_out_proto_10005", "internal_dismiss_contact_list_update_response_20017", b"internal_dismiss_contact_list_update_response_20017", "internal_dismiss_outgoing_gameinvites_response_20012", b"internal_dismiss_outgoing_gameinvites_response_20012", "internal_gar_proxy_response_proto_600005", b"internal_gar_proxy_response_proto_600005", "internal_get_account_settings_out_proto_10022", b"internal_get_account_settings_out_proto_10022", "internal_get_client_feature_flags_response_20008", b"internal_get_client_feature_flags_response_20008", "internal_get_contact_listinfo_response_20016", b"internal_get_contact_listinfo_response_20016", "internal_get_facebook_friend_list_out_proto_10014", b"internal_get_facebook_friend_list_out_proto_10014", "internal_get_friend_code_out_proto_10013", b"internal_get_friend_code_out_proto_10013", "internal_get_friend_details_out_proto_10010", b"internal_get_friend_details_out_proto_10010", "internal_get_friend_details_out_proto_20007", b"internal_get_friend_details_out_proto_20007", "internal_get_friend_recommendation_response_20500", b"internal_get_friend_recommendation_response_20500", "internal_get_friends_list_out_proto_10006", b"internal_get_friends_list_out_proto_10006", "internal_get_outgoing_blocks_out_proto_10027", b"internal_get_outgoing_blocks_out_proto_10027", "internal_get_outgoing_friendinvites_out_proto_10007", b"internal_get_outgoing_friendinvites_out_proto_10007", "internal_get_photos_out_proto_10203", b"internal_get_photos_out_proto_10203", "internal_get_player_settings_out_proto_10017", b"internal_get_player_settings_out_proto_10017", "internal_get_player_settings_out_proto_818", b"internal_get_player_settings_out_proto_818", "internal_get_profile_response_20003", b"internal_get_profile_response_20003", "internal_get_signed_url_out_proto_10201", b"internal_get_signed_url_out_proto_10201", "internal_getincoming_friendinvites_out_proto_10008", b"internal_getincoming_friendinvites_out_proto_10008", "internal_getincoming_gameinvites_response_20010", b"internal_getincoming_gameinvites_response_20010", "internal_link_to_account_login_response_proto_600006", b"internal_link_to_account_login_response_proto_600006", "internal_list_friends_response_20006", b"internal_list_friends_response_20006", "internal_list_login_action_out_proto_600002", b"internal_list_login_action_out_proto_600002", "internal_list_opt_out_notification_categories_response_proto_10106", b"internal_list_opt_out_notification_categories_response_proto_10106", "internal_notify_contact_list_friends_response_20018", b"internal_notify_contact_list_friends_response_20018", "internal_push_notification_registry_out_proto_10101", b"internal_push_notification_registry_out_proto_10101", "internal_refer_contact_list_friend_response_20015", b"internal_refer_contact_list_friend_response_20015", "internal_remove_favorite_friend_response_10024", b"internal_remove_favorite_friend_response_10024", "internal_remove_friend_out_proto_10009", b"internal_remove_friend_out_proto_10009", "internal_remove_login_action_out_proto_600001", b"internal_remove_login_action_out_proto_600001", "internal_replace_login_action_out_proto_600003", b"internal_replace_login_action_out_proto_600003", "internal_search_player_out_proto_10000", b"internal_search_player_out_proto_10000", "internal_send_contact_list_friendinvite_response_20014", b"internal_send_contact_list_friendinvite_response_20014", "internal_send_friendinvite_out_proto_10002", b"internal_send_friendinvite_out_proto_10002", "internal_set_account_settings_out_proto_10021", b"internal_set_account_settings_out_proto_10021", "internal_set_birthday_response_proto_600004", b"internal_set_birthday_response_proto_600004", "internal_setin_game_currency_exchange_rate_out_proto_5032", b"internal_setin_game_currency_exchange_rate_out_proto_5032", "internal_submitimage_out_proto_10202", b"internal_submitimage_out_proto_10202", "internal_sync_contact_list_response_20013", b"internal_sync_contact_list_response_20013", "internal_unblock_account_out_proto_10026", b"internal_unblock_account_out_proto_10026", "internal_update_facebook_status_out_proto_10015", b"internal_update_facebook_status_out_proto_10015", "internal_update_friendship_response_20002", b"internal_update_friendship_response_20002", "internal_update_notification_out_proto_10103", b"internal_update_notification_out_proto_10103", "internal_update_profile_response_20001", b"internal_update_profile_response_20001", "internal_updateincoming_gameinvite_response_20011", b"internal_updateincoming_gameinvite_response_20011", "internalinvite_facebook_friend_out_proto_10011", b"internalinvite_facebook_friend_out_proto_10011", "internalinvite_game_response_20004", b"internalinvite_game_response_20004", "internalis_account_blocked_out_proto_10028", b"internalis_account_blocked_out_proto_10028", "internalis_my_friend_out_proto_10012", b"internalis_my_friend_out_proto_10012", "invasion_encounter_out_proto_1204", b"invasion_encounter_out_proto_1204", "is_sku_available_out_proto_172", b"is_sku_available_out_proto_172", "join_bread_lobby_out_proto_2450", b"join_bread_lobby_out_proto_2450", "join_buddy_multiplayer_session_out_proto_1457", b"join_buddy_multiplayer_session_out_proto_1457", "join_lobby_out_proto_159", b"join_lobby_out_proto_159", "join_party_out_proto_2301", b"join_party_out_proto_2301", "kick_other_player_from_party_out_proto_3016", b"kick_other_player_from_party_out_proto_3016", "leave_breadlobby_out_proto_2455", b"leave_breadlobby_out_proto_2455", "leave_buddy_multiplayer_session_out_proto_1458", b"leave_buddy_multiplayer_session_out_proto_1458", "leave_party_out_proto_2303", b"leave_party_out_proto_2303", "leave_weekly_challenge_matchmaking_out_proto_3064", b"leave_weekly_challenge_matchmaking_out_proto_3064", "leavelobby_out_proto_160", b"leavelobby_out_proto_160", "level_up_rewards_out_proto_128", b"level_up_rewards_out_proto_128", "lift_user_age_gate_confirmation_out_proto_830", b"lift_user_age_gate_confirmation_out_proto_830", "like_route_pin_out_proto_1727", b"like_route_pin_out_proto_1727", "list_avatar_appearance_items_out_proto_410", b"list_avatar_appearance_items_out_proto_410", "list_avatar_customizations_out_proto_807", b"list_avatar_customizations_out_proto_807", "list_avatar_store_items_out_proto_409", b"list_avatar_store_items_out_proto_409", "list_device_verification_challenges_response_proto_250102", b"list_device_verification_challenges_response_proto_250102", "list_friend_activities_response_proto_10029", b"list_friend_activities_response_proto_10029", "list_gym_badges_out_proto_811", b"list_gym_badges_out_proto_811", "list_player_devices_response_proto_250101", b"list_player_devices_response_proto_250101", "list_route_badges_out_proto_1409", b"list_route_badges_out_proto_1409", "list_route_stamps_out_proto_1411", b"list_route_stamps_out_proto_1411", "listlogin_action_out_proto_5010", b"listlogin_action_out_proto_5010", "location_ping_out_proto_360001", b"location_ping_out_proto_360001", "location_ping_out_proto_5034", b"location_ping_out_proto_5034", "loot_station_out_proto_2461", b"loot_station_out_proto_2461", "maps_client_telemetry_response_proto_610000", b"maps_client_telemetry_response_proto_610000", "mark_fieldbook_seen_response_proto_3078", b"mark_fieldbook_seen_response_proto_3078", "mark_newsfeed_read_response_5050", b"mark_newsfeed_read_response_5050", "mark_read_news_article_out_proto_817", b"mark_read_news_article_out_proto_817", "mark_remote_tradable_out_proto_2602", b"mark_remote_tradable_out_proto_2602", "mark_save_for_later_out_proto_2463", b"mark_save_for_later_out_proto_2463", "mark_tutorial_complete_out_proto_406", b"mark_tutorial_complete_out_proto_406", "markmilestone_as_viewed_out_proto_1804", b"markmilestone_as_viewed_out_proto_1804", "mega_evolve_pokemon_out_proto_1502", b"mega_evolve_pokemon_out_proto_1502", "mega_level_up_out_proto_3079", b"mega_level_up_out_proto_3079", "natural_art_poi_encounter_out_proto_3070", b"natural_art_poi_encounter_out_proto_3070", "neutral_avatar_badge_reward_out_proto_450", b"neutral_avatar_badge_reward_out_proto_450", "nickname_pokemon_out_proto_149", b"nickname_pokemon_out_proto_149", "npc_open_gift_out_proto_2402", b"npc_open_gift_out_proto_2402", "npc_route_gift_out_proto_1423", b"npc_route_gift_out_proto_1423", "npc_send_gift_out_proto_2401", b"npc_send_gift_out_proto_2401", "npc_update_state_out_proto_2400", b"npc_update_state_out_proto_2400", "open_buddy_giftout_proto_1353", b"open_buddy_giftout_proto_1353", "open_combat_challengeout_proto_993", b"open_combat_challengeout_proto_993", "open_combat_sessionout_proto_1000", b"open_combat_sessionout_proto_1000", "open_giftout_proto_951", b"open_giftout_proto_951", "open_invasion_combat_sessionout_proto_1202", b"open_invasion_combat_sessionout_proto_1202", "open_npc_combat_sessionout_proto_1007", b"open_npc_combat_sessionout_proto_1007", "open_sponsored_giftout_proto_1650", b"open_sponsored_giftout_proto_1650", "open_supply_balloonout_proto_3069", b"open_supply_balloonout_proto_3069", "open_tradingout_proto_970", b"open_tradingout_proto_970", "optout_proto_10104", b"optout_proto_10104", "optout_proto_5003", b"optout_proto_5003", "party_send_dark_launch_log_outproto_2306", b"party_send_dark_launch_log_outproto_2306", "party_update_location_outproto_2305", b"party_update_location_outproto_2305", "ping_responseproto_5007", b"ping_responseproto_5007", "player_spawnablepokemon_outproto_2007", b"player_spawnablepokemon_outproto_2007", "playerprofile_outproto_121", b"playerprofile_outproto_121", "power_uppokestop_encounter_outproto_1900", b"power_uppokestop_encounter_outproto_1900", "prepare_bread_lobby_outproto_2453", b"prepare_bread_lobby_outproto_2453", "preview_contributeparty_item_outproto_3015", b"preview_contributeparty_item_outproto_3015", "process_tappable_outproto_1408", b"process_tappable_outproto_1408", "process_tappable_outproto_1416", b"process_tappable_outproto_1416", "processplayer_inbox_outproto_3024", b"processplayer_inbox_outproto_3024", "profanity_check_outproto_1653", b"profanity_check_outproto_1653", "progress_quest_outproto_906", b"progress_quest_outproto_906", "progress_route_outproto_1406", b"progress_route_outproto_1406", "propose_remote_trade_outproto_2600", b"propose_remote_trade_outproto_2600", "proxy_responseproto_5012", b"proxy_responseproto_5012", "purifypokemon_outproto_1205", b"purifypokemon_outproto_1205", "push_notification_registry_outproto_5000", b"push_notification_registry_outproto_5000", "quest_encounter_out_proto_904", b"quest_encounter_out_proto_904", "quit_combat_out_proto_1002", b"quit_combat_out_proto_1002", "rateroute_out_proto_1412", b"rateroute_out_proto_1412", "read_quest_dialog_out_proto_908", b"read_quest_dialog_out_proto_908", "reassign_player_out_proto_169", b"reassign_player_out_proto_169", "recallroute_draft_out_proto_1421", b"recallroute_draft_out_proto_1421", "recycle_item_out_proto_137", b"recycle_item_out_proto_137", "redeem_passcoderesponse_proto_5006", b"redeem_passcoderesponse_proto_5006", "redeem_premium_gift_for_user_out_proto_3089", b"redeem_premium_gift_for_user_out_proto_3089", "redeem_ticket_gift_for_friend_out_proto_2001", b"redeem_ticket_gift_for_friend_out_proto_2001", "refresh_proximity_tokensresponse_proto_362000", b"refresh_proximity_tokensresponse_proto_362000", "register_background_deviceresponse_proto_230000", b"register_background_deviceresponse_proto_230000", "register_background_deviceresponse_proto_8", b"register_background_deviceresponse_proto_8", "register_deviceresponse_proto_250100", b"register_deviceresponse_proto_250100", "register_sfidaresponse_800", b"register_sfidaresponse_800", "release_pokemon_out_proto_112", b"release_pokemon_out_proto_112", "release_stationed_pokemon_out_proto_2472", b"release_stationed_pokemon_out_proto_2472", "remote_gift_pingresponse_proto_1503", b"remote_gift_pingresponse_proto_1503", "remove_campfire_forreferee_out_proto_6002", b"remove_campfire_forreferee_out_proto_6002", "remove_login_action_out_proto_5009", b"remove_login_action_out_proto_5009", "remove_player_deviceresponse_proto_250104", b"remove_player_deviceresponse_proto_250104", "remove_pokemon_size_leaderboard_entry_out_proto_2103", b"remove_pokemon_size_leaderboard_entry_out_proto_2103", "remove_ptc_login_action_out_proto_3007", b"remove_ptc_login_action_out_proto_3007", "remove_quest_out_proto_903", b"remove_quest_out_proto_903", "remove_save_for_later_out_proto_2465", b"remove_save_for_later_out_proto_2465", "replace_login_action_out_proto_5015", b"replace_login_action_out_proto_5015", "report_ad_feedbackresponse_1716", b"report_ad_feedbackresponse_1716", "report_ad_interactionresponse_1651", b"report_ad_interactionresponse_1651", "report_proximity_contactsresponse_proto_362001", b"report_proximity_contactsresponse_proto_362001", "report_station_out_proto_2470", b"report_station_out_proto_2470", "reportroute_out_proto_1415", b"reportroute_out_proto_1415", "resend_device_verification_emailresponse_proto_250105", b"resend_device_verification_emailresponse_proto_250105", "respondremote_trade_out_proto_2606", b"respondremote_trade_out_proto_2606", "rotating_spawn_encounter_out_proto_3095", b"rotating_spawn_encounter_out_proto_3095", "route_nearby_notif_shown_out_proto_1422", b"route_nearby_notif_shown_out_proto_1422", "route_update_seen_out_proto_1420", b"route_update_seen_out_proto_1420", "saturday_complete_out_proto_828", b"saturday_complete_out_proto_828", "saturdaystart_out_proto_827", b"saturdaystart_out_proto_827", "save_combat_player_preferences_out_proto_999", b"save_combat_player_preferences_out_proto_999", "save_player_preferences_out_proto_1652", b"save_player_preferences_out_proto_1652", "save_playersnapshot_out_proto_954", b"save_playersnapshot_out_proto_954", "savesocial_playersettings_out_proto_10016", b"savesocial_playersettings_out_proto_10016", "savesocial_playersettings_out_proto_959", b"savesocial_playersettings_out_proto_959", "savestamp_out_proto_1902", b"savestamp_out_proto_1902", "send_bread_battle_invitation_out_proto_1505", b"send_bread_battle_invitation_out_proto_1505", "send_event_rsvp_invitation_out_proto_3039", b"send_event_rsvp_invitation_out_proto_3039", "send_friend_invite_via_referral_code_out_proto_1802", b"send_friend_invite_via_referral_code_out_proto_1802", "send_friend_request_via_player_id_out_proto_2010", b"send_friend_request_via_player_id_out_proto_2010", "send_gift_out_proto_950", b"send_gift_out_proto_950", "send_party_invitation_out_proto_2310", b"send_party_invitation_out_proto_2310", "send_party_invitation_out_proto_3008", b"send_party_invitation_out_proto_3008", "send_probe_out_proto_1020", b"send_probe_out_proto_1020", "send_raid_invitation_out_proto_1504", b"send_raid_invitation_out_proto_1504", "set_avatar_item_as_viewed_out_proto_808", b"set_avatar_item_as_viewed_out_proto_808", "set_avatar_out_proto_404", b"set_avatar_out_proto_404", "set_birthday_response_proto_5048", b"set_birthday_response_proto_5048", "set_bread_lobby_public_out_proto_2452", b"set_bread_lobby_public_out_proto_2452", "set_buddy_pokemon_out_proto_152", b"set_buddy_pokemon_out_proto_152", "set_contactsettings_out_proto_151", b"set_contactsettings_out_proto_151", "set_favorite_pokemon_out_proto_148", b"set_favorite_pokemon_out_proto_148", "set_friend_nickname_out_proto_957", b"set_friend_nickname_out_proto_957", "set_friend_premium_gift_preference_out_proto_963", b"set_friend_premium_gift_preference_out_proto_963", "set_lobby_pokemon_out_proto_162", b"set_lobby_pokemon_out_proto_162", "set_lobby_visibility_out_proto_161", b"set_lobby_visibility_out_proto_161", "set_neutral_avatar_out_proto_408", b"set_neutral_avatar_out_proto_408", "set_player_team_out_proto_405", b"set_player_team_out_proto_405", "set_playerstatus_out_proto_20", b"set_playerstatus_out_proto_20", "set_pokemon_tags_for_pokemon_out_proto_1720", b"set_pokemon_tags_for_pokemon_out_proto_1720", "sfida_associate_response_822", b"sfida_associate_response_822", "sfida_capture_response_806", b"sfida_capture_response_806", "sfida_certification_response_802", b"sfida_certification_response_802", "sfida_check_pairing_response_823", b"sfida_check_pairing_response_823", "sfida_disassociate_response_824", b"sfida_disassociate_response_824", "sfida_dowser_response_805", b"sfida_dowser_response_805", "sfida_update_response_803", b"sfida_update_response_803", "skip_enter_referral_code_out_proto_1915", b"skip_enter_referral_code_out_proto_1915", "smart_glassessyncsettings_response_proto_3027", b"smart_glassessyncsettings_response_proto_3027", "softsfida_capture_out_proto_833", b"softsfida_capture_out_proto_833", "softsfida_location_update_out_proto_834", b"softsfida_location_update_out_proto_834", "softsfida_pause_out_proto_832", b"softsfida_pause_out_proto_832", "softsfida_recap_out_proto_835", b"softsfida_recap_out_proto_835", "softsfidastart_out_proto_831", b"softsfidastart_out_proto_831", "spawn_debug_pokemon_out_proto_3096", b"spawn_debug_pokemon_out_proto_3096", "start_bread_battle_out_proto_2456", b"start_bread_battle_out_proto_2456", "start_incident_out_proto_1200", b"start_incident_out_proto_1200", "start_incident_out_proto_1207", b"start_incident_out_proto_1207", "start_mp_walk_quest_out_proto_2458", b"start_mp_walk_quest_out_proto_2458", "start_party_out_proto_2302", b"start_party_out_proto_2302", "start_party_quest_out_proto_2308", b"start_party_quest_out_proto_2308", "start_pvp_battle_out_proto_3071", b"start_pvp_battle_out_proto_3071", "start_raid_battle_out_proto_165", b"start_raid_battle_out_proto_165", "start_route_out_proto_1404", b"start_route_out_proto_1404", "start_team_leader_battle_out_proto_3059", b"start_team_leader_battle_out_proto_3059", "start_tgr_battle_out_proto_3056", b"start_tgr_battle_out_proto_3056", "start_weekly_challenge_group_matchmaking_out_proto_3047", b"start_weekly_challenge_group_matchmaking_out_proto_3047", "station_pokemon_out_proto_2460", b"station_pokemon_out_proto_2460", "submit_combat_challenge_pokemons_out_proto_998", b"submit_combat_challenge_pokemons_out_proto_998", "submit_new_poi_out_proto_5011", b"submit_new_poi_out_proto_5011", "submit_route_draft_out_proto_1402", b"submit_route_draft_out_proto_1402", "sync_battle_inventory_out_proto_3011", b"sync_battle_inventory_out_proto_3011", "sync_weekly_challenge_matchmakingstatus_out_proto_3048", b"sync_weekly_challenge_matchmakingstatus_out_proto_3048", "titan_async_file_upload_complete_out_proto_620402", b"titan_async_file_upload_complete_out_proto_620402", "titan_generate_gmap_signed_url_out_proto_620300", b"titan_generate_gmap_signed_url_out_proto_620300", "titan_get_a_r_mapping_settings_out_proto_620403", b"titan_get_a_r_mapping_settings_out_proto_620403", "titan_get_available_submissions_out_proto_620001", b"titan_get_available_submissions_out_proto_620001", "titan_get_gmap_settings_out_proto_620301", b"titan_get_gmap_settings_out_proto_620301", "titan_get_grapeshot_upload_url_out_proto_620401", b"titan_get_grapeshot_upload_url_out_proto_620401", "titan_get_image_gallery_settings_out_proto_620502", b"titan_get_image_gallery_settings_out_proto_620502", "titan_get_images_for_poi_out_proto_620500", b"titan_get_images_for_poi_out_proto_620500", "titan_get_player_submission_validation_settings_out_proto_620003", b"titan_get_player_submission_validation_settings_out_proto_620003", "titan_get_pois_in_radius_out_proto_620601", b"titan_get_pois_in_radius_out_proto_620601", "titan_submit_new_poi_out_proto_620000", b"titan_submit_new_poi_out_proto_620000", "titan_submit_player_image_vote_for_poi_out_proto_620501", b"titan_submit_player_image_vote_for_poi_out_proto_620501", "transfer_contest_entry_out_proto_2152", b"transfer_contest_entry_out_proto_2152", "transfer_pokemon_size_leaderboard_entry_out_proto_2102", b"transfer_pokemon_size_leaderboard_entry_out_proto_2102", "transfer_pokemonto_pokemon_home_out_proto_1713", b"transfer_pokemonto_pokemon_home_out_proto_1713", "unfuse_pokemon_response_proto_3018", b"unfuse_pokemon_response_proto_3018", "unlink_nintendo_account_out_proto_1711", b"unlink_nintendo_account_out_proto_1711", "unlock_pokemon_move_out_proto_1004", b"unlock_pokemon_move_out_proto_1004", "unlock_temporary_evolution_level_out_proto_1506", b"unlock_temporary_evolution_level_out_proto_1506", "update_adventure_sync_fitness_response_proto_640004", b"update_adventure_sync_fitness_response_proto_640004", "update_adventure_sync_settings_response_proto_5047", b"update_adventure_sync_settings_response_proto_5047", "update_adventure_sync_settings_response_proto_640003", b"update_adventure_sync_settings_response_proto_640003", "update_breadcrumb_history_response_proto_361000", b"update_breadcrumb_history_response_proto_361000", "update_bulk_player_location_response_proto_360002", b"update_bulk_player_location_response_proto_360002", "update_combat_out_proto_1001", b"update_combat_out_proto_1001", "update_contest_entry_out_proto_2151", b"update_contest_entry_out_proto_2151", "update_device_verification_response_proto_250103", b"update_device_verification_response_proto_250103", "update_event_rsvp_selection_out_proto_3040", b"update_event_rsvp_selection_out_proto_3040", "update_field_book_post_catch_pokemon_out_proto_3075", b"update_field_book_post_catch_pokemon_out_proto_3075", "update_invasion_battle_out_proto_1203", b"update_invasion_battle_out_proto_1203", "update_iris_social_scene_out_proto_3020", b"update_iris_social_scene_out_proto_3020", "update_notification_out_proto_5002", b"update_notification_out_proto_5002", "update_player_gps_bookmarks_out_proto_23", b"update_player_gps_bookmarks_out_proto_23", "update_pokemon_size_leaderboard_entry_out_proto_2101", b"update_pokemon_size_leaderboard_entry_out_proto_2101", "update_postcard_out_proto_1911", b"update_postcard_out_proto_1911", "update_route_draft_out_proto_1400", b"update_route_draft_out_proto_1400", "update_survey_eligibility_out_proto_3026", b"update_survey_eligibility_out_proto_3026", "update_trading_out_proto_971", b"update_trading_out_proto_971", "update_vps_event_out_proto_3001", b"update_vps_event_out_proto_3001", "upgrade_pokemon_out_proto_147", b"upgrade_pokemon_out_proto_147", "upload_combat_client_log_out_proto_1916", b"upload_combat_client_log_out_proto_1916", "upload_raid_client_log_out_proto_1914", b"upload_raid_client_log_out_proto_1914", "use_incense_action_out_proto_141", b"use_incense_action_out_proto_141", "use_item_battle_boost_out_proto_174", b"use_item_battle_boost_out_proto_174", "use_item_bulk_heal_out_proto_173", b"use_item_bulk_heal_out_proto_173", "use_item_capture_out_proto_114", b"use_item_capture_out_proto_114", "use_item_egg_incubator_out_proto_140", b"use_item_egg_incubator_out_proto_140", "use_item_encounter_out_proto_154", b"use_item_encounter_out_proto_154", "use_item_lucky_friend_applicator_out_proto_175", b"use_item_lucky_friend_applicator_out_proto_175", "use_item_move_reroll_out_proto_813", b"use_item_move_reroll_out_proto_813", "use_item_mp_replenish_out_proto_2468", b"use_item_mp_replenish_out_proto_2468", "use_item_potion_out_proto_113", b"use_item_potion_out_proto_113", "use_item_rare_candy_out_proto_814", b"use_item_rare_candy_out_proto_814", "use_item_revive_out_proto_116", b"use_item_revive_out_proto_116", "use_item_stardust_boost_out_proto_168", b"use_item_stardust_boost_out_proto_168", "use_item_stat_increase_out_proto_176", b"use_item_stat_increase_out_proto_176", "use_item_xp_boost_out_proto_139", b"use_item_xp_boost_out_proto_139", "use_non_combat_move_response_proto_2014", b"use_non_combat_move_response_proto_2014", "use_save_for_later_out_proto_2464", b"use_save_for_later_out_proto_2464", "verify_challenge_out_proto_601", b"verify_challenge_out_proto_601", "view_route_pin_out_proto_1728", b"view_route_pin_out_proto_1728", "vs_seeker_reward_encounter_out_proto_1307", b"vs_seeker_reward_encounter_out_proto_1307", "vs_seeker_start_matchmaking_out_proto_1300", b"vs_seeker_start_matchmaking_out_proto_1300", "waina_get_rewards_response_825", b"waina_get_rewards_response_825", "waina_submit_sleep_data_response_826", b"waina_submit_sleep_data_response_826"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["accept_combat_challenge_out_proto_995", b"accept_combat_challenge_out_proto_995", "acknowledge_punishment_out_proto_10", b"acknowledge_punishment_out_proto_10", "acknowledge_view_latest_incense_recap_out_proto_2003", b"acknowledge_view_latest_incense_recap_out_proto_2003", "acknowledge_warnings_response_proto_200001", b"acknowledge_warnings_response_proto_200001", "acknowledge_warnings_response_proto_5040", b"acknowledge_warnings_response_proto_5040", "activate_vs_seeker_out_proto_1308", b"activate_vs_seeker_out_proto_1308", "add_fort_modifier_out_proto_144", b"add_fort_modifier_out_proto_144", "add_loginaction_out_proto_5008", b"add_loginaction_out_proto_5008", "add_ptc_loginaction_out_proto_3002", b"add_ptc_loginaction_out_proto_3002", "add_referrer_out_proto_1801", b"add_referrer_out_proto_1801", "age_confirmation_out_proto_3052", b"age_confirmation_out_proto_3052", "appeal_route_out_proto_1425", b"appeal_route_out_proto_1425", "asset_digest_out_proto_300", b"asset_digest_out_proto_300", "asset_version_out_proto_302", b"asset_version_out_proto_302", "attack_raid_battle_out_proto_166", b"attack_raid_battle_out_proto_166", "attracted_pokemon_encounter_out_proto_1417", b"attracted_pokemon_encounter_out_proto_1417", "auth_register_background_device_response_proto_5028", b"auth_register_background_device_response_proto_5028", "award_free_raid_ticket_out_proto_815", b"award_free_raid_ticket_out_proto_815", "badge_reward_encounter_response_proto_2360", b"badge_reward_encounter_response_proto_2360", "beluga_transaction_complete_out_proto_820", b"beluga_transaction_complete_out_proto_820", "beluga_transaction_start_out_proto_819", b"beluga_transaction_start_out_proto_819", "boot_raid_out_proto_2004", b"boot_raid_out_proto_2004", "buddy_feeding_out_proto_1352", b"buddy_feeding_out_proto_1352", "buddy_map_out_proto_1350", b"buddy_map_out_proto_1350", "buddy_petting_out_proto_1354", b"buddy_petting_out_proto_1354", "buddy_stats_out_proto_1351", b"buddy_stats_out_proto_1351", "butterfly_collector_reward_encounter_proto_response_1724", b"butterfly_collector_reward_encounter_proto_response_1724", "can_report_route_out_proto_1418", b"can_report_route_out_proto_1418", "cancel_event_rsvp_out_proto_3033", b"cancel_event_rsvp_out_proto_3033", "cancel_matchmaking_out_proto_1301", b"cancel_matchmaking_out_proto_1301", "cancel_party_invite_out_proto_2312", b"cancel_party_invite_out_proto_2312", "cancel_remote_trade_out_proto_2601", b"cancel_remote_trade_out_proto_2601", "cancel_route_out_proto_1410", b"cancel_route_out_proto_1410", "cancel_trading_out_proto_973", b"cancel_trading_out_proto_973", "cancelcombatchallenge_out_proto_997", b"cancelcombatchallenge_out_proto_997", "canclaim_ptc_reward_action_out_proto_3004", b"canclaim_ptc_reward_action_out_proto_3004", "catch_pokemon_out_proto_103", b"catch_pokemon_out_proto_103", "change_pokemon_form_out_proto_1722", b"change_pokemon_form_out_proto_1722", "change_stampcollection_player_data_out_proto_1905", b"change_stampcollection_player_data_out_proto_1905", "change_stat_increase_goal_out_proto_3053", b"change_stat_increase_goal_out_proto_3053", "change_team_out_proto_1106", b"change_team_out_proto_1106", "check_awarded_badges_out_proto_129", b"check_awarded_badges_out_proto_129", "check_gifting_eligibility_out_proto_2000", b"check_gifting_eligibility_out_proto_2000", "check_photobomb_out_proto_1101", b"check_photobomb_out_proto_1101", "check_pokemon_size_leaderboard_eligibility_out_proto_2100", b"check_pokemon_size_leaderboard_eligibility_out_proto_2100", "check_send_gift_out_proto_956", b"check_send_gift_out_proto_956", "check_stamp_giftability_out_proto_1906", b"check_stamp_giftability_out_proto_1906", "checkchallenge_out_proto_600", b"checkchallenge_out_proto_600", "checkcontest_eligibility_out_proto_2150", b"checkcontest_eligibility_out_proto_2150", "choose_global_ticketed_event_variant_out_proto_1723", b"choose_global_ticketed_event_variant_out_proto_1723", "claim_event_pass_rewards_response_proto_3034", b"claim_event_pass_rewards_response_proto_3034", "claim_event_pass_rewards_response_proto_3035", b"claim_event_pass_rewards_response_proto_3035", "claim_ptc_linking_reward_out_proto_3003", b"claim_ptc_linking_reward_out_proto_3003", "claim_stampcollection_reward_out_proto_1904", b"claim_stampcollection_reward_out_proto_1904", "claim_vs_seeker_rewards_out_proto_1306", b"claim_vs_seeker_rewards_out_proto_1306", "claimcontests_rewards_out_proto_2107", b"claimcontests_rewards_out_proto_2107", "client_telemetryclient_settings_proto_5026", b"client_telemetryclient_settings_proto_5026", "client_telemetryclient_settings_proto_610001", b"client_telemetryclient_settings_proto_610001", "codename_result_proto_403", b"codename_result_proto_403", "collect_daily_bonus_out_proto_138", b"collect_daily_bonus_out_proto_138", "combat_friend_request_out_proto_1006", b"combat_friend_request_out_proto_1006", "combat_sync_server_offset_out_proto_1917", b"combat_sync_server_offset_out_proto_1917", "complete_all_quest_out_proto_3063", b"complete_all_quest_out_proto_3063", "complete_bread_battle_out_proto_2473", b"complete_bread_battle_out_proto_2473", "complete_invasion_dialogue_out_proto_1201", b"complete_invasion_dialogue_out_proto_1201", "complete_milestone_out_proto_1806", b"complete_milestone_out_proto_1806", "complete_party_quest_out_proto_2309", b"complete_party_quest_out_proto_2309", "complete_pvp_battle_out_proto_3072", b"complete_pvp_battle_out_proto_3072", "complete_quest_out_proto_902", b"complete_quest_out_proto_902", "complete_quest_stampcard_out_proto_905", b"complete_quest_stampcard_out_proto_905", "complete_raid_battle_out_proto_3010", b"complete_raid_battle_out_proto_3010", "complete_snapshot_session_out_proto_1110", b"complete_snapshot_session_out_proto_1110", "complete_team_leader_battle_out_proto_3060", b"complete_team_leader_battle_out_proto_3060", "complete_tgr_battle_out_proto_3058", b"complete_tgr_battle_out_proto_3058", "complete_visit_page_quest_out_proto_3030", b"complete_visit_page_quest_out_proto_3030", "complete_vs_seeker_and_restartcharging_out_proto_1303", b"complete_vs_seeker_and_restartcharging_out_proto_1303", "complete_wild_snapshot_session_out_proto_1111", b"complete_wild_snapshot_session_out_proto_1111", "completecompetitive_season_out_proto_1305", b"completecompetitive_season_out_proto_1305", "confirm_photobomb_out_proto_1102", b"confirm_photobomb_out_proto_1102", "confirm_trading_out_proto_972", b"confirm_trading_out_proto_972", "consume_party_items_out_proto_3006", b"consume_party_items_out_proto_3006", "consume_stickers_out_proto_3009", b"consume_stickers_out_proto_3009", "contribute_party_item_out_proto_3005", b"contribute_party_item_out_proto_3005", "convertcandy_to_xlcandy_out_proto_171", b"convertcandy_to_xlcandy_out_proto_171", "create_buddy_multiplayer_session_out_proto_1456", b"create_buddy_multiplayer_session_out_proto_1456", "create_bug_report_out_proto_3088", b"create_bug_report_out_proto_3088", "create_event_rsvp_out_proto_3032", b"create_event_rsvp_out_proto_3032", "create_party_out_proto_2300", b"create_party_out_proto_2300", "create_pokemon_tag_out_proto_1717", b"create_pokemon_tag_out_proto_1717", "create_postcard_out_proto_1910", b"create_postcard_out_proto_1910", "create_route_draft_out_proto_1413", b"create_route_draft_out_proto_1413", "create_route_pin_out_proto_1726", b"create_route_pin_out_proto_1726", "create_route_shortcode_out_proto_1428", b"create_route_shortcode_out_proto_1428", "createcombatchallenge_out_proto_992", b"createcombatchallenge_out_proto_992", "daily_bonus_spawn_encounter_out_proto_3067", b"daily_bonus_spawn_encounter_out_proto_3067", "daily_encounter_out_proto_1602", b"daily_encounter_out_proto_1602", "day_night_poi_encounter_out_proto_3077", b"day_night_poi_encounter_out_proto_3077", "debug_egg_statistics_out_proto_3083", b"debug_egg_statistics_out_proto_3083", "debug_encounter_statistics_out_proto_3061", b"debug_encounter_statistics_out_proto_3061", "debug_pokemon_encounter_out_proto_3086", b"debug_pokemon_encounter_out_proto_3086", "debug_resetdaily_mp_progress_out_proto_2471", b"debug_resetdaily_mp_progress_out_proto_2471", "debug_test_setup_out_proto_3085", b"debug_test_setup_out_proto_3085", "decline_combat_challenge_out_proto_996", b"decline_combat_challenge_out_proto_996", "delete_gift_from_inventory_out_proto_958", b"delete_gift_from_inventory_out_proto_958", "delete_gift_out_proto_953", b"delete_gift_out_proto_953", "delete_pokemon_tag_out_proto_1718", b"delete_pokemon_tag_out_proto_1718", "delete_postcards_out_proto_1909", b"delete_postcards_out_proto_1909", "delete_routedraft_out_proto_1414", b"delete_routedraft_out_proto_1414", "dequeue_questdialogue_out_proto_909", b"dequeue_questdialogue_out_proto_909", "disk_encounter_out_proto_145", b"disk_encounter_out_proto_145", "download_gm_templates_response_proto_5004", b"download_gm_templates_response_proto_5004", "download_settings_response_proto_5", b"download_settings_response_proto_5", "download_url_out_proto_301", b"download_url_out_proto_301", "echo_out_proto_666", b"echo_out_proto_666", "edit_pokemon_tag_out_proto_1719", b"edit_pokemon_tag_out_proto_1719", "enable_campfire_for_referee_out_proto_6001", b"enable_campfire_for_referee_out_proto_6001", "encounter_out_proto_102", b"encounter_out_proto_102", "encounter_photobomb_out_proto_1104", b"encounter_photobomb_out_proto_1104", "encounter_pokestopencounter_out_proto_2006", b"encounter_pokestopencounter_out_proto_2006", "encounter_station_spawn_out_proto_2475", b"encounter_station_spawn_out_proto_2475", "encounter_tutorial_complete_out_proto_127", b"encounter_tutorial_complete_out_proto_127", "end_pokemon_training_out_proto_3054", b"end_pokemon_training_out_proto_3054", "enhance_bread_move_out_proto_2459", b"enhance_bread_move_out_proto_2459", "evolve_pokemon_out_proto_125", b"evolve_pokemon_out_proto_125", "favorite_route_out_proto_1427", b"favorite_route_out_proto_1427", "fetch_all_news_out_proto_816", b"fetch_all_news_out_proto_816", "fetch_newsfeed_response_5049", b"fetch_newsfeed_response_5049", "fitness_update_out_proto_5024", b"fitness_update_out_proto_5024", "fitness_update_out_proto_640000", b"fitness_update_out_proto_640000", "flee_battle_encounter_out_proto_3084", b"flee_battle_encounter_out_proto_3084", "fort_deploy_out_proto_110", b"fort_deploy_out_proto_110", "fort_details_out_proto_104", b"fort_details_out_proto_104", "fort_recall_out_proto_111", b"fort_recall_out_proto_111", "fort_search_out_proto_101", b"fort_search_out_proto_101", "fuse_pokemon_response_proto_3017", b"fuse_pokemon_response_proto_3017", "generate_combat_challenge_id_out_proto_991", b"generate_combat_challenge_id_out_proto_991", "generategmap_signed_url_out_proto_5035", b"generategmap_signed_url_out_proto_5035", "geofence_update_out_proto_360000", b"geofence_update_out_proto_360000", "geofence_update_out_proto_5033", b"geofence_update_out_proto_5033", "get_action_log_response_801", b"get_action_log_response_801", "get_additional_pokemon_details_out_proto_1725", b"get_additional_pokemon_details_out_proto_1725", "get_adventure_sync_fitness_report_response_proto_640005", b"get_adventure_sync_fitness_report_response_proto_640005", "get_adventure_sync_progress_out_proto_230002", b"get_adventure_sync_progress_out_proto_230002", "get_adventure_sync_settings_response_proto_5046", b"get_adventure_sync_settings_response_proto_5046", "get_adventure_sync_settings_response_proto_640002", b"get_adventure_sync_settings_response_proto_640002", "get_app_request_token_redirect_u_r_l_platform_response_proto_600007", b"get_app_request_token_redirect_u_r_l_platform_response_proto_600007", "get_available_submissions_out_proto_5014", b"get_available_submissions_out_proto_5014", "get_background_mode_settings_out_proto_230001", b"get_background_mode_settings_out_proto_230001", "get_battle_rejoin_status_out_proto_3062", b"get_battle_rejoin_status_out_proto_3062", "get_bonus_attracted_pokemon_out_proto_2350", b"get_bonus_attracted_pokemon_out_proto_2350", "get_bonuses_out_proto_2352", b"get_bonuses_out_proto_2352", "get_bread_lobby_details_out_proto_2457", b"get_bread_lobby_details_out_proto_2457", "get_buddy_history_out_proto_1355", b"get_buddy_history_out_proto_1355", "get_buddy_walked_out_proto_153", b"get_buddy_walked_out_proto_153", "get_change_pokemon_form_preview_response_proto_3021", b"get_change_pokemon_form_preview_response_proto_3021", "get_combat_challenge_out_proto_994", b"get_combat_challenge_out_proto_994", "get_combat_player_profile_out_proto_990", b"get_combat_player_profile_out_proto_990", "get_combat_results_out_proto_1003", b"get_combat_results_out_proto_1003", "get_contest_data_out_proto_2105", b"get_contest_data_out_proto_2105", "get_contest_entry_out_proto_2154", b"get_contest_entry_out_proto_2154", "get_contest_friend_entry_out_proto_2153", b"get_contest_friend_entry_out_proto_2153", "get_contests_unclaimed_rewards_out_proto_2106", b"get_contests_unclaimed_rewards_out_proto_2106", "get_daily_bonus_spawn_out_proto_3066", b"get_daily_bonus_spawn_out_proto_3066", "get_daily_encounter_out_proto_1601", b"get_daily_encounter_out_proto_1601", "get_eligible_combat_leagues_out_proto_2009", b"get_eligible_combat_leagues_out_proto_2009", "get_entered_contest_out_proto_2108", b"get_entered_contest_out_proto_2108", "get_event_rsvp_count_out_proto_3036", b"get_event_rsvp_count_out_proto_3036", "get_event_rsvps_out_proto_3031", b"get_event_rsvps_out_proto_3031", "get_fitness_report_out_proto_5025", b"get_fitness_report_out_proto_5025", "get_fitness_report_out_proto_640001", b"get_fitness_report_out_proto_640001", "get_fitness_rewards_out_proto_980", b"get_fitness_rewards_out_proto_980", "get_friendship_rewards_out_proto_955", b"get_friendship_rewards_out_proto_955", "get_hatched_eggs_out_proto_126", b"get_hatched_eggs_out_proto_126", "get_holoholo_inventory_out_proto_4", b"get_holoholo_inventory_out_proto_4", "get_inbox_out_proto_10105", b"get_inbox_out_proto_10105", "get_inbox_out_proto_809", b"get_inbox_out_proto_809", "get_incense_pokemon_out_proto_142", b"get_incense_pokemon_out_proto_142", "get_incense_recap_out_proto_2002", b"get_incense_recap_out_proto_2002", "get_incomplete_battles_out_proto_3092", b"get_incomplete_battles_out_proto_3092", "get_inventory_response_proto_5005", b"get_inventory_response_proto_5005", "get_iris_social_scene_out_proto_3019", b"get_iris_social_scene_out_proto_3019", "get_local_time_out_proto_12", b"get_local_time_out_proto_12", "get_map_forts_out_proto_1401", b"get_map_forts_out_proto_1401", "get_map_objects_detail_for_campfire_out_proto_6013", b"get_map_objects_detail_for_campfire_out_proto_6013", "get_map_objects_for_campfire_out_proto_6012", b"get_map_objects_for_campfire_out_proto_6012", "get_map_objects_out_proto_106", b"get_map_objects_out_proto_106", "get_matchmaking_status_out_proto_1302", b"get_matchmaking_status_out_proto_1302", "get_mega_level_up_preview_out_proto_3080", b"get_mega_level_up_preview_out_proto_3080", "get_memento_list_out_proto_1913", b"get_memento_list_out_proto_1913", "get_milestones_out_proto_1803", b"get_milestones_out_proto_1803", "get_milestones_preview_out_proto_1805", b"get_milestones_preview_out_proto_1805", "get_mp_summary_out_proto_2467", b"get_mp_summary_out_proto_2467", "get_new_quests_out_proto_900", b"get_new_quests_out_proto_900", "get_nintendo_account_out_proto_1710", b"get_nintendo_account_out_proto_1710", "get_nintendo_o_auth2_url_out_proto_1712", b"get_nintendo_o_auth2_url_out_proto_1712", "get_non_remote_tradable_pokemon_out_proto_2604", b"get_non_remote_tradable_pokemon_out_proto_2604", "get_npc_combat_rewards_out_proto_1005", b"get_npc_combat_rewards_out_proto_1005", "get_num_pokemon_in_iris_social_scene_out_proto_6005", b"get_num_pokemon_in_iris_social_scene_out_proto_6005", "get_num_station_assists_out_proto_2476", b"get_num_station_assists_out_proto_2476", "get_outstanding_warnings_response_proto_200000", b"get_outstanding_warnings_response_proto_200000", "get_outstanding_warnings_response_proto_5039", b"get_outstanding_warnings_response_proto_5039", "get_party_out_proto_2304", b"get_party_out_proto_2304", "get_pending_remote_trade_out_proto_2605", b"get_pending_remote_trade_out_proto_2605", "get_photobomb_out_proto_1103", b"get_photobomb_out_proto_1103", "get_player_arena_roster_out_proto_3100", b"get_player_arena_roster_out_proto_3100", "get_player_day_out_proto_9", b"get_player_day_out_proto_9", "get_player_out_proto_2", b"get_player_out_proto_2", "get_player_pokemon_field_book_out_proto_3065", b"get_player_pokemon_field_book_out_proto_3065", "get_player_raid_eligibility_out_proto_6003", b"get_player_raid_eligibility_out_proto_6003", "get_player_stamp_collections_out_proto_1901", b"get_player_stamp_collections_out_proto_1901", "get_player_status_proxy_out_proto_177", b"get_player_status_proxy_out_proto_177", "get_playergps_bookmarks_out_proto_22", b"get_playergps_bookmarks_out_proto_22", "get_pokemon_remote_trading_details_out_proto_2607", b"get_pokemon_remote_trading_details_out_proto_2607", "get_pokemon_size_leaderboard_entry_out_proto_2104", b"get_pokemon_size_leaderboard_entry_out_proto_2104", "get_pokemon_size_leaderboard_friend_entry_out_proto_2109", b"get_pokemon_size_leaderboard_friend_entry_out_proto_2109", "get_pokemon_tags_out_proto_1721", b"get_pokemon_tags_out_proto_1721", "get_pokemon_trading_cost_out_proto_2608", b"get_pokemon_trading_cost_out_proto_2608", "get_pokestop_encounter_out_proto_2005", b"get_pokestop_encounter_out_proto_2005", "get_published_routes_out_proto_1403", b"get_published_routes_out_proto_1403", "get_quest_details_out_proto_901", b"get_quest_details_out_proto_901", "get_quest_ui_out_proto_2008", b"get_quest_ui_out_proto_2008", "get_raid_details_out_proto_163", b"get_raid_details_out_proto_163", "get_raid_encounter_details_out_proto_3094", b"get_raid_encounter_details_out_proto_3094", "get_raid_lobby_counter_out_proto_2011", b"get_raid_lobby_counter_out_proto_2011", "get_raid_lobby_details_out_proto_3093", b"get_raid_lobby_details_out_proto_3093", "get_referral_code_out_proto_1800", b"get_referral_code_out_proto_1800", "get_remote_config_versions_out_proto_7", b"get_remote_config_versions_out_proto_7", "get_remote_tradable_pokemon_from_other_player_out_proto_2603", b"get_remote_tradable_pokemon_from_other_player_out_proto_2603", "get_reward_tiers_response_proto_310300", b"get_reward_tiers_response_proto_310300", "get_rocket_balloon_out_proto_1206", b"get_rocket_balloon_out_proto_1206", "get_route_by_short_code_out_proto_1429", b"get_route_by_short_code_out_proto_1429", "get_route_creations_out_proto_1424", b"get_route_creations_out_proto_1424", "get_route_draft_out_proto_1426", b"get_route_draft_out_proto_1426", "get_routes_out_proto_1405", b"get_routes_out_proto_1405", "get_save_for_later_entries_out_proto_2466", b"get_save_for_later_entries_out_proto_2466", "get_server_time_out_proto_11", b"get_server_time_out_proto_11", "get_simple_raid_details_out_proto_3091", b"get_simple_raid_details_out_proto_3091", "get_station_info_out_proto_3051", b"get_station_info_out_proto_3051", "get_stationed_pokemon_details_out_proto_2462", b"get_stationed_pokemon_details_out_proto_2462", "get_suggested_players_social_out_proto_3055", b"get_suggested_players_social_out_proto_3055", "get_supply_balloon_out_proto_3068", b"get_supply_balloon_out_proto_3068", "get_survey_eligibility_out_proto_3025", b"get_survey_eligibility_out_proto_3025", "get_time_travel_information_out_proto_3076", b"get_time_travel_information_out_proto_3076", "get_timedgroup_challenge_out_proto_1700", b"get_timedgroup_challenge_out_proto_1700", "get_trading_out_proto_974", b"get_trading_out_proto_974", "get_unfuse_pokemon_preview_response_proto_3023", b"get_unfuse_pokemon_preview_response_proto_3023", "get_vps_event_out_proto_3000", b"get_vps_event_out_proto_3000", "get_vs_seeker_status_out_proto_1304", b"get_vs_seeker_status_out_proto_1304", "get_web_token_out_proto_1107", b"get_web_token_out_proto_1107", "get_web_token_out_proto_5045", b"get_web_token_out_proto_5045", "get_weekly_challenge_info_out_proto_3041", b"get_weekly_challenge_info_out_proto_3041", "getcombat_downscaled_stats_out_proto_3090", b"getcombat_downscaled_stats_out_proto_3090", "getgame_config_versions_out_proto_21", b"getgame_config_versions_out_proto_21", "getgame_master_client_templates_out_proto_6", b"getgame_master_client_templates_out_proto_6", "getgeofenced_ad_out_proto_1820", b"getgeofenced_ad_out_proto_1820", "getgift_box_details_out_proto_952", b"getgift_box_details_out_proto_952", "getgmap_settings_out_proto_1105", b"getgmap_settings_out_proto_1105", "getgmap_settings_out_proto_5036", b"getgmap_settings_out_proto_5036", "getgym_badge_details_out_proto_812", b"getgym_badge_details_out_proto_812", "grant_expired_item_consolation_out_proto_3057", b"grant_expired_item_consolation_out_proto_3057", "gym_battle_attack_out_proto_158", b"gym_battle_attack_out_proto_158", "gym_deploy_out_proto_155", b"gym_deploy_out_proto_155", "gym_feed_pokemon_out_proto_164", b"gym_feed_pokemon_out_proto_164", "gym_start_session_out_proto_157", b"gym_start_session_out_proto_157", "gymget_info_out_proto_156", b"gymget_info_out_proto_156", "iap_get_active_subscriptions_response_proto_310201", b"iap_get_active_subscriptions_response_proto_310201", "iap_get_available_skus_and_balances_out_proto_310001", b"iap_get_available_skus_and_balances_out_proto_310001", "iap_get_available_skus_and_balances_out_proto_5020", b"iap_get_available_skus_and_balances_out_proto_5020", "iap_get_available_subscriptions_response_proto_310200", b"iap_get_available_subscriptions_response_proto_310200", "iap_get_user_response_proto_311101", b"iap_get_user_response_proto_311101", "iap_purchase_sku_out_proto_310000", b"iap_purchase_sku_out_proto_310000", "iap_purchase_sku_out_proto_5019", b"iap_purchase_sku_out_proto_5019", "iap_redeem_apple_receipt_out_proto_310101", b"iap_redeem_apple_receipt_out_proto_310101", "iap_redeem_apple_receipt_out_proto_5022", b"iap_redeem_apple_receipt_out_proto_5022", "iap_redeem_desktop_receipt_out_proto_310102", b"iap_redeem_desktop_receipt_out_proto_310102", "iap_redeem_desktop_receipt_out_proto_5023", b"iap_redeem_desktop_receipt_out_proto_5023", "iap_redeem_google_receipt_out_proto_310100", b"iap_redeem_google_receipt_out_proto_310100", "iap_redeem_google_receipt_out_proto_5021", b"iap_redeem_google_receipt_out_proto_5021", "iap_redeem_samsung_receipt_out_proto_310103", b"iap_redeem_samsung_receipt_out_proto_310103", "iap_redeem_samsung_receipt_out_proto_5037", b"iap_redeem_samsung_receipt_out_proto_5037", "iap_redeem_xsolla_receipt_response_proto_311100", b"iap_redeem_xsolla_receipt_response_proto_311100", "iap_setin_game_currency_exchange_rate_out_proto_310002", b"iap_setin_game_currency_exchange_rate_out_proto_310002", "incense_encounter_out_proto_143", b"incense_encounter_out_proto_143", "internal_accept_friendinvite_out_proto_10004", b"internal_accept_friendinvite_out_proto_10004", "internal_add_favorite_friend_response_10023", b"internal_add_favorite_friend_response_10023", "internal_add_login_action_out_proto_600000", b"internal_add_login_action_out_proto_600000", "internal_block_account_out_proto_10025", b"internal_block_account_out_proto_10025", "internal_cancel_friendinvite_out_proto_10003", b"internal_cancel_friendinvite_out_proto_10003", "internal_decline_friendinvite_out_proto_10005", b"internal_decline_friendinvite_out_proto_10005", "internal_dismiss_contact_list_update_response_20017", b"internal_dismiss_contact_list_update_response_20017", "internal_dismiss_outgoing_gameinvites_response_20012", b"internal_dismiss_outgoing_gameinvites_response_20012", "internal_gar_proxy_response_proto_600005", b"internal_gar_proxy_response_proto_600005", "internal_get_account_settings_out_proto_10022", b"internal_get_account_settings_out_proto_10022", "internal_get_client_feature_flags_response_20008", b"internal_get_client_feature_flags_response_20008", "internal_get_contact_listinfo_response_20016", b"internal_get_contact_listinfo_response_20016", "internal_get_facebook_friend_list_out_proto_10014", b"internal_get_facebook_friend_list_out_proto_10014", "internal_get_friend_code_out_proto_10013", b"internal_get_friend_code_out_proto_10013", "internal_get_friend_details_out_proto_10010", b"internal_get_friend_details_out_proto_10010", "internal_get_friend_details_out_proto_20007", b"internal_get_friend_details_out_proto_20007", "internal_get_friend_recommendation_response_20500", b"internal_get_friend_recommendation_response_20500", "internal_get_friends_list_out_proto_10006", b"internal_get_friends_list_out_proto_10006", "internal_get_outgoing_blocks_out_proto_10027", b"internal_get_outgoing_blocks_out_proto_10027", "internal_get_outgoing_friendinvites_out_proto_10007", b"internal_get_outgoing_friendinvites_out_proto_10007", "internal_get_photos_out_proto_10203", b"internal_get_photos_out_proto_10203", "internal_get_player_settings_out_proto_10017", b"internal_get_player_settings_out_proto_10017", "internal_get_player_settings_out_proto_818", b"internal_get_player_settings_out_proto_818", "internal_get_profile_response_20003", b"internal_get_profile_response_20003", "internal_get_signed_url_out_proto_10201", b"internal_get_signed_url_out_proto_10201", "internal_getincoming_friendinvites_out_proto_10008", b"internal_getincoming_friendinvites_out_proto_10008", "internal_getincoming_gameinvites_response_20010", b"internal_getincoming_gameinvites_response_20010", "internal_link_to_account_login_response_proto_600006", b"internal_link_to_account_login_response_proto_600006", "internal_list_friends_response_20006", b"internal_list_friends_response_20006", "internal_list_login_action_out_proto_600002", b"internal_list_login_action_out_proto_600002", "internal_list_opt_out_notification_categories_response_proto_10106", b"internal_list_opt_out_notification_categories_response_proto_10106", "internal_notify_contact_list_friends_response_20018", b"internal_notify_contact_list_friends_response_20018", "internal_push_notification_registry_out_proto_10101", b"internal_push_notification_registry_out_proto_10101", "internal_refer_contact_list_friend_response_20015", b"internal_refer_contact_list_friend_response_20015", "internal_remove_favorite_friend_response_10024", b"internal_remove_favorite_friend_response_10024", "internal_remove_friend_out_proto_10009", b"internal_remove_friend_out_proto_10009", "internal_remove_login_action_out_proto_600001", b"internal_remove_login_action_out_proto_600001", "internal_replace_login_action_out_proto_600003", b"internal_replace_login_action_out_proto_600003", "internal_search_player_out_proto_10000", b"internal_search_player_out_proto_10000", "internal_send_contact_list_friendinvite_response_20014", b"internal_send_contact_list_friendinvite_response_20014", "internal_send_friendinvite_out_proto_10002", b"internal_send_friendinvite_out_proto_10002", "internal_set_account_settings_out_proto_10021", b"internal_set_account_settings_out_proto_10021", "internal_set_birthday_response_proto_600004", b"internal_set_birthday_response_proto_600004", "internal_setin_game_currency_exchange_rate_out_proto_5032", b"internal_setin_game_currency_exchange_rate_out_proto_5032", "internal_submitimage_out_proto_10202", b"internal_submitimage_out_proto_10202", "internal_sync_contact_list_response_20013", b"internal_sync_contact_list_response_20013", "internal_unblock_account_out_proto_10026", b"internal_unblock_account_out_proto_10026", "internal_update_facebook_status_out_proto_10015", b"internal_update_facebook_status_out_proto_10015", "internal_update_friendship_response_20002", b"internal_update_friendship_response_20002", "internal_update_notification_out_proto_10103", b"internal_update_notification_out_proto_10103", "internal_update_profile_response_20001", b"internal_update_profile_response_20001", "internal_updateincoming_gameinvite_response_20011", b"internal_updateincoming_gameinvite_response_20011", "internalinvite_facebook_friend_out_proto_10011", b"internalinvite_facebook_friend_out_proto_10011", "internalinvite_game_response_20004", b"internalinvite_game_response_20004", "internalis_account_blocked_out_proto_10028", b"internalis_account_blocked_out_proto_10028", "internalis_my_friend_out_proto_10012", b"internalis_my_friend_out_proto_10012", "invasion_encounter_out_proto_1204", b"invasion_encounter_out_proto_1204", "is_sku_available_out_proto_172", b"is_sku_available_out_proto_172", "join_bread_lobby_out_proto_2450", b"join_bread_lobby_out_proto_2450", "join_buddy_multiplayer_session_out_proto_1457", b"join_buddy_multiplayer_session_out_proto_1457", "join_lobby_out_proto_159", b"join_lobby_out_proto_159", "join_party_out_proto_2301", b"join_party_out_proto_2301", "kick_other_player_from_party_out_proto_3016", b"kick_other_player_from_party_out_proto_3016", "leave_breadlobby_out_proto_2455", b"leave_breadlobby_out_proto_2455", "leave_buddy_multiplayer_session_out_proto_1458", b"leave_buddy_multiplayer_session_out_proto_1458", "leave_party_out_proto_2303", b"leave_party_out_proto_2303", "leave_weekly_challenge_matchmaking_out_proto_3064", b"leave_weekly_challenge_matchmaking_out_proto_3064", "leavelobby_out_proto_160", b"leavelobby_out_proto_160", "level_up_rewards_out_proto_128", b"level_up_rewards_out_proto_128", "lift_user_age_gate_confirmation_out_proto_830", b"lift_user_age_gate_confirmation_out_proto_830", "like_route_pin_out_proto_1727", b"like_route_pin_out_proto_1727", "list_avatar_appearance_items_out_proto_410", b"list_avatar_appearance_items_out_proto_410", "list_avatar_customizations_out_proto_807", b"list_avatar_customizations_out_proto_807", "list_avatar_store_items_out_proto_409", b"list_avatar_store_items_out_proto_409", "list_device_verification_challenges_response_proto_250102", b"list_device_verification_challenges_response_proto_250102", "list_friend_activities_response_proto_10029", b"list_friend_activities_response_proto_10029", "list_gym_badges_out_proto_811", b"list_gym_badges_out_proto_811", "list_player_devices_response_proto_250101", b"list_player_devices_response_proto_250101", "list_route_badges_out_proto_1409", b"list_route_badges_out_proto_1409", "list_route_stamps_out_proto_1411", b"list_route_stamps_out_proto_1411", "listlogin_action_out_proto_5010", b"listlogin_action_out_proto_5010", "location_ping_out_proto_360001", b"location_ping_out_proto_360001", "location_ping_out_proto_5034", b"location_ping_out_proto_5034", "loot_station_out_proto_2461", b"loot_station_out_proto_2461", "maps_client_telemetry_response_proto_610000", b"maps_client_telemetry_response_proto_610000", "mark_fieldbook_seen_response_proto_3078", b"mark_fieldbook_seen_response_proto_3078", "mark_newsfeed_read_response_5050", b"mark_newsfeed_read_response_5050", "mark_read_news_article_out_proto_817", b"mark_read_news_article_out_proto_817", "mark_remote_tradable_out_proto_2602", b"mark_remote_tradable_out_proto_2602", "mark_save_for_later_out_proto_2463", b"mark_save_for_later_out_proto_2463", "mark_tutorial_complete_out_proto_406", b"mark_tutorial_complete_out_proto_406", "markmilestone_as_viewed_out_proto_1804", b"markmilestone_as_viewed_out_proto_1804", "mega_evolve_pokemon_out_proto_1502", b"mega_evolve_pokemon_out_proto_1502", "mega_level_up_out_proto_3079", b"mega_level_up_out_proto_3079", "natural_art_poi_encounter_out_proto_3070", b"natural_art_poi_encounter_out_proto_3070", "neutral_avatar_badge_reward_out_proto_450", b"neutral_avatar_badge_reward_out_proto_450", "nickname_pokemon_out_proto_149", b"nickname_pokemon_out_proto_149", "npc_open_gift_out_proto_2402", b"npc_open_gift_out_proto_2402", "npc_route_gift_out_proto_1423", b"npc_route_gift_out_proto_1423", "npc_send_gift_out_proto_2401", b"npc_send_gift_out_proto_2401", "npc_update_state_out_proto_2400", b"npc_update_state_out_proto_2400", "open_buddy_giftout_proto_1353", b"open_buddy_giftout_proto_1353", "open_combat_challengeout_proto_993", b"open_combat_challengeout_proto_993", "open_combat_sessionout_proto_1000", b"open_combat_sessionout_proto_1000", "open_giftout_proto_951", b"open_giftout_proto_951", "open_invasion_combat_sessionout_proto_1202", b"open_invasion_combat_sessionout_proto_1202", "open_npc_combat_sessionout_proto_1007", b"open_npc_combat_sessionout_proto_1007", "open_sponsored_giftout_proto_1650", b"open_sponsored_giftout_proto_1650", "open_supply_balloonout_proto_3069", b"open_supply_balloonout_proto_3069", "open_tradingout_proto_970", b"open_tradingout_proto_970", "optout_proto_10104", b"optout_proto_10104", "optout_proto_5003", b"optout_proto_5003", "party_send_dark_launch_log_outproto_2306", b"party_send_dark_launch_log_outproto_2306", "party_update_location_outproto_2305", b"party_update_location_outproto_2305", "ping_responseproto_5007", b"ping_responseproto_5007", "player_spawnablepokemon_outproto_2007", b"player_spawnablepokemon_outproto_2007", "playerprofile_outproto_121", b"playerprofile_outproto_121", "power_uppokestop_encounter_outproto_1900", b"power_uppokestop_encounter_outproto_1900", "prepare_bread_lobby_outproto_2453", b"prepare_bread_lobby_outproto_2453", "preview_contributeparty_item_outproto_3015", b"preview_contributeparty_item_outproto_3015", "process_tappable_outproto_1408", b"process_tappable_outproto_1408", "process_tappable_outproto_1416", b"process_tappable_outproto_1416", "processplayer_inbox_outproto_3024", b"processplayer_inbox_outproto_3024", "profanity_check_outproto_1653", b"profanity_check_outproto_1653", "progress_quest_outproto_906", b"progress_quest_outproto_906", "progress_route_outproto_1406", b"progress_route_outproto_1406", "propose_remote_trade_outproto_2600", b"propose_remote_trade_outproto_2600", "proxy_responseproto_5012", b"proxy_responseproto_5012", "pt_five_outproto_2504", b"pt_five_outproto_2504", "pt_four_outproto_2503", b"pt_four_outproto_2503", "purifypokemon_outproto_1205", b"purifypokemon_outproto_1205", "push_notification_registry_outproto_5000", b"push_notification_registry_outproto_5000", "quest_encounter_out_proto_904", b"quest_encounter_out_proto_904", "quit_combat_out_proto_1002", b"quit_combat_out_proto_1002", "rateroute_out_proto_1412", b"rateroute_out_proto_1412", "read_quest_dialog_out_proto_908", b"read_quest_dialog_out_proto_908", "reassign_player_out_proto_169", b"reassign_player_out_proto_169", "recall_arenaroster_out_proto_3099", b"recall_arenaroster_out_proto_3099", "recallroute_draft_out_proto_1421", b"recallroute_draft_out_proto_1421", "recycle_item_out_proto_137", b"recycle_item_out_proto_137", "redeem_passcoderesponse_proto_5006", b"redeem_passcoderesponse_proto_5006", "redeem_premium_gift_for_user_out_proto_3089", b"redeem_premium_gift_for_user_out_proto_3089", "redeem_ticket_gift_for_friend_out_proto_2001", b"redeem_ticket_gift_for_friend_out_proto_2001", "refresh_proximity_tokensresponse_proto_362000", b"refresh_proximity_tokensresponse_proto_362000", "register_background_deviceresponse_proto_230000", b"register_background_deviceresponse_proto_230000", "register_background_deviceresponse_proto_8", b"register_background_deviceresponse_proto_8", "register_deviceresponse_proto_250100", b"register_deviceresponse_proto_250100", "register_sfidaresponse_800", b"register_sfidaresponse_800", "release_pokemon_out_proto_112", b"release_pokemon_out_proto_112", "release_stationed_pokemon_out_proto_2472", b"release_stationed_pokemon_out_proto_2472", "remote_gift_pingresponse_proto_1503", b"remote_gift_pingresponse_proto_1503", "remove_campfire_forreferee_out_proto_6002", b"remove_campfire_forreferee_out_proto_6002", "remove_login_action_out_proto_5009", b"remove_login_action_out_proto_5009", "remove_player_deviceresponse_proto_250104", b"remove_player_deviceresponse_proto_250104", "remove_pokemon_size_leaderboard_entry_out_proto_2103", b"remove_pokemon_size_leaderboard_entry_out_proto_2103", "remove_ptc_login_action_out_proto_3007", b"remove_ptc_login_action_out_proto_3007", "remove_quest_out_proto_903", b"remove_quest_out_proto_903", "remove_save_for_later_out_proto_2465", b"remove_save_for_later_out_proto_2465", "replace_login_action_out_proto_5015", b"replace_login_action_out_proto_5015", "report_ad_feedbackresponse_1716", b"report_ad_feedbackresponse_1716", "report_ad_interactionresponse_1651", b"report_ad_interactionresponse_1651", "report_proximity_contactsresponse_proto_362001", b"report_proximity_contactsresponse_proto_362001", "report_station_out_proto_2470", b"report_station_out_proto_2470", "reportroute_out_proto_1415", b"reportroute_out_proto_1415", "resend_device_verification_emailresponse_proto_250105", b"resend_device_verification_emailresponse_proto_250105", "respondremote_trade_out_proto_2606", b"respondremote_trade_out_proto_2606", "rotating_spawn_encounter_out_proto_3095", b"rotating_spawn_encounter_out_proto_3095", "route_nearby_notif_shown_out_proto_1422", b"route_nearby_notif_shown_out_proto_1422", "route_update_seen_out_proto_1420", b"route_update_seen_out_proto_1420", "saturday_complete_out_proto_828", b"saturday_complete_out_proto_828", "saturdaystart_out_proto_827", b"saturdaystart_out_proto_827", "save_combat_player_preferences_out_proto_999", b"save_combat_player_preferences_out_proto_999", "save_player_preferences_out_proto_1652", b"save_player_preferences_out_proto_1652", "save_playersnapshot_out_proto_954", b"save_playersnapshot_out_proto_954", "savesocial_playersettings_out_proto_10016", b"savesocial_playersettings_out_proto_10016", "savesocial_playersettings_out_proto_959", b"savesocial_playersettings_out_proto_959", "savestamp_out_proto_1902", b"savestamp_out_proto_1902", "send_bread_battle_invitation_out_proto_1505", b"send_bread_battle_invitation_out_proto_1505", "send_event_rsvp_invitation_out_proto_3039", b"send_event_rsvp_invitation_out_proto_3039", "send_friend_invite_via_referral_code_out_proto_1802", b"send_friend_invite_via_referral_code_out_proto_1802", "send_friend_request_via_player_id_out_proto_2010", b"send_friend_request_via_player_id_out_proto_2010", "send_gift_out_proto_950", b"send_gift_out_proto_950", "send_party_invitation_out_proto_2310", b"send_party_invitation_out_proto_2310", "send_party_invitation_out_proto_3008", b"send_party_invitation_out_proto_3008", "send_probe_out_proto_1020", b"send_probe_out_proto_1020", "send_raid_invitation_out_proto_1504", b"send_raid_invitation_out_proto_1504", "set_avatar_item_as_viewed_out_proto_808", b"set_avatar_item_as_viewed_out_proto_808", "set_avatar_out_proto_404", b"set_avatar_out_proto_404", "set_birthday_response_proto_5048", b"set_birthday_response_proto_5048", "set_bread_lobby_public_out_proto_2452", b"set_bread_lobby_public_out_proto_2452", "set_buddy_pokemon_out_proto_152", b"set_buddy_pokemon_out_proto_152", "set_contactsettings_out_proto_151", b"set_contactsettings_out_proto_151", "set_favorite_pokemon_out_proto_148", b"set_favorite_pokemon_out_proto_148", "set_friend_nickname_out_proto_957", b"set_friend_nickname_out_proto_957", "set_friend_premium_gift_preference_out_proto_963", b"set_friend_premium_gift_preference_out_proto_963", "set_lobby_pokemon_out_proto_162", b"set_lobby_pokemon_out_proto_162", "set_lobby_visibility_out_proto_161", b"set_lobby_visibility_out_proto_161", "set_neutral_avatar_out_proto_408", b"set_neutral_avatar_out_proto_408", "set_player_team_out_proto_405", b"set_player_team_out_proto_405", "set_playerstatus_out_proto_20", b"set_playerstatus_out_proto_20", "set_pokemon_tags_for_pokemon_out_proto_1720", b"set_pokemon_tags_for_pokemon_out_proto_1720", "sfida_associate_response_822", b"sfida_associate_response_822", "sfida_capture_response_806", b"sfida_capture_response_806", "sfida_certification_response_802", b"sfida_certification_response_802", "sfida_check_pairing_response_823", b"sfida_check_pairing_response_823", "sfida_disassociate_response_824", b"sfida_disassociate_response_824", "sfida_dowser_response_805", b"sfida_dowser_response_805", "sfida_update_response_803", b"sfida_update_response_803", "skip_enter_referral_code_out_proto_1915", b"skip_enter_referral_code_out_proto_1915", "smart_glassessyncsettings_response_proto_3027", b"smart_glassessyncsettings_response_proto_3027", "softsfida_capture_out_proto_833", b"softsfida_capture_out_proto_833", "softsfida_location_update_out_proto_834", b"softsfida_location_update_out_proto_834", "softsfida_pause_out_proto_832", b"softsfida_pause_out_proto_832", "softsfida_recap_out_proto_835", b"softsfida_recap_out_proto_835", "softsfidastart_out_proto_831", b"softsfidastart_out_proto_831", "spawn_debug_pokemon_out_proto_3096", b"spawn_debug_pokemon_out_proto_3096", "start_bread_battle_out_proto_2456", b"start_bread_battle_out_proto_2456", "start_incident_out_proto_1200", b"start_incident_out_proto_1200", "start_incident_out_proto_1207", b"start_incident_out_proto_1207", "start_mp_walk_quest_out_proto_2458", b"start_mp_walk_quest_out_proto_2458", "start_party_out_proto_2302", b"start_party_out_proto_2302", "start_party_quest_out_proto_2308", b"start_party_quest_out_proto_2308", "start_pvp_battle_out_proto_3071", b"start_pvp_battle_out_proto_3071", "start_raid_battle_out_proto_165", b"start_raid_battle_out_proto_165", "start_route_out_proto_1404", b"start_route_out_proto_1404", "start_team_leader_battle_out_proto_3059", b"start_team_leader_battle_out_proto_3059", "start_tgr_battle_out_proto_3056", b"start_tgr_battle_out_proto_3056", "start_weekly_challenge_group_matchmaking_out_proto_3047", b"start_weekly_challenge_group_matchmaking_out_proto_3047", "station_arena_roster_out_proto_3098", b"station_arena_roster_out_proto_3098", "station_pokemon_out_proto_2460", b"station_pokemon_out_proto_2460", "submit_combat_challenge_pokemons_out_proto_998", b"submit_combat_challenge_pokemons_out_proto_998", "submit_new_poi_out_proto_5011", b"submit_new_poi_out_proto_5011", "submit_route_draft_out_proto_1402", b"submit_route_draft_out_proto_1402", "sync_battle_inventory_out_proto_3011", b"sync_battle_inventory_out_proto_3011", "sync_weekly_challenge_matchmakingstatus_out_proto_3048", b"sync_weekly_challenge_matchmakingstatus_out_proto_3048", "titan_async_file_upload_complete_out_proto_620402", b"titan_async_file_upload_complete_out_proto_620402", "titan_generate_gmap_signed_url_out_proto_620300", b"titan_generate_gmap_signed_url_out_proto_620300", "titan_get_a_r_mapping_settings_out_proto_620403", b"titan_get_a_r_mapping_settings_out_proto_620403", "titan_get_available_submissions_out_proto_620001", b"titan_get_available_submissions_out_proto_620001", "titan_get_gmap_settings_out_proto_620301", b"titan_get_gmap_settings_out_proto_620301", "titan_get_grapeshot_upload_url_out_proto_620401", b"titan_get_grapeshot_upload_url_out_proto_620401", "titan_get_image_gallery_settings_out_proto_620502", b"titan_get_image_gallery_settings_out_proto_620502", "titan_get_images_for_poi_out_proto_620500", b"titan_get_images_for_poi_out_proto_620500", "titan_get_player_submission_validation_settings_out_proto_620003", b"titan_get_player_submission_validation_settings_out_proto_620003", "titan_get_pois_in_radius_out_proto_620601", b"titan_get_pois_in_radius_out_proto_620601", "titan_submit_new_poi_out_proto_620000", b"titan_submit_new_poi_out_proto_620000", "titan_submit_player_image_vote_for_poi_out_proto_620501", b"titan_submit_player_image_vote_for_poi_out_proto_620501", "transfer_contest_entry_out_proto_2152", b"transfer_contest_entry_out_proto_2152", "transfer_pokemon_size_leaderboard_entry_out_proto_2102", b"transfer_pokemon_size_leaderboard_entry_out_proto_2102", "transfer_pokemonto_pokemon_home_out_proto_1713", b"transfer_pokemonto_pokemon_home_out_proto_1713", "unfuse_pokemon_response_proto_3018", b"unfuse_pokemon_response_proto_3018", "unlink_nintendo_account_out_proto_1711", b"unlink_nintendo_account_out_proto_1711", "unlock_pokemon_move_out_proto_1004", b"unlock_pokemon_move_out_proto_1004", "unlock_temporary_evolution_level_out_proto_1506", b"unlock_temporary_evolution_level_out_proto_1506", "update_adventure_sync_fitness_response_proto_640004", b"update_adventure_sync_fitness_response_proto_640004", "update_adventure_sync_settings_response_proto_5047", b"update_adventure_sync_settings_response_proto_5047", "update_adventure_sync_settings_response_proto_640003", b"update_adventure_sync_settings_response_proto_640003", "update_breadcrumb_history_response_proto_361000", b"update_breadcrumb_history_response_proto_361000", "update_bulk_player_location_response_proto_360002", b"update_bulk_player_location_response_proto_360002", "update_combat_out_proto_1001", b"update_combat_out_proto_1001", "update_contest_entry_out_proto_2151", b"update_contest_entry_out_proto_2151", "update_device_verification_response_proto_250103", b"update_device_verification_response_proto_250103", "update_event_rsvp_selection_out_proto_3040", b"update_event_rsvp_selection_out_proto_3040", "update_field_book_post_catch_pokemon_out_proto_3075", b"update_field_book_post_catch_pokemon_out_proto_3075", "update_invasion_battle_out_proto_1203", b"update_invasion_battle_out_proto_1203", "update_iris_social_scene_out_proto_3020", b"update_iris_social_scene_out_proto_3020", "update_notification_out_proto_5002", b"update_notification_out_proto_5002", "update_player_gps_bookmarks_out_proto_23", b"update_player_gps_bookmarks_out_proto_23", "update_pokemon_size_leaderboard_entry_out_proto_2101", b"update_pokemon_size_leaderboard_entry_out_proto_2101", "update_postcard_out_proto_1911", b"update_postcard_out_proto_1911", "update_route_draft_out_proto_1400", b"update_route_draft_out_proto_1400", "update_survey_eligibility_out_proto_3026", b"update_survey_eligibility_out_proto_3026", "update_trading_out_proto_971", b"update_trading_out_proto_971", "update_vps_event_out_proto_3001", b"update_vps_event_out_proto_3001", "upgrade_pokemon_out_proto_147", b"upgrade_pokemon_out_proto_147", "upload_combat_client_log_out_proto_1916", b"upload_combat_client_log_out_proto_1916", "upload_raid_client_log_out_proto_1914", b"upload_raid_client_log_out_proto_1914", "use_incense_action_out_proto_141", b"use_incense_action_out_proto_141", "use_item_battle_boost_out_proto_174", b"use_item_battle_boost_out_proto_174", "use_item_bulk_heal_out_proto_173", b"use_item_bulk_heal_out_proto_173", "use_item_capture_out_proto_114", b"use_item_capture_out_proto_114", "use_item_egg_incubator_out_proto_140", b"use_item_egg_incubator_out_proto_140", "use_item_encounter_out_proto_154", b"use_item_encounter_out_proto_154", "use_item_lucky_friend_applicator_out_proto_175", b"use_item_lucky_friend_applicator_out_proto_175", "use_item_move_reroll_out_proto_813", b"use_item_move_reroll_out_proto_813", "use_item_mp_replenish_out_proto_2468", b"use_item_mp_replenish_out_proto_2468", "use_item_potion_out_proto_113", b"use_item_potion_out_proto_113", "use_item_rare_candy_out_proto_814", b"use_item_rare_candy_out_proto_814", "use_item_revive_out_proto_116", b"use_item_revive_out_proto_116", "use_item_stardust_boost_out_proto_168", b"use_item_stardust_boost_out_proto_168", "use_item_stat_increase_out_proto_176", b"use_item_stat_increase_out_proto_176", "use_item_xp_boost_out_proto_139", b"use_item_xp_boost_out_proto_139", "use_non_combat_move_response_proto_2014", b"use_non_combat_move_response_proto_2014", "use_save_for_later_out_proto_2464", b"use_save_for_later_out_proto_2464", "verify_challenge_out_proto_601", b"verify_challenge_out_proto_601", "view_route_pin_out_proto_1728", b"view_route_pin_out_proto_1728", "vs_seeker_reward_encounter_out_proto_1307", b"vs_seeker_reward_encounter_out_proto_1307", "vs_seeker_start_matchmaking_out_proto_1300", b"vs_seeker_start_matchmaking_out_proto_1300", "waina_get_rewards_response_825", b"waina_get_rewards_response_825", "waina_submit_sleep_data_response_826", b"waina_submit_sleep_data_response_826", "worldwide_roaming_encounter_out_proto_3097", b"worldwide_roaming_encounter_out_proto_3097"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["accept_combat_challenge_out_proto_995", b"accept_combat_challenge_out_proto_995", "acknowledge_punishment_out_proto_10", b"acknowledge_punishment_out_proto_10", "acknowledge_view_latest_incense_recap_out_proto_2003", b"acknowledge_view_latest_incense_recap_out_proto_2003", "acknowledge_warnings_response_proto_200001", b"acknowledge_warnings_response_proto_200001", "acknowledge_warnings_response_proto_5040", b"acknowledge_warnings_response_proto_5040", "activate_vs_seeker_out_proto_1308", b"activate_vs_seeker_out_proto_1308", "add_fort_modifier_out_proto_144", b"add_fort_modifier_out_proto_144", "add_loginaction_out_proto_5008", b"add_loginaction_out_proto_5008", "add_ptc_loginaction_out_proto_3002", b"add_ptc_loginaction_out_proto_3002", "add_referrer_out_proto_1801", b"add_referrer_out_proto_1801", "age_confirmation_out_proto_3052", b"age_confirmation_out_proto_3052", "appeal_route_out_proto_1425", b"appeal_route_out_proto_1425", "asset_digest_out_proto_300", b"asset_digest_out_proto_300", "asset_version_out_proto_302", b"asset_version_out_proto_302", "attack_raid_battle_out_proto_166", b"attack_raid_battle_out_proto_166", "attracted_pokemon_encounter_out_proto_1417", b"attracted_pokemon_encounter_out_proto_1417", "auth_register_background_device_response_proto_5028", b"auth_register_background_device_response_proto_5028", "award_free_raid_ticket_out_proto_815", b"award_free_raid_ticket_out_proto_815", "badge_reward_encounter_response_proto_2360", b"badge_reward_encounter_response_proto_2360", "beluga_transaction_complete_out_proto_820", b"beluga_transaction_complete_out_proto_820", "beluga_transaction_start_out_proto_819", b"beluga_transaction_start_out_proto_819", "boot_raid_out_proto_2004", b"boot_raid_out_proto_2004", "buddy_feeding_out_proto_1352", b"buddy_feeding_out_proto_1352", "buddy_map_out_proto_1350", b"buddy_map_out_proto_1350", "buddy_petting_out_proto_1354", b"buddy_petting_out_proto_1354", "buddy_stats_out_proto_1351", b"buddy_stats_out_proto_1351", "butterfly_collector_reward_encounter_proto_response_1724", b"butterfly_collector_reward_encounter_proto_response_1724", "can_report_route_out_proto_1418", b"can_report_route_out_proto_1418", "cancel_event_rsvp_out_proto_3033", b"cancel_event_rsvp_out_proto_3033", "cancel_matchmaking_out_proto_1301", b"cancel_matchmaking_out_proto_1301", "cancel_party_invite_out_proto_2312", b"cancel_party_invite_out_proto_2312", "cancel_remote_trade_out_proto_2601", b"cancel_remote_trade_out_proto_2601", "cancel_route_out_proto_1410", b"cancel_route_out_proto_1410", "cancel_trading_out_proto_973", b"cancel_trading_out_proto_973", "cancelcombatchallenge_out_proto_997", b"cancelcombatchallenge_out_proto_997", "canclaim_ptc_reward_action_out_proto_3004", b"canclaim_ptc_reward_action_out_proto_3004", "catch_pokemon_out_proto_103", b"catch_pokemon_out_proto_103", "change_pokemon_form_out_proto_1722", b"change_pokemon_form_out_proto_1722", "change_stampcollection_player_data_out_proto_1905", b"change_stampcollection_player_data_out_proto_1905", "change_stat_increase_goal_out_proto_3053", b"change_stat_increase_goal_out_proto_3053", "change_team_out_proto_1106", b"change_team_out_proto_1106", "check_awarded_badges_out_proto_129", b"check_awarded_badges_out_proto_129", "check_gifting_eligibility_out_proto_2000", b"check_gifting_eligibility_out_proto_2000", "check_photobomb_out_proto_1101", b"check_photobomb_out_proto_1101", "check_pokemon_size_leaderboard_eligibility_out_proto_2100", b"check_pokemon_size_leaderboard_eligibility_out_proto_2100", "check_send_gift_out_proto_956", b"check_send_gift_out_proto_956", "check_stamp_giftability_out_proto_1906", b"check_stamp_giftability_out_proto_1906", "checkchallenge_out_proto_600", b"checkchallenge_out_proto_600", "checkcontest_eligibility_out_proto_2150", b"checkcontest_eligibility_out_proto_2150", "choose_global_ticketed_event_variant_out_proto_1723", b"choose_global_ticketed_event_variant_out_proto_1723", "claim_event_pass_rewards_response_proto_3034", b"claim_event_pass_rewards_response_proto_3034", "claim_event_pass_rewards_response_proto_3035", b"claim_event_pass_rewards_response_proto_3035", "claim_ptc_linking_reward_out_proto_3003", b"claim_ptc_linking_reward_out_proto_3003", "claim_stampcollection_reward_out_proto_1904", b"claim_stampcollection_reward_out_proto_1904", "claim_vs_seeker_rewards_out_proto_1306", b"claim_vs_seeker_rewards_out_proto_1306", "claimcontests_rewards_out_proto_2107", b"claimcontests_rewards_out_proto_2107", "client_telemetryclient_settings_proto_5026", b"client_telemetryclient_settings_proto_5026", "client_telemetryclient_settings_proto_610001", b"client_telemetryclient_settings_proto_610001", "codename_result_proto_403", b"codename_result_proto_403", "collect_daily_bonus_out_proto_138", b"collect_daily_bonus_out_proto_138", "combat_friend_request_out_proto_1006", b"combat_friend_request_out_proto_1006", "combat_sync_server_offset_out_proto_1917", b"combat_sync_server_offset_out_proto_1917", "complete_all_quest_out_proto_3063", b"complete_all_quest_out_proto_3063", "complete_bread_battle_out_proto_2473", b"complete_bread_battle_out_proto_2473", "complete_invasion_dialogue_out_proto_1201", b"complete_invasion_dialogue_out_proto_1201", "complete_milestone_out_proto_1806", b"complete_milestone_out_proto_1806", "complete_party_quest_out_proto_2309", b"complete_party_quest_out_proto_2309", "complete_pvp_battle_out_proto_3072", b"complete_pvp_battle_out_proto_3072", "complete_quest_out_proto_902", b"complete_quest_out_proto_902", "complete_quest_stampcard_out_proto_905", b"complete_quest_stampcard_out_proto_905", "complete_raid_battle_out_proto_3010", b"complete_raid_battle_out_proto_3010", "complete_snapshot_session_out_proto_1110", b"complete_snapshot_session_out_proto_1110", "complete_team_leader_battle_out_proto_3060", b"complete_team_leader_battle_out_proto_3060", "complete_tgr_battle_out_proto_3058", b"complete_tgr_battle_out_proto_3058", "complete_visit_page_quest_out_proto_3030", b"complete_visit_page_quest_out_proto_3030", "complete_vs_seeker_and_restartcharging_out_proto_1303", b"complete_vs_seeker_and_restartcharging_out_proto_1303", "complete_wild_snapshot_session_out_proto_1111", b"complete_wild_snapshot_session_out_proto_1111", "completecompetitive_season_out_proto_1305", b"completecompetitive_season_out_proto_1305", "confirm_photobomb_out_proto_1102", b"confirm_photobomb_out_proto_1102", "confirm_trading_out_proto_972", b"confirm_trading_out_proto_972", "consume_party_items_out_proto_3006", b"consume_party_items_out_proto_3006", "consume_stickers_out_proto_3009", b"consume_stickers_out_proto_3009", "contribute_party_item_out_proto_3005", b"contribute_party_item_out_proto_3005", "convertcandy_to_xlcandy_out_proto_171", b"convertcandy_to_xlcandy_out_proto_171", "create_buddy_multiplayer_session_out_proto_1456", b"create_buddy_multiplayer_session_out_proto_1456", "create_bug_report_out_proto_3088", b"create_bug_report_out_proto_3088", "create_event_rsvp_out_proto_3032", b"create_event_rsvp_out_proto_3032", "create_party_out_proto_2300", b"create_party_out_proto_2300", "create_pokemon_tag_out_proto_1717", b"create_pokemon_tag_out_proto_1717", "create_postcard_out_proto_1910", b"create_postcard_out_proto_1910", "create_route_draft_out_proto_1413", b"create_route_draft_out_proto_1413", "create_route_pin_out_proto_1726", b"create_route_pin_out_proto_1726", "create_route_shortcode_out_proto_1428", b"create_route_shortcode_out_proto_1428", "createcombatchallenge_out_proto_992", b"createcombatchallenge_out_proto_992", "daily_bonus_spawn_encounter_out_proto_3067", b"daily_bonus_spawn_encounter_out_proto_3067", "daily_encounter_out_proto_1602", b"daily_encounter_out_proto_1602", "day_night_poi_encounter_out_proto_3077", b"day_night_poi_encounter_out_proto_3077", "debug_egg_statistics_out_proto_3083", b"debug_egg_statistics_out_proto_3083", "debug_encounter_statistics_out_proto_3061", b"debug_encounter_statistics_out_proto_3061", "debug_pokemon_encounter_out_proto_3086", b"debug_pokemon_encounter_out_proto_3086", "debug_resetdaily_mp_progress_out_proto_2471", b"debug_resetdaily_mp_progress_out_proto_2471", "debug_test_setup_out_proto_3085", b"debug_test_setup_out_proto_3085", "decline_combat_challenge_out_proto_996", b"decline_combat_challenge_out_proto_996", "delete_gift_from_inventory_out_proto_958", b"delete_gift_from_inventory_out_proto_958", "delete_gift_out_proto_953", b"delete_gift_out_proto_953", "delete_pokemon_tag_out_proto_1718", b"delete_pokemon_tag_out_proto_1718", "delete_postcards_out_proto_1909", b"delete_postcards_out_proto_1909", "delete_routedraft_out_proto_1414", b"delete_routedraft_out_proto_1414", "dequeue_questdialogue_out_proto_909", b"dequeue_questdialogue_out_proto_909", "disk_encounter_out_proto_145", b"disk_encounter_out_proto_145", "download_gm_templates_response_proto_5004", b"download_gm_templates_response_proto_5004", "download_settings_response_proto_5", b"download_settings_response_proto_5", "download_url_out_proto_301", b"download_url_out_proto_301", "echo_out_proto_666", b"echo_out_proto_666", "edit_pokemon_tag_out_proto_1719", b"edit_pokemon_tag_out_proto_1719", "enable_campfire_for_referee_out_proto_6001", b"enable_campfire_for_referee_out_proto_6001", "encounter_out_proto_102", b"encounter_out_proto_102", "encounter_photobomb_out_proto_1104", b"encounter_photobomb_out_proto_1104", "encounter_pokestopencounter_out_proto_2006", b"encounter_pokestopencounter_out_proto_2006", "encounter_station_spawn_out_proto_2475", b"encounter_station_spawn_out_proto_2475", "encounter_tutorial_complete_out_proto_127", b"encounter_tutorial_complete_out_proto_127", "end_pokemon_training_out_proto_3054", b"end_pokemon_training_out_proto_3054", "enhance_bread_move_out_proto_2459", b"enhance_bread_move_out_proto_2459", "evolve_pokemon_out_proto_125", b"evolve_pokemon_out_proto_125", "favorite_route_out_proto_1427", b"favorite_route_out_proto_1427", "fetch_all_news_out_proto_816", b"fetch_all_news_out_proto_816", "fetch_newsfeed_response_5049", b"fetch_newsfeed_response_5049", "fitness_update_out_proto_5024", b"fitness_update_out_proto_5024", "fitness_update_out_proto_640000", b"fitness_update_out_proto_640000", "flee_battle_encounter_out_proto_3084", b"flee_battle_encounter_out_proto_3084", "fort_deploy_out_proto_110", b"fort_deploy_out_proto_110", "fort_details_out_proto_104", b"fort_details_out_proto_104", "fort_recall_out_proto_111", b"fort_recall_out_proto_111", "fort_search_out_proto_101", b"fort_search_out_proto_101", "fuse_pokemon_response_proto_3017", b"fuse_pokemon_response_proto_3017", "generate_combat_challenge_id_out_proto_991", b"generate_combat_challenge_id_out_proto_991", "generategmap_signed_url_out_proto_5035", b"generategmap_signed_url_out_proto_5035", "geofence_update_out_proto_360000", b"geofence_update_out_proto_360000", "geofence_update_out_proto_5033", b"geofence_update_out_proto_5033", "get_action_log_response_801", b"get_action_log_response_801", "get_additional_pokemon_details_out_proto_1725", b"get_additional_pokemon_details_out_proto_1725", "get_adventure_sync_fitness_report_response_proto_640005", b"get_adventure_sync_fitness_report_response_proto_640005", "get_adventure_sync_progress_out_proto_230002", b"get_adventure_sync_progress_out_proto_230002", "get_adventure_sync_settings_response_proto_5046", b"get_adventure_sync_settings_response_proto_5046", "get_adventure_sync_settings_response_proto_640002", b"get_adventure_sync_settings_response_proto_640002", "get_app_request_token_redirect_u_r_l_platform_response_proto_600007", b"get_app_request_token_redirect_u_r_l_platform_response_proto_600007", "get_available_submissions_out_proto_5014", b"get_available_submissions_out_proto_5014", "get_battle_rejoin_status_out_proto_3062", b"get_battle_rejoin_status_out_proto_3062", "get_bonus_attracted_pokemon_out_proto_2350", b"get_bonus_attracted_pokemon_out_proto_2350", "get_bonuses_out_proto_2352", b"get_bonuses_out_proto_2352", "get_bread_lobby_details_out_proto_2457", b"get_bread_lobby_details_out_proto_2457", "get_buddy_history_out_proto_1355", b"get_buddy_history_out_proto_1355", "get_buddy_walked_out_proto_153", b"get_buddy_walked_out_proto_153", "get_change_pokemon_form_preview_response_proto_3021", b"get_change_pokemon_form_preview_response_proto_3021", "get_combat_challenge_out_proto_994", b"get_combat_challenge_out_proto_994", "get_combat_player_profile_out_proto_990", b"get_combat_player_profile_out_proto_990", "get_combat_results_out_proto_1003", b"get_combat_results_out_proto_1003", "get_contest_data_out_proto_2105", b"get_contest_data_out_proto_2105", "get_contest_entry_out_proto_2154", b"get_contest_entry_out_proto_2154", "get_contest_friend_entry_out_proto_2153", b"get_contest_friend_entry_out_proto_2153", "get_contests_unclaimed_rewards_out_proto_2106", b"get_contests_unclaimed_rewards_out_proto_2106", "get_daily_bonus_spawn_out_proto_3066", b"get_daily_bonus_spawn_out_proto_3066", "get_daily_encounter_out_proto_1601", b"get_daily_encounter_out_proto_1601", "get_eligible_combat_leagues_out_proto_2009", b"get_eligible_combat_leagues_out_proto_2009", "get_entered_contest_out_proto_2108", b"get_entered_contest_out_proto_2108", "get_event_rsvp_count_out_proto_3036", b"get_event_rsvp_count_out_proto_3036", "get_event_rsvps_out_proto_3031", b"get_event_rsvps_out_proto_3031", "get_fitness_report_out_proto_5025", b"get_fitness_report_out_proto_5025", "get_fitness_report_out_proto_640001", b"get_fitness_report_out_proto_640001", "get_fitness_rewards_out_proto_980", b"get_fitness_rewards_out_proto_980", "get_friendship_rewards_out_proto_955", b"get_friendship_rewards_out_proto_955", "get_hatched_eggs_out_proto_126", b"get_hatched_eggs_out_proto_126", "get_holoholo_inventory_out_proto_4", b"get_holoholo_inventory_out_proto_4", "get_inbox_out_proto_10105", b"get_inbox_out_proto_10105", "get_inbox_out_proto_809", b"get_inbox_out_proto_809", "get_incense_pokemon_out_proto_142", b"get_incense_pokemon_out_proto_142", "get_incense_recap_out_proto_2002", b"get_incense_recap_out_proto_2002", "get_incomplete_battles_out_proto_3092", b"get_incomplete_battles_out_proto_3092", "get_inventory_response_proto_5005", b"get_inventory_response_proto_5005", "get_iris_social_scene_out_proto_3019", b"get_iris_social_scene_out_proto_3019", "get_local_time_out_proto_12", b"get_local_time_out_proto_12", "get_map_forts_out_proto_1401", b"get_map_forts_out_proto_1401", "get_map_objects_detail_for_campfire_out_proto_6013", b"get_map_objects_detail_for_campfire_out_proto_6013", "get_map_objects_for_campfire_out_proto_6012", b"get_map_objects_for_campfire_out_proto_6012", "get_map_objects_out_proto_106", b"get_map_objects_out_proto_106", "get_matchmaking_status_out_proto_1302", b"get_matchmaking_status_out_proto_1302", "get_mega_level_up_preview_out_proto_3080", b"get_mega_level_up_preview_out_proto_3080", "get_memento_list_out_proto_1913", b"get_memento_list_out_proto_1913", "get_milestones_out_proto_1803", b"get_milestones_out_proto_1803", "get_milestones_preview_out_proto_1805", b"get_milestones_preview_out_proto_1805", "get_mp_summary_out_proto_2467", b"get_mp_summary_out_proto_2467", "get_new_quests_out_proto_900", b"get_new_quests_out_proto_900", "get_nintendo_account_out_proto_1710", b"get_nintendo_account_out_proto_1710", "get_nintendo_o_auth2_url_out_proto_1712", b"get_nintendo_o_auth2_url_out_proto_1712", "get_non_remote_tradable_pokemon_out_proto_2604", b"get_non_remote_tradable_pokemon_out_proto_2604", "get_npc_combat_rewards_out_proto_1005", b"get_npc_combat_rewards_out_proto_1005", "get_num_pokemon_in_iris_social_scene_out_proto_6005", b"get_num_pokemon_in_iris_social_scene_out_proto_6005", "get_num_station_assists_out_proto_2476", b"get_num_station_assists_out_proto_2476", "get_outstanding_warnings_response_proto_200000", b"get_outstanding_warnings_response_proto_200000", "get_outstanding_warnings_response_proto_5039", b"get_outstanding_warnings_response_proto_5039", "get_party_out_proto_2304", b"get_party_out_proto_2304", "get_pending_remote_trade_out_proto_2605", b"get_pending_remote_trade_out_proto_2605", "get_photobomb_out_proto_1103", b"get_photobomb_out_proto_1103", "get_player_day_out_proto_9", b"get_player_day_out_proto_9", "get_player_out_proto_2", b"get_player_out_proto_2", "get_player_pokemon_field_book_out_proto_3065", b"get_player_pokemon_field_book_out_proto_3065", "get_player_raid_eligibility_out_proto_6003", b"get_player_raid_eligibility_out_proto_6003", "get_player_stamp_collections_out_proto_1901", b"get_player_stamp_collections_out_proto_1901", "get_player_status_proxy_out_proto_177", b"get_player_status_proxy_out_proto_177", "get_playergps_bookmarks_out_proto_22", b"get_playergps_bookmarks_out_proto_22", "get_pokemon_remote_trading_details_out_proto_2607", b"get_pokemon_remote_trading_details_out_proto_2607", "get_pokemon_size_leaderboard_entry_out_proto_2104", b"get_pokemon_size_leaderboard_entry_out_proto_2104", "get_pokemon_size_leaderboard_friend_entry_out_proto_2109", b"get_pokemon_size_leaderboard_friend_entry_out_proto_2109", "get_pokemon_tags_out_proto_1721", b"get_pokemon_tags_out_proto_1721", "get_pokemon_trading_cost_out_proto_2608", b"get_pokemon_trading_cost_out_proto_2608", "get_pokestop_encounter_out_proto_2005", b"get_pokestop_encounter_out_proto_2005", "get_published_routes_out_proto_1403", b"get_published_routes_out_proto_1403", "get_quest_details_out_proto_901", b"get_quest_details_out_proto_901", "get_quest_ui_out_proto_2008", b"get_quest_ui_out_proto_2008", "get_raid_details_out_proto_163", b"get_raid_details_out_proto_163", "get_raid_encounter_details_out_proto_3094", b"get_raid_encounter_details_out_proto_3094", "get_raid_lobby_counter_out_proto_2011", b"get_raid_lobby_counter_out_proto_2011", "get_raid_lobby_details_out_proto_3093", b"get_raid_lobby_details_out_proto_3093", "get_referral_code_out_proto_1800", b"get_referral_code_out_proto_1800", "get_remote_config_versions_out_proto_7", b"get_remote_config_versions_out_proto_7", "get_remote_tradable_pokemon_from_other_player_out_proto_2603", b"get_remote_tradable_pokemon_from_other_player_out_proto_2603", "get_reward_tiers_response_proto_310300", b"get_reward_tiers_response_proto_310300", "get_rocket_balloon_out_proto_1206", b"get_rocket_balloon_out_proto_1206", "get_route_by_short_code_out_proto_1429", b"get_route_by_short_code_out_proto_1429", "get_route_creations_out_proto_1424", b"get_route_creations_out_proto_1424", "get_route_draft_out_proto_1426", b"get_route_draft_out_proto_1426", "get_routes_out_proto_1405", b"get_routes_out_proto_1405", "get_save_for_later_entries_out_proto_2466", b"get_save_for_later_entries_out_proto_2466", "get_server_time_out_proto_11", b"get_server_time_out_proto_11", "get_simple_raid_details_out_proto_3091", b"get_simple_raid_details_out_proto_3091", "get_station_info_out_proto_3051", b"get_station_info_out_proto_3051", "get_stationed_pokemon_details_out_proto_2462", b"get_stationed_pokemon_details_out_proto_2462", "get_suggested_players_social_out_proto_3055", b"get_suggested_players_social_out_proto_3055", "get_supply_balloon_out_proto_3068", b"get_supply_balloon_out_proto_3068", "get_survey_eligibility_out_proto_3025", b"get_survey_eligibility_out_proto_3025", "get_time_travel_information_out_proto_3076", b"get_time_travel_information_out_proto_3076", "get_timedgroup_challenge_out_proto_1700", b"get_timedgroup_challenge_out_proto_1700", "get_trading_out_proto_974", b"get_trading_out_proto_974", "get_unfuse_pokemon_preview_response_proto_3023", b"get_unfuse_pokemon_preview_response_proto_3023", "get_vps_event_out_proto_3000", b"get_vps_event_out_proto_3000", "get_vs_seeker_status_out_proto_1304", b"get_vs_seeker_status_out_proto_1304", "get_web_token_out_proto_1107", b"get_web_token_out_proto_1107", "get_web_token_out_proto_5045", b"get_web_token_out_proto_5045", "get_weekly_challenge_info_out_proto_3041", b"get_weekly_challenge_info_out_proto_3041", "getcombat_downscaled_stats_out_proto_3090", b"getcombat_downscaled_stats_out_proto_3090", "getgame_config_versions_out_proto_21", b"getgame_config_versions_out_proto_21", "getgame_master_client_templates_out_proto_6", b"getgame_master_client_templates_out_proto_6", "getgeofenced_ad_out_proto_1820", b"getgeofenced_ad_out_proto_1820", "getgift_box_details_out_proto_952", b"getgift_box_details_out_proto_952", "getgmap_settings_out_proto_1105", b"getgmap_settings_out_proto_1105", "getgmap_settings_out_proto_5036", b"getgmap_settings_out_proto_5036", "getgym_badge_details_out_proto_812", b"getgym_badge_details_out_proto_812", "grant_expired_item_consolation_out_proto_3057", b"grant_expired_item_consolation_out_proto_3057", "gym_battle_attack_out_proto_158", b"gym_battle_attack_out_proto_158", "gym_deploy_out_proto_155", b"gym_deploy_out_proto_155", "gym_feed_pokemon_out_proto_164", b"gym_feed_pokemon_out_proto_164", "gym_start_session_out_proto_157", b"gym_start_session_out_proto_157", "gymget_info_out_proto_156", b"gymget_info_out_proto_156", "iap_get_active_subscriptions_response_proto_310201", b"iap_get_active_subscriptions_response_proto_310201", "iap_get_available_skus_and_balances_out_proto_310001", b"iap_get_available_skus_and_balances_out_proto_310001", "iap_get_available_skus_and_balances_out_proto_5020", b"iap_get_available_skus_and_balances_out_proto_5020", "iap_get_available_subscriptions_response_proto_310200", b"iap_get_available_subscriptions_response_proto_310200", "iap_get_user_response_proto_311101", b"iap_get_user_response_proto_311101", "iap_purchase_sku_out_proto_310000", b"iap_purchase_sku_out_proto_310000", "iap_purchase_sku_out_proto_5019", b"iap_purchase_sku_out_proto_5019", "iap_redeem_apple_receipt_out_proto_310101", b"iap_redeem_apple_receipt_out_proto_310101", "iap_redeem_apple_receipt_out_proto_5022", b"iap_redeem_apple_receipt_out_proto_5022", "iap_redeem_desktop_receipt_out_proto_310102", b"iap_redeem_desktop_receipt_out_proto_310102", "iap_redeem_desktop_receipt_out_proto_5023", b"iap_redeem_desktop_receipt_out_proto_5023", "iap_redeem_google_receipt_out_proto_310100", b"iap_redeem_google_receipt_out_proto_310100", "iap_redeem_google_receipt_out_proto_5021", b"iap_redeem_google_receipt_out_proto_5021", "iap_redeem_samsung_receipt_out_proto_310103", b"iap_redeem_samsung_receipt_out_proto_310103", "iap_redeem_samsung_receipt_out_proto_5037", b"iap_redeem_samsung_receipt_out_proto_5037", "iap_redeem_xsolla_receipt_response_proto_311100", b"iap_redeem_xsolla_receipt_response_proto_311100", "iap_setin_game_currency_exchange_rate_out_proto_310002", b"iap_setin_game_currency_exchange_rate_out_proto_310002", "incense_encounter_out_proto_143", b"incense_encounter_out_proto_143", "internal_accept_friendinvite_out_proto_10004", b"internal_accept_friendinvite_out_proto_10004", "internal_add_favorite_friend_response_10023", b"internal_add_favorite_friend_response_10023", "internal_add_login_action_out_proto_600000", b"internal_add_login_action_out_proto_600000", "internal_block_account_out_proto_10025", b"internal_block_account_out_proto_10025", "internal_cancel_friendinvite_out_proto_10003", b"internal_cancel_friendinvite_out_proto_10003", "internal_decline_friendinvite_out_proto_10005", b"internal_decline_friendinvite_out_proto_10005", "internal_dismiss_contact_list_update_response_20017", b"internal_dismiss_contact_list_update_response_20017", "internal_dismiss_outgoing_gameinvites_response_20012", b"internal_dismiss_outgoing_gameinvites_response_20012", "internal_gar_proxy_response_proto_600005", b"internal_gar_proxy_response_proto_600005", "internal_get_account_settings_out_proto_10022", b"internal_get_account_settings_out_proto_10022", "internal_get_client_feature_flags_response_20008", b"internal_get_client_feature_flags_response_20008", "internal_get_contact_listinfo_response_20016", b"internal_get_contact_listinfo_response_20016", "internal_get_facebook_friend_list_out_proto_10014", b"internal_get_facebook_friend_list_out_proto_10014", "internal_get_friend_code_out_proto_10013", b"internal_get_friend_code_out_proto_10013", "internal_get_friend_details_out_proto_10010", b"internal_get_friend_details_out_proto_10010", "internal_get_friend_details_out_proto_20007", b"internal_get_friend_details_out_proto_20007", "internal_get_friend_recommendation_response_20500", b"internal_get_friend_recommendation_response_20500", "internal_get_friends_list_out_proto_10006", b"internal_get_friends_list_out_proto_10006", "internal_get_outgoing_blocks_out_proto_10027", b"internal_get_outgoing_blocks_out_proto_10027", "internal_get_outgoing_friendinvites_out_proto_10007", b"internal_get_outgoing_friendinvites_out_proto_10007", "internal_get_photos_out_proto_10203", b"internal_get_photos_out_proto_10203", "internal_get_player_settings_out_proto_10017", b"internal_get_player_settings_out_proto_10017", "internal_get_player_settings_out_proto_818", b"internal_get_player_settings_out_proto_818", "internal_get_profile_response_20003", b"internal_get_profile_response_20003", "internal_get_signed_url_out_proto_10201", b"internal_get_signed_url_out_proto_10201", "internal_getincoming_friendinvites_out_proto_10008", b"internal_getincoming_friendinvites_out_proto_10008", "internal_getincoming_gameinvites_response_20010", b"internal_getincoming_gameinvites_response_20010", "internal_link_to_account_login_response_proto_600006", b"internal_link_to_account_login_response_proto_600006", "internal_list_friends_response_20006", b"internal_list_friends_response_20006", "internal_list_login_action_out_proto_600002", b"internal_list_login_action_out_proto_600002", "internal_list_opt_out_notification_categories_response_proto_10106", b"internal_list_opt_out_notification_categories_response_proto_10106", "internal_notify_contact_list_friends_response_20018", b"internal_notify_contact_list_friends_response_20018", "internal_push_notification_registry_out_proto_10101", b"internal_push_notification_registry_out_proto_10101", "internal_refer_contact_list_friend_response_20015", b"internal_refer_contact_list_friend_response_20015", "internal_remove_favorite_friend_response_10024", b"internal_remove_favorite_friend_response_10024", "internal_remove_friend_out_proto_10009", b"internal_remove_friend_out_proto_10009", "internal_remove_login_action_out_proto_600001", b"internal_remove_login_action_out_proto_600001", "internal_replace_login_action_out_proto_600003", b"internal_replace_login_action_out_proto_600003", "internal_search_player_out_proto_10000", b"internal_search_player_out_proto_10000", "internal_send_contact_list_friendinvite_response_20014", b"internal_send_contact_list_friendinvite_response_20014", "internal_send_friendinvite_out_proto_10002", b"internal_send_friendinvite_out_proto_10002", "internal_set_account_settings_out_proto_10021", b"internal_set_account_settings_out_proto_10021", "internal_set_birthday_response_proto_600004", b"internal_set_birthday_response_proto_600004", "internal_setin_game_currency_exchange_rate_out_proto_5032", b"internal_setin_game_currency_exchange_rate_out_proto_5032", "internal_submitimage_out_proto_10202", b"internal_submitimage_out_proto_10202", "internal_sync_contact_list_response_20013", b"internal_sync_contact_list_response_20013", "internal_unblock_account_out_proto_10026", b"internal_unblock_account_out_proto_10026", "internal_update_facebook_status_out_proto_10015", b"internal_update_facebook_status_out_proto_10015", "internal_update_friendship_response_20002", b"internal_update_friendship_response_20002", "internal_update_notification_out_proto_10103", b"internal_update_notification_out_proto_10103", "internal_update_profile_response_20001", b"internal_update_profile_response_20001", "internal_updateincoming_gameinvite_response_20011", b"internal_updateincoming_gameinvite_response_20011", "internalinvite_facebook_friend_out_proto_10011", b"internalinvite_facebook_friend_out_proto_10011", "internalinvite_game_response_20004", b"internalinvite_game_response_20004", "internalis_account_blocked_out_proto_10028", b"internalis_account_blocked_out_proto_10028", "internalis_my_friend_out_proto_10012", b"internalis_my_friend_out_proto_10012", "invasion_encounter_out_proto_1204", b"invasion_encounter_out_proto_1204", "is_sku_available_out_proto_172", b"is_sku_available_out_proto_172", "join_bread_lobby_out_proto_2450", b"join_bread_lobby_out_proto_2450", "join_buddy_multiplayer_session_out_proto_1457", b"join_buddy_multiplayer_session_out_proto_1457", "join_lobby_out_proto_159", b"join_lobby_out_proto_159", "join_party_out_proto_2301", b"join_party_out_proto_2301", "kick_other_player_from_party_out_proto_3016", b"kick_other_player_from_party_out_proto_3016", "leave_breadlobby_out_proto_2455", b"leave_breadlobby_out_proto_2455", "leave_buddy_multiplayer_session_out_proto_1458", b"leave_buddy_multiplayer_session_out_proto_1458", "leave_party_out_proto_2303", b"leave_party_out_proto_2303", "leave_weekly_challenge_matchmaking_out_proto_3064", b"leave_weekly_challenge_matchmaking_out_proto_3064", "leavelobby_out_proto_160", b"leavelobby_out_proto_160", "level_up_rewards_out_proto_128", b"level_up_rewards_out_proto_128", "lift_user_age_gate_confirmation_out_proto_830", b"lift_user_age_gate_confirmation_out_proto_830", "like_route_pin_out_proto_1727", b"like_route_pin_out_proto_1727", "list_avatar_appearance_items_out_proto_410", b"list_avatar_appearance_items_out_proto_410", "list_avatar_customizations_out_proto_807", b"list_avatar_customizations_out_proto_807", "list_avatar_store_items_out_proto_409", b"list_avatar_store_items_out_proto_409", "list_device_verification_challenges_response_proto_250102", b"list_device_verification_challenges_response_proto_250102", "list_friend_activities_response_proto_10029", b"list_friend_activities_response_proto_10029", "list_gym_badges_out_proto_811", b"list_gym_badges_out_proto_811", "list_player_devices_response_proto_250101", b"list_player_devices_response_proto_250101", "list_route_badges_out_proto_1409", b"list_route_badges_out_proto_1409", "list_route_stamps_out_proto_1411", b"list_route_stamps_out_proto_1411", "listlogin_action_out_proto_5010", b"listlogin_action_out_proto_5010", "location_ping_out_proto_360001", b"location_ping_out_proto_360001", "location_ping_out_proto_5034", b"location_ping_out_proto_5034", "loot_station_out_proto_2461", b"loot_station_out_proto_2461", "maps_client_telemetry_response_proto_610000", b"maps_client_telemetry_response_proto_610000", "mark_fieldbook_seen_response_proto_3078", b"mark_fieldbook_seen_response_proto_3078", "mark_newsfeed_read_response_5050", b"mark_newsfeed_read_response_5050", "mark_read_news_article_out_proto_817", b"mark_read_news_article_out_proto_817", "mark_remote_tradable_out_proto_2602", b"mark_remote_tradable_out_proto_2602", "mark_save_for_later_out_proto_2463", b"mark_save_for_later_out_proto_2463", "mark_tutorial_complete_out_proto_406", b"mark_tutorial_complete_out_proto_406", "markmilestone_as_viewed_out_proto_1804", b"markmilestone_as_viewed_out_proto_1804", "mega_evolve_pokemon_out_proto_1502", b"mega_evolve_pokemon_out_proto_1502", "mega_level_up_out_proto_3079", b"mega_level_up_out_proto_3079", "natural_art_poi_encounter_out_proto_3070", b"natural_art_poi_encounter_out_proto_3070", "neutral_avatar_badge_reward_out_proto_450", b"neutral_avatar_badge_reward_out_proto_450", "nickname_pokemon_out_proto_149", b"nickname_pokemon_out_proto_149", "npc_open_gift_out_proto_2402", b"npc_open_gift_out_proto_2402", "npc_route_gift_out_proto_1423", b"npc_route_gift_out_proto_1423", "npc_send_gift_out_proto_2401", b"npc_send_gift_out_proto_2401", "npc_update_state_out_proto_2400", b"npc_update_state_out_proto_2400", "open_buddy_giftout_proto_1353", b"open_buddy_giftout_proto_1353", "open_combat_challengeout_proto_993", b"open_combat_challengeout_proto_993", "open_combat_sessionout_proto_1000", b"open_combat_sessionout_proto_1000", "open_giftout_proto_951", b"open_giftout_proto_951", "open_invasion_combat_sessionout_proto_1202", b"open_invasion_combat_sessionout_proto_1202", "open_npc_combat_sessionout_proto_1007", b"open_npc_combat_sessionout_proto_1007", "open_sponsored_giftout_proto_1650", b"open_sponsored_giftout_proto_1650", "open_supply_balloonout_proto_3069", b"open_supply_balloonout_proto_3069", "open_tradingout_proto_970", b"open_tradingout_proto_970", "optout_proto_10104", b"optout_proto_10104", "optout_proto_5003", b"optout_proto_5003", "party_send_dark_launch_log_outproto_2306", b"party_send_dark_launch_log_outproto_2306", "party_update_location_outproto_2305", b"party_update_location_outproto_2305", "ping_responseproto_5007", b"ping_responseproto_5007", "player_spawnablepokemon_outproto_2007", b"player_spawnablepokemon_outproto_2007", "playerprofile_outproto_121", b"playerprofile_outproto_121", "power_uppokestop_encounter_outproto_1900", b"power_uppokestop_encounter_outproto_1900", "prepare_bread_lobby_outproto_2453", b"prepare_bread_lobby_outproto_2453", "preview_contributeparty_item_outproto_3015", b"preview_contributeparty_item_outproto_3015", "process_tappable_outproto_1408", b"process_tappable_outproto_1408", "process_tappable_outproto_1416", b"process_tappable_outproto_1416", "processplayer_inbox_outproto_3024", b"processplayer_inbox_outproto_3024", "profanity_check_outproto_1653", b"profanity_check_outproto_1653", "progress_quest_outproto_906", b"progress_quest_outproto_906", "progress_route_outproto_1406", b"progress_route_outproto_1406", "propose_remote_trade_outproto_2600", b"propose_remote_trade_outproto_2600", "proxy_responseproto_5012", b"proxy_responseproto_5012", "purifypokemon_outproto_1205", b"purifypokemon_outproto_1205", "push_notification_registry_outproto_5000", b"push_notification_registry_outproto_5000", "quest_encounter_out_proto_904", b"quest_encounter_out_proto_904", "quit_combat_out_proto_1002", b"quit_combat_out_proto_1002", "rateroute_out_proto_1412", b"rateroute_out_proto_1412", "read_quest_dialog_out_proto_908", b"read_quest_dialog_out_proto_908", "reassign_player_out_proto_169", b"reassign_player_out_proto_169", "recallroute_draft_out_proto_1421", b"recallroute_draft_out_proto_1421", "recycle_item_out_proto_137", b"recycle_item_out_proto_137", "redeem_passcoderesponse_proto_5006", b"redeem_passcoderesponse_proto_5006", "redeem_premium_gift_for_user_out_proto_3089", b"redeem_premium_gift_for_user_out_proto_3089", "redeem_ticket_gift_for_friend_out_proto_2001", b"redeem_ticket_gift_for_friend_out_proto_2001", "refresh_proximity_tokensresponse_proto_362000", b"refresh_proximity_tokensresponse_proto_362000", "register_background_deviceresponse_proto_230000", b"register_background_deviceresponse_proto_230000", "register_background_deviceresponse_proto_8", b"register_background_deviceresponse_proto_8", "register_deviceresponse_proto_250100", b"register_deviceresponse_proto_250100", "register_sfidaresponse_800", b"register_sfidaresponse_800", "release_pokemon_out_proto_112", b"release_pokemon_out_proto_112", "release_stationed_pokemon_out_proto_2472", b"release_stationed_pokemon_out_proto_2472", "remote_gift_pingresponse_proto_1503", b"remote_gift_pingresponse_proto_1503", "remove_campfire_forreferee_out_proto_6002", b"remove_campfire_forreferee_out_proto_6002", "remove_login_action_out_proto_5009", b"remove_login_action_out_proto_5009", "remove_player_deviceresponse_proto_250104", b"remove_player_deviceresponse_proto_250104", "remove_pokemon_size_leaderboard_entry_out_proto_2103", b"remove_pokemon_size_leaderboard_entry_out_proto_2103", "remove_ptc_login_action_out_proto_3007", b"remove_ptc_login_action_out_proto_3007", "remove_quest_out_proto_903", b"remove_quest_out_proto_903", "remove_save_for_later_out_proto_2465", b"remove_save_for_later_out_proto_2465", "replace_login_action_out_proto_5015", b"replace_login_action_out_proto_5015", "report_ad_feedbackresponse_1716", b"report_ad_feedbackresponse_1716", "report_ad_interactionresponse_1651", b"report_ad_interactionresponse_1651", "report_proximity_contactsresponse_proto_362001", b"report_proximity_contactsresponse_proto_362001", "report_station_out_proto_2470", b"report_station_out_proto_2470", "reportroute_out_proto_1415", b"reportroute_out_proto_1415", "resend_device_verification_emailresponse_proto_250105", b"resend_device_verification_emailresponse_proto_250105", "respondremote_trade_out_proto_2606", b"respondremote_trade_out_proto_2606", "rotating_spawn_encounter_out_proto_3095", b"rotating_spawn_encounter_out_proto_3095", "route_nearby_notif_shown_out_proto_1422", b"route_nearby_notif_shown_out_proto_1422", "route_update_seen_out_proto_1420", b"route_update_seen_out_proto_1420", "saturday_complete_out_proto_828", b"saturday_complete_out_proto_828", "saturdaystart_out_proto_827", b"saturdaystart_out_proto_827", "save_combat_player_preferences_out_proto_999", b"save_combat_player_preferences_out_proto_999", "save_player_preferences_out_proto_1652", b"save_player_preferences_out_proto_1652", "save_playersnapshot_out_proto_954", b"save_playersnapshot_out_proto_954", "savesocial_playersettings_out_proto_10016", b"savesocial_playersettings_out_proto_10016", "savesocial_playersettings_out_proto_959", b"savesocial_playersettings_out_proto_959", "savestamp_out_proto_1902", b"savestamp_out_proto_1902", "send_bread_battle_invitation_out_proto_1505", b"send_bread_battle_invitation_out_proto_1505", "send_event_rsvp_invitation_out_proto_3039", b"send_event_rsvp_invitation_out_proto_3039", "send_friend_invite_via_referral_code_out_proto_1802", b"send_friend_invite_via_referral_code_out_proto_1802", "send_friend_request_via_player_id_out_proto_2010", b"send_friend_request_via_player_id_out_proto_2010", "send_gift_out_proto_950", b"send_gift_out_proto_950", "send_party_invitation_out_proto_2310", b"send_party_invitation_out_proto_2310", "send_party_invitation_out_proto_3008", b"send_party_invitation_out_proto_3008", "send_probe_out_proto_1020", b"send_probe_out_proto_1020", "send_raid_invitation_out_proto_1504", b"send_raid_invitation_out_proto_1504", "set_avatar_item_as_viewed_out_proto_808", b"set_avatar_item_as_viewed_out_proto_808", "set_avatar_out_proto_404", b"set_avatar_out_proto_404", "set_birthday_response_proto_5048", b"set_birthday_response_proto_5048", "set_bread_lobby_public_out_proto_2452", b"set_bread_lobby_public_out_proto_2452", "set_buddy_pokemon_out_proto_152", b"set_buddy_pokemon_out_proto_152", "set_contactsettings_out_proto_151", b"set_contactsettings_out_proto_151", "set_favorite_pokemon_out_proto_148", b"set_favorite_pokemon_out_proto_148", "set_friend_nickname_out_proto_957", b"set_friend_nickname_out_proto_957", "set_friend_premium_gift_preference_out_proto_963", b"set_friend_premium_gift_preference_out_proto_963", "set_lobby_pokemon_out_proto_162", b"set_lobby_pokemon_out_proto_162", "set_lobby_visibility_out_proto_161", b"set_lobby_visibility_out_proto_161", "set_neutral_avatar_out_proto_408", b"set_neutral_avatar_out_proto_408", "set_player_team_out_proto_405", b"set_player_team_out_proto_405", "set_playerstatus_out_proto_20", b"set_playerstatus_out_proto_20", "set_pokemon_tags_for_pokemon_out_proto_1720", b"set_pokemon_tags_for_pokemon_out_proto_1720", "sfida_associate_response_822", b"sfida_associate_response_822", "sfida_capture_response_806", b"sfida_capture_response_806", "sfida_certification_response_802", b"sfida_certification_response_802", "sfida_check_pairing_response_823", b"sfida_check_pairing_response_823", "sfida_disassociate_response_824", b"sfida_disassociate_response_824", "sfida_dowser_response_805", b"sfida_dowser_response_805", "sfida_update_response_803", b"sfida_update_response_803", "skip_enter_referral_code_out_proto_1915", b"skip_enter_referral_code_out_proto_1915", "smart_glassessyncsettings_response_proto_3027", b"smart_glassessyncsettings_response_proto_3027", "softsfida_capture_out_proto_833", b"softsfida_capture_out_proto_833", "softsfida_location_update_out_proto_834", b"softsfida_location_update_out_proto_834", "softsfida_pause_out_proto_832", b"softsfida_pause_out_proto_832", "softsfida_recap_out_proto_835", b"softsfida_recap_out_proto_835", "softsfidastart_out_proto_831", b"softsfidastart_out_proto_831", "spawn_debug_pokemon_out_proto_3096", b"spawn_debug_pokemon_out_proto_3096", "start_bread_battle_out_proto_2456", b"start_bread_battle_out_proto_2456", "start_incident_out_proto_1200", b"start_incident_out_proto_1200", "start_incident_out_proto_1207", b"start_incident_out_proto_1207", "start_mp_walk_quest_out_proto_2458", b"start_mp_walk_quest_out_proto_2458", "start_party_out_proto_2302", b"start_party_out_proto_2302", "start_party_quest_out_proto_2308", b"start_party_quest_out_proto_2308", "start_pvp_battle_out_proto_3071", b"start_pvp_battle_out_proto_3071", "start_raid_battle_out_proto_165", b"start_raid_battle_out_proto_165", "start_route_out_proto_1404", b"start_route_out_proto_1404", "start_team_leader_battle_out_proto_3059", b"start_team_leader_battle_out_proto_3059", "start_tgr_battle_out_proto_3056", b"start_tgr_battle_out_proto_3056", "start_weekly_challenge_group_matchmaking_out_proto_3047", b"start_weekly_challenge_group_matchmaking_out_proto_3047", "station_pokemon_out_proto_2460", b"station_pokemon_out_proto_2460", "submit_combat_challenge_pokemons_out_proto_998", b"submit_combat_challenge_pokemons_out_proto_998", "submit_new_poi_out_proto_5011", b"submit_new_poi_out_proto_5011", "submit_route_draft_out_proto_1402", b"submit_route_draft_out_proto_1402", "sync_battle_inventory_out_proto_3011", b"sync_battle_inventory_out_proto_3011", "sync_weekly_challenge_matchmakingstatus_out_proto_3048", b"sync_weekly_challenge_matchmakingstatus_out_proto_3048", "titan_async_file_upload_complete_out_proto_620402", b"titan_async_file_upload_complete_out_proto_620402", "titan_generate_gmap_signed_url_out_proto_620300", b"titan_generate_gmap_signed_url_out_proto_620300", "titan_get_a_r_mapping_settings_out_proto_620403", b"titan_get_a_r_mapping_settings_out_proto_620403", "titan_get_available_submissions_out_proto_620001", b"titan_get_available_submissions_out_proto_620001", "titan_get_gmap_settings_out_proto_620301", b"titan_get_gmap_settings_out_proto_620301", "titan_get_grapeshot_upload_url_out_proto_620401", b"titan_get_grapeshot_upload_url_out_proto_620401", "titan_get_image_gallery_settings_out_proto_620502", b"titan_get_image_gallery_settings_out_proto_620502", "titan_get_images_for_poi_out_proto_620500", b"titan_get_images_for_poi_out_proto_620500", "titan_get_player_submission_validation_settings_out_proto_620003", b"titan_get_player_submission_validation_settings_out_proto_620003", "titan_get_pois_in_radius_out_proto_620601", b"titan_get_pois_in_radius_out_proto_620601", "titan_submit_new_poi_out_proto_620000", b"titan_submit_new_poi_out_proto_620000", "titan_submit_player_image_vote_for_poi_out_proto_620501", b"titan_submit_player_image_vote_for_poi_out_proto_620501", "transfer_contest_entry_out_proto_2152", b"transfer_contest_entry_out_proto_2152", "transfer_pokemon_size_leaderboard_entry_out_proto_2102", b"transfer_pokemon_size_leaderboard_entry_out_proto_2102", "transfer_pokemonto_pokemon_home_out_proto_1713", b"transfer_pokemonto_pokemon_home_out_proto_1713", "unfuse_pokemon_response_proto_3018", b"unfuse_pokemon_response_proto_3018", "unlink_nintendo_account_out_proto_1711", b"unlink_nintendo_account_out_proto_1711", "unlock_pokemon_move_out_proto_1004", b"unlock_pokemon_move_out_proto_1004", "unlock_temporary_evolution_level_out_proto_1506", b"unlock_temporary_evolution_level_out_proto_1506", "update_adventure_sync_fitness_response_proto_640004", b"update_adventure_sync_fitness_response_proto_640004", "update_adventure_sync_settings_response_proto_5047", b"update_adventure_sync_settings_response_proto_5047", "update_adventure_sync_settings_response_proto_640003", b"update_adventure_sync_settings_response_proto_640003", "update_breadcrumb_history_response_proto_361000", b"update_breadcrumb_history_response_proto_361000", "update_bulk_player_location_response_proto_360002", b"update_bulk_player_location_response_proto_360002", "update_combat_out_proto_1001", b"update_combat_out_proto_1001", "update_contest_entry_out_proto_2151", b"update_contest_entry_out_proto_2151", "update_device_verification_response_proto_250103", b"update_device_verification_response_proto_250103", "update_event_rsvp_selection_out_proto_3040", b"update_event_rsvp_selection_out_proto_3040", "update_field_book_post_catch_pokemon_out_proto_3075", b"update_field_book_post_catch_pokemon_out_proto_3075", "update_invasion_battle_out_proto_1203", b"update_invasion_battle_out_proto_1203", "update_iris_social_scene_out_proto_3020", b"update_iris_social_scene_out_proto_3020", "update_notification_out_proto_5002", b"update_notification_out_proto_5002", "update_player_gps_bookmarks_out_proto_23", b"update_player_gps_bookmarks_out_proto_23", "update_pokemon_size_leaderboard_entry_out_proto_2101", b"update_pokemon_size_leaderboard_entry_out_proto_2101", "update_postcard_out_proto_1911", b"update_postcard_out_proto_1911", "update_route_draft_out_proto_1400", b"update_route_draft_out_proto_1400", "update_survey_eligibility_out_proto_3026", b"update_survey_eligibility_out_proto_3026", "update_trading_out_proto_971", b"update_trading_out_proto_971", "update_vps_event_out_proto_3001", b"update_vps_event_out_proto_3001", "upgrade_pokemon_out_proto_147", b"upgrade_pokemon_out_proto_147", "upload_combat_client_log_out_proto_1916", b"upload_combat_client_log_out_proto_1916", "upload_raid_client_log_out_proto_1914", b"upload_raid_client_log_out_proto_1914", "use_incense_action_out_proto_141", b"use_incense_action_out_proto_141", "use_item_battle_boost_out_proto_174", b"use_item_battle_boost_out_proto_174", "use_item_bulk_heal_out_proto_173", b"use_item_bulk_heal_out_proto_173", "use_item_capture_out_proto_114", b"use_item_capture_out_proto_114", "use_item_egg_incubator_out_proto_140", b"use_item_egg_incubator_out_proto_140", "use_item_encounter_out_proto_154", b"use_item_encounter_out_proto_154", "use_item_lucky_friend_applicator_out_proto_175", b"use_item_lucky_friend_applicator_out_proto_175", "use_item_move_reroll_out_proto_813", b"use_item_move_reroll_out_proto_813", "use_item_mp_replenish_out_proto_2468", b"use_item_mp_replenish_out_proto_2468", "use_item_potion_out_proto_113", b"use_item_potion_out_proto_113", "use_item_rare_candy_out_proto_814", b"use_item_rare_candy_out_proto_814", "use_item_revive_out_proto_116", b"use_item_revive_out_proto_116", "use_item_stardust_boost_out_proto_168", b"use_item_stardust_boost_out_proto_168", "use_item_stat_increase_out_proto_176", b"use_item_stat_increase_out_proto_176", "use_item_xp_boost_out_proto_139", b"use_item_xp_boost_out_proto_139", "use_non_combat_move_response_proto_2014", b"use_non_combat_move_response_proto_2014", "use_save_for_later_out_proto_2464", b"use_save_for_later_out_proto_2464", "verify_challenge_out_proto_601", b"verify_challenge_out_proto_601", "view_route_pin_out_proto_1728", b"view_route_pin_out_proto_1728", "vs_seeker_reward_encounter_out_proto_1307", b"vs_seeker_reward_encounter_out_proto_1307", "vs_seeker_start_matchmaking_out_proto_1300", b"vs_seeker_start_matchmaking_out_proto_1300", "waina_get_rewards_response_825", b"waina_get_rewards_response_825", "waina_submit_sleep_data_response_826", b"waina_submit_sleep_data_response_826"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["accept_combat_challenge_out_proto_995", b"accept_combat_challenge_out_proto_995", "acknowledge_punishment_out_proto_10", b"acknowledge_punishment_out_proto_10", "acknowledge_view_latest_incense_recap_out_proto_2003", b"acknowledge_view_latest_incense_recap_out_proto_2003", "acknowledge_warnings_response_proto_200001", b"acknowledge_warnings_response_proto_200001", "acknowledge_warnings_response_proto_5040", b"acknowledge_warnings_response_proto_5040", "activate_vs_seeker_out_proto_1308", b"activate_vs_seeker_out_proto_1308", "add_fort_modifier_out_proto_144", b"add_fort_modifier_out_proto_144", "add_loginaction_out_proto_5008", b"add_loginaction_out_proto_5008", "add_ptc_loginaction_out_proto_3002", b"add_ptc_loginaction_out_proto_3002", "add_referrer_out_proto_1801", b"add_referrer_out_proto_1801", "age_confirmation_out_proto_3052", b"age_confirmation_out_proto_3052", "appeal_route_out_proto_1425", b"appeal_route_out_proto_1425", "asset_digest_out_proto_300", b"asset_digest_out_proto_300", "asset_version_out_proto_302", b"asset_version_out_proto_302", "attack_raid_battle_out_proto_166", b"attack_raid_battle_out_proto_166", "attracted_pokemon_encounter_out_proto_1417", b"attracted_pokemon_encounter_out_proto_1417", "auth_register_background_device_response_proto_5028", b"auth_register_background_device_response_proto_5028", "award_free_raid_ticket_out_proto_815", b"award_free_raid_ticket_out_proto_815", "badge_reward_encounter_response_proto_2360", b"badge_reward_encounter_response_proto_2360", "beluga_transaction_complete_out_proto_820", b"beluga_transaction_complete_out_proto_820", "beluga_transaction_start_out_proto_819", b"beluga_transaction_start_out_proto_819", "boot_raid_out_proto_2004", b"boot_raid_out_proto_2004", "buddy_feeding_out_proto_1352", b"buddy_feeding_out_proto_1352", "buddy_map_out_proto_1350", b"buddy_map_out_proto_1350", "buddy_petting_out_proto_1354", b"buddy_petting_out_proto_1354", "buddy_stats_out_proto_1351", b"buddy_stats_out_proto_1351", "butterfly_collector_reward_encounter_proto_response_1724", b"butterfly_collector_reward_encounter_proto_response_1724", "can_report_route_out_proto_1418", b"can_report_route_out_proto_1418", "cancel_event_rsvp_out_proto_3033", b"cancel_event_rsvp_out_proto_3033", "cancel_matchmaking_out_proto_1301", b"cancel_matchmaking_out_proto_1301", "cancel_party_invite_out_proto_2312", b"cancel_party_invite_out_proto_2312", "cancel_remote_trade_out_proto_2601", b"cancel_remote_trade_out_proto_2601", "cancel_route_out_proto_1410", b"cancel_route_out_proto_1410", "cancel_trading_out_proto_973", b"cancel_trading_out_proto_973", "cancelcombatchallenge_out_proto_997", b"cancelcombatchallenge_out_proto_997", "canclaim_ptc_reward_action_out_proto_3004", b"canclaim_ptc_reward_action_out_proto_3004", "catch_pokemon_out_proto_103", b"catch_pokemon_out_proto_103", "change_pokemon_form_out_proto_1722", b"change_pokemon_form_out_proto_1722", "change_stampcollection_player_data_out_proto_1905", b"change_stampcollection_player_data_out_proto_1905", "change_stat_increase_goal_out_proto_3053", b"change_stat_increase_goal_out_proto_3053", "change_team_out_proto_1106", b"change_team_out_proto_1106", "check_awarded_badges_out_proto_129", b"check_awarded_badges_out_proto_129", "check_gifting_eligibility_out_proto_2000", b"check_gifting_eligibility_out_proto_2000", "check_photobomb_out_proto_1101", b"check_photobomb_out_proto_1101", "check_pokemon_size_leaderboard_eligibility_out_proto_2100", b"check_pokemon_size_leaderboard_eligibility_out_proto_2100", "check_send_gift_out_proto_956", b"check_send_gift_out_proto_956", "check_stamp_giftability_out_proto_1906", b"check_stamp_giftability_out_proto_1906", "checkchallenge_out_proto_600", b"checkchallenge_out_proto_600", "checkcontest_eligibility_out_proto_2150", b"checkcontest_eligibility_out_proto_2150", "choose_global_ticketed_event_variant_out_proto_1723", b"choose_global_ticketed_event_variant_out_proto_1723", "claim_event_pass_rewards_response_proto_3034", b"claim_event_pass_rewards_response_proto_3034", "claim_event_pass_rewards_response_proto_3035", b"claim_event_pass_rewards_response_proto_3035", "claim_ptc_linking_reward_out_proto_3003", b"claim_ptc_linking_reward_out_proto_3003", "claim_stampcollection_reward_out_proto_1904", b"claim_stampcollection_reward_out_proto_1904", "claim_vs_seeker_rewards_out_proto_1306", b"claim_vs_seeker_rewards_out_proto_1306", "claimcontests_rewards_out_proto_2107", b"claimcontests_rewards_out_proto_2107", "client_telemetryclient_settings_proto_5026", b"client_telemetryclient_settings_proto_5026", "client_telemetryclient_settings_proto_610001", b"client_telemetryclient_settings_proto_610001", "codename_result_proto_403", b"codename_result_proto_403", "collect_daily_bonus_out_proto_138", b"collect_daily_bonus_out_proto_138", "combat_friend_request_out_proto_1006", b"combat_friend_request_out_proto_1006", "combat_sync_server_offset_out_proto_1917", b"combat_sync_server_offset_out_proto_1917", "complete_all_quest_out_proto_3063", b"complete_all_quest_out_proto_3063", "complete_bread_battle_out_proto_2473", b"complete_bread_battle_out_proto_2473", "complete_invasion_dialogue_out_proto_1201", b"complete_invasion_dialogue_out_proto_1201", "complete_milestone_out_proto_1806", b"complete_milestone_out_proto_1806", "complete_party_quest_out_proto_2309", b"complete_party_quest_out_proto_2309", "complete_pvp_battle_out_proto_3072", b"complete_pvp_battle_out_proto_3072", "complete_quest_out_proto_902", b"complete_quest_out_proto_902", "complete_quest_stampcard_out_proto_905", b"complete_quest_stampcard_out_proto_905", "complete_raid_battle_out_proto_3010", b"complete_raid_battle_out_proto_3010", "complete_snapshot_session_out_proto_1110", b"complete_snapshot_session_out_proto_1110", "complete_team_leader_battle_out_proto_3060", b"complete_team_leader_battle_out_proto_3060", "complete_tgr_battle_out_proto_3058", b"complete_tgr_battle_out_proto_3058", "complete_visit_page_quest_out_proto_3030", b"complete_visit_page_quest_out_proto_3030", "complete_vs_seeker_and_restartcharging_out_proto_1303", b"complete_vs_seeker_and_restartcharging_out_proto_1303", "complete_wild_snapshot_session_out_proto_1111", b"complete_wild_snapshot_session_out_proto_1111", "completecompetitive_season_out_proto_1305", b"completecompetitive_season_out_proto_1305", "confirm_photobomb_out_proto_1102", b"confirm_photobomb_out_proto_1102", "confirm_trading_out_proto_972", b"confirm_trading_out_proto_972", "consume_party_items_out_proto_3006", b"consume_party_items_out_proto_3006", "consume_stickers_out_proto_3009", b"consume_stickers_out_proto_3009", "contribute_party_item_out_proto_3005", b"contribute_party_item_out_proto_3005", "convertcandy_to_xlcandy_out_proto_171", b"convertcandy_to_xlcandy_out_proto_171", "create_buddy_multiplayer_session_out_proto_1456", b"create_buddy_multiplayer_session_out_proto_1456", "create_bug_report_out_proto_3088", b"create_bug_report_out_proto_3088", "create_event_rsvp_out_proto_3032", b"create_event_rsvp_out_proto_3032", "create_party_out_proto_2300", b"create_party_out_proto_2300", "create_pokemon_tag_out_proto_1717", b"create_pokemon_tag_out_proto_1717", "create_postcard_out_proto_1910", b"create_postcard_out_proto_1910", "create_route_draft_out_proto_1413", b"create_route_draft_out_proto_1413", "create_route_pin_out_proto_1726", b"create_route_pin_out_proto_1726", "create_route_shortcode_out_proto_1428", b"create_route_shortcode_out_proto_1428", "createcombatchallenge_out_proto_992", b"createcombatchallenge_out_proto_992", "daily_bonus_spawn_encounter_out_proto_3067", b"daily_bonus_spawn_encounter_out_proto_3067", "daily_encounter_out_proto_1602", b"daily_encounter_out_proto_1602", "day_night_poi_encounter_out_proto_3077", b"day_night_poi_encounter_out_proto_3077", "debug_egg_statistics_out_proto_3083", b"debug_egg_statistics_out_proto_3083", "debug_encounter_statistics_out_proto_3061", b"debug_encounter_statistics_out_proto_3061", "debug_pokemon_encounter_out_proto_3086", b"debug_pokemon_encounter_out_proto_3086", "debug_resetdaily_mp_progress_out_proto_2471", b"debug_resetdaily_mp_progress_out_proto_2471", "debug_test_setup_out_proto_3085", b"debug_test_setup_out_proto_3085", "decline_combat_challenge_out_proto_996", b"decline_combat_challenge_out_proto_996", "delete_gift_from_inventory_out_proto_958", b"delete_gift_from_inventory_out_proto_958", "delete_gift_out_proto_953", b"delete_gift_out_proto_953", "delete_pokemon_tag_out_proto_1718", b"delete_pokemon_tag_out_proto_1718", "delete_postcards_out_proto_1909", b"delete_postcards_out_proto_1909", "delete_routedraft_out_proto_1414", b"delete_routedraft_out_proto_1414", "dequeue_questdialogue_out_proto_909", b"dequeue_questdialogue_out_proto_909", "disk_encounter_out_proto_145", b"disk_encounter_out_proto_145", "download_gm_templates_response_proto_5004", b"download_gm_templates_response_proto_5004", "download_settings_response_proto_5", b"download_settings_response_proto_5", "download_url_out_proto_301", b"download_url_out_proto_301", "echo_out_proto_666", b"echo_out_proto_666", "edit_pokemon_tag_out_proto_1719", b"edit_pokemon_tag_out_proto_1719", "enable_campfire_for_referee_out_proto_6001", b"enable_campfire_for_referee_out_proto_6001", "encounter_out_proto_102", b"encounter_out_proto_102", "encounter_photobomb_out_proto_1104", b"encounter_photobomb_out_proto_1104", "encounter_pokestopencounter_out_proto_2006", b"encounter_pokestopencounter_out_proto_2006", "encounter_station_spawn_out_proto_2475", b"encounter_station_spawn_out_proto_2475", "encounter_tutorial_complete_out_proto_127", b"encounter_tutorial_complete_out_proto_127", "end_pokemon_training_out_proto_3054", b"end_pokemon_training_out_proto_3054", "enhance_bread_move_out_proto_2459", b"enhance_bread_move_out_proto_2459", "evolve_pokemon_out_proto_125", b"evolve_pokemon_out_proto_125", "favorite_route_out_proto_1427", b"favorite_route_out_proto_1427", "fetch_all_news_out_proto_816", b"fetch_all_news_out_proto_816", "fetch_newsfeed_response_5049", b"fetch_newsfeed_response_5049", "fitness_update_out_proto_5024", b"fitness_update_out_proto_5024", "fitness_update_out_proto_640000", b"fitness_update_out_proto_640000", "flee_battle_encounter_out_proto_3084", b"flee_battle_encounter_out_proto_3084", "fort_deploy_out_proto_110", b"fort_deploy_out_proto_110", "fort_details_out_proto_104", b"fort_details_out_proto_104", "fort_recall_out_proto_111", b"fort_recall_out_proto_111", "fort_search_out_proto_101", b"fort_search_out_proto_101", "fuse_pokemon_response_proto_3017", b"fuse_pokemon_response_proto_3017", "generate_combat_challenge_id_out_proto_991", b"generate_combat_challenge_id_out_proto_991", "generategmap_signed_url_out_proto_5035", b"generategmap_signed_url_out_proto_5035", "geofence_update_out_proto_360000", b"geofence_update_out_proto_360000", "geofence_update_out_proto_5033", b"geofence_update_out_proto_5033", "get_action_log_response_801", b"get_action_log_response_801", "get_additional_pokemon_details_out_proto_1725", b"get_additional_pokemon_details_out_proto_1725", "get_adventure_sync_fitness_report_response_proto_640005", b"get_adventure_sync_fitness_report_response_proto_640005", "get_adventure_sync_progress_out_proto_230002", b"get_adventure_sync_progress_out_proto_230002", "get_adventure_sync_settings_response_proto_5046", b"get_adventure_sync_settings_response_proto_5046", "get_adventure_sync_settings_response_proto_640002", b"get_adventure_sync_settings_response_proto_640002", "get_app_request_token_redirect_u_r_l_platform_response_proto_600007", b"get_app_request_token_redirect_u_r_l_platform_response_proto_600007", "get_available_submissions_out_proto_5014", b"get_available_submissions_out_proto_5014", "get_background_mode_settings_out_proto_230001", b"get_background_mode_settings_out_proto_230001", "get_battle_rejoin_status_out_proto_3062", b"get_battle_rejoin_status_out_proto_3062", "get_bonus_attracted_pokemon_out_proto_2350", b"get_bonus_attracted_pokemon_out_proto_2350", "get_bonuses_out_proto_2352", b"get_bonuses_out_proto_2352", "get_bread_lobby_details_out_proto_2457", b"get_bread_lobby_details_out_proto_2457", "get_buddy_history_out_proto_1355", b"get_buddy_history_out_proto_1355", "get_buddy_walked_out_proto_153", b"get_buddy_walked_out_proto_153", "get_change_pokemon_form_preview_response_proto_3021", b"get_change_pokemon_form_preview_response_proto_3021", "get_combat_challenge_out_proto_994", b"get_combat_challenge_out_proto_994", "get_combat_player_profile_out_proto_990", b"get_combat_player_profile_out_proto_990", "get_combat_results_out_proto_1003", b"get_combat_results_out_proto_1003", "get_contest_data_out_proto_2105", b"get_contest_data_out_proto_2105", "get_contest_entry_out_proto_2154", b"get_contest_entry_out_proto_2154", "get_contest_friend_entry_out_proto_2153", b"get_contest_friend_entry_out_proto_2153", "get_contests_unclaimed_rewards_out_proto_2106", b"get_contests_unclaimed_rewards_out_proto_2106", "get_daily_bonus_spawn_out_proto_3066", b"get_daily_bonus_spawn_out_proto_3066", "get_daily_encounter_out_proto_1601", b"get_daily_encounter_out_proto_1601", "get_eligible_combat_leagues_out_proto_2009", b"get_eligible_combat_leagues_out_proto_2009", "get_entered_contest_out_proto_2108", b"get_entered_contest_out_proto_2108", "get_event_rsvp_count_out_proto_3036", b"get_event_rsvp_count_out_proto_3036", "get_event_rsvps_out_proto_3031", b"get_event_rsvps_out_proto_3031", "get_fitness_report_out_proto_5025", b"get_fitness_report_out_proto_5025", "get_fitness_report_out_proto_640001", b"get_fitness_report_out_proto_640001", "get_fitness_rewards_out_proto_980", b"get_fitness_rewards_out_proto_980", "get_friendship_rewards_out_proto_955", b"get_friendship_rewards_out_proto_955", "get_hatched_eggs_out_proto_126", b"get_hatched_eggs_out_proto_126", "get_holoholo_inventory_out_proto_4", b"get_holoholo_inventory_out_proto_4", "get_inbox_out_proto_10105", b"get_inbox_out_proto_10105", "get_inbox_out_proto_809", b"get_inbox_out_proto_809", "get_incense_pokemon_out_proto_142", b"get_incense_pokemon_out_proto_142", "get_incense_recap_out_proto_2002", b"get_incense_recap_out_proto_2002", "get_incomplete_battles_out_proto_3092", b"get_incomplete_battles_out_proto_3092", "get_inventory_response_proto_5005", b"get_inventory_response_proto_5005", "get_iris_social_scene_out_proto_3019", b"get_iris_social_scene_out_proto_3019", "get_local_time_out_proto_12", b"get_local_time_out_proto_12", "get_map_forts_out_proto_1401", b"get_map_forts_out_proto_1401", "get_map_objects_detail_for_campfire_out_proto_6013", b"get_map_objects_detail_for_campfire_out_proto_6013", "get_map_objects_for_campfire_out_proto_6012", b"get_map_objects_for_campfire_out_proto_6012", "get_map_objects_out_proto_106", b"get_map_objects_out_proto_106", "get_matchmaking_status_out_proto_1302", b"get_matchmaking_status_out_proto_1302", "get_mega_level_up_preview_out_proto_3080", b"get_mega_level_up_preview_out_proto_3080", "get_memento_list_out_proto_1913", b"get_memento_list_out_proto_1913", "get_milestones_out_proto_1803", b"get_milestones_out_proto_1803", "get_milestones_preview_out_proto_1805", b"get_milestones_preview_out_proto_1805", "get_mp_summary_out_proto_2467", b"get_mp_summary_out_proto_2467", "get_new_quests_out_proto_900", b"get_new_quests_out_proto_900", "get_nintendo_account_out_proto_1710", b"get_nintendo_account_out_proto_1710", "get_nintendo_o_auth2_url_out_proto_1712", b"get_nintendo_o_auth2_url_out_proto_1712", "get_non_remote_tradable_pokemon_out_proto_2604", b"get_non_remote_tradable_pokemon_out_proto_2604", "get_npc_combat_rewards_out_proto_1005", b"get_npc_combat_rewards_out_proto_1005", "get_num_pokemon_in_iris_social_scene_out_proto_6005", b"get_num_pokemon_in_iris_social_scene_out_proto_6005", "get_num_station_assists_out_proto_2476", b"get_num_station_assists_out_proto_2476", "get_outstanding_warnings_response_proto_200000", b"get_outstanding_warnings_response_proto_200000", "get_outstanding_warnings_response_proto_5039", b"get_outstanding_warnings_response_proto_5039", "get_party_out_proto_2304", b"get_party_out_proto_2304", "get_pending_remote_trade_out_proto_2605", b"get_pending_remote_trade_out_proto_2605", "get_photobomb_out_proto_1103", b"get_photobomb_out_proto_1103", "get_player_arena_roster_out_proto_3100", b"get_player_arena_roster_out_proto_3100", "get_player_day_out_proto_9", b"get_player_day_out_proto_9", "get_player_out_proto_2", b"get_player_out_proto_2", "get_player_pokemon_field_book_out_proto_3065", b"get_player_pokemon_field_book_out_proto_3065", "get_player_raid_eligibility_out_proto_6003", b"get_player_raid_eligibility_out_proto_6003", "get_player_stamp_collections_out_proto_1901", b"get_player_stamp_collections_out_proto_1901", "get_player_status_proxy_out_proto_177", b"get_player_status_proxy_out_proto_177", "get_playergps_bookmarks_out_proto_22", b"get_playergps_bookmarks_out_proto_22", "get_pokemon_remote_trading_details_out_proto_2607", b"get_pokemon_remote_trading_details_out_proto_2607", "get_pokemon_size_leaderboard_entry_out_proto_2104", b"get_pokemon_size_leaderboard_entry_out_proto_2104", "get_pokemon_size_leaderboard_friend_entry_out_proto_2109", b"get_pokemon_size_leaderboard_friend_entry_out_proto_2109", "get_pokemon_tags_out_proto_1721", b"get_pokemon_tags_out_proto_1721", "get_pokemon_trading_cost_out_proto_2608", b"get_pokemon_trading_cost_out_proto_2608", "get_pokestop_encounter_out_proto_2005", b"get_pokestop_encounter_out_proto_2005", "get_published_routes_out_proto_1403", b"get_published_routes_out_proto_1403", "get_quest_details_out_proto_901", b"get_quest_details_out_proto_901", "get_quest_ui_out_proto_2008", b"get_quest_ui_out_proto_2008", "get_raid_details_out_proto_163", b"get_raid_details_out_proto_163", "get_raid_encounter_details_out_proto_3094", b"get_raid_encounter_details_out_proto_3094", "get_raid_lobby_counter_out_proto_2011", b"get_raid_lobby_counter_out_proto_2011", "get_raid_lobby_details_out_proto_3093", b"get_raid_lobby_details_out_proto_3093", "get_referral_code_out_proto_1800", b"get_referral_code_out_proto_1800", "get_remote_config_versions_out_proto_7", b"get_remote_config_versions_out_proto_7", "get_remote_tradable_pokemon_from_other_player_out_proto_2603", b"get_remote_tradable_pokemon_from_other_player_out_proto_2603", "get_reward_tiers_response_proto_310300", b"get_reward_tiers_response_proto_310300", "get_rocket_balloon_out_proto_1206", b"get_rocket_balloon_out_proto_1206", "get_route_by_short_code_out_proto_1429", b"get_route_by_short_code_out_proto_1429", "get_route_creations_out_proto_1424", b"get_route_creations_out_proto_1424", "get_route_draft_out_proto_1426", b"get_route_draft_out_proto_1426", "get_routes_out_proto_1405", b"get_routes_out_proto_1405", "get_save_for_later_entries_out_proto_2466", b"get_save_for_later_entries_out_proto_2466", "get_server_time_out_proto_11", b"get_server_time_out_proto_11", "get_simple_raid_details_out_proto_3091", b"get_simple_raid_details_out_proto_3091", "get_station_info_out_proto_3051", b"get_station_info_out_proto_3051", "get_stationed_pokemon_details_out_proto_2462", b"get_stationed_pokemon_details_out_proto_2462", "get_suggested_players_social_out_proto_3055", b"get_suggested_players_social_out_proto_3055", "get_supply_balloon_out_proto_3068", b"get_supply_balloon_out_proto_3068", "get_survey_eligibility_out_proto_3025", b"get_survey_eligibility_out_proto_3025", "get_time_travel_information_out_proto_3076", b"get_time_travel_information_out_proto_3076", "get_timedgroup_challenge_out_proto_1700", b"get_timedgroup_challenge_out_proto_1700", "get_trading_out_proto_974", b"get_trading_out_proto_974", "get_unfuse_pokemon_preview_response_proto_3023", b"get_unfuse_pokemon_preview_response_proto_3023", "get_vps_event_out_proto_3000", b"get_vps_event_out_proto_3000", "get_vs_seeker_status_out_proto_1304", b"get_vs_seeker_status_out_proto_1304", "get_web_token_out_proto_1107", b"get_web_token_out_proto_1107", "get_web_token_out_proto_5045", b"get_web_token_out_proto_5045", "get_weekly_challenge_info_out_proto_3041", b"get_weekly_challenge_info_out_proto_3041", "getcombat_downscaled_stats_out_proto_3090", b"getcombat_downscaled_stats_out_proto_3090", "getgame_config_versions_out_proto_21", b"getgame_config_versions_out_proto_21", "getgame_master_client_templates_out_proto_6", b"getgame_master_client_templates_out_proto_6", "getgeofenced_ad_out_proto_1820", b"getgeofenced_ad_out_proto_1820", "getgift_box_details_out_proto_952", b"getgift_box_details_out_proto_952", "getgmap_settings_out_proto_1105", b"getgmap_settings_out_proto_1105", "getgmap_settings_out_proto_5036", b"getgmap_settings_out_proto_5036", "getgym_badge_details_out_proto_812", b"getgym_badge_details_out_proto_812", "grant_expired_item_consolation_out_proto_3057", b"grant_expired_item_consolation_out_proto_3057", "gym_battle_attack_out_proto_158", b"gym_battle_attack_out_proto_158", "gym_deploy_out_proto_155", b"gym_deploy_out_proto_155", "gym_feed_pokemon_out_proto_164", b"gym_feed_pokemon_out_proto_164", "gym_start_session_out_proto_157", b"gym_start_session_out_proto_157", "gymget_info_out_proto_156", b"gymget_info_out_proto_156", "iap_get_active_subscriptions_response_proto_310201", b"iap_get_active_subscriptions_response_proto_310201", "iap_get_available_skus_and_balances_out_proto_310001", b"iap_get_available_skus_and_balances_out_proto_310001", "iap_get_available_skus_and_balances_out_proto_5020", b"iap_get_available_skus_and_balances_out_proto_5020", "iap_get_available_subscriptions_response_proto_310200", b"iap_get_available_subscriptions_response_proto_310200", "iap_get_user_response_proto_311101", b"iap_get_user_response_proto_311101", "iap_purchase_sku_out_proto_310000", b"iap_purchase_sku_out_proto_310000", "iap_purchase_sku_out_proto_5019", b"iap_purchase_sku_out_proto_5019", "iap_redeem_apple_receipt_out_proto_310101", b"iap_redeem_apple_receipt_out_proto_310101", "iap_redeem_apple_receipt_out_proto_5022", b"iap_redeem_apple_receipt_out_proto_5022", "iap_redeem_desktop_receipt_out_proto_310102", b"iap_redeem_desktop_receipt_out_proto_310102", "iap_redeem_desktop_receipt_out_proto_5023", b"iap_redeem_desktop_receipt_out_proto_5023", "iap_redeem_google_receipt_out_proto_310100", b"iap_redeem_google_receipt_out_proto_310100", "iap_redeem_google_receipt_out_proto_5021", b"iap_redeem_google_receipt_out_proto_5021", "iap_redeem_samsung_receipt_out_proto_310103", b"iap_redeem_samsung_receipt_out_proto_310103", "iap_redeem_samsung_receipt_out_proto_5037", b"iap_redeem_samsung_receipt_out_proto_5037", "iap_redeem_xsolla_receipt_response_proto_311100", b"iap_redeem_xsolla_receipt_response_proto_311100", "iap_setin_game_currency_exchange_rate_out_proto_310002", b"iap_setin_game_currency_exchange_rate_out_proto_310002", "incense_encounter_out_proto_143", b"incense_encounter_out_proto_143", "internal_accept_friendinvite_out_proto_10004", b"internal_accept_friendinvite_out_proto_10004", "internal_add_favorite_friend_response_10023", b"internal_add_favorite_friend_response_10023", "internal_add_login_action_out_proto_600000", b"internal_add_login_action_out_proto_600000", "internal_block_account_out_proto_10025", b"internal_block_account_out_proto_10025", "internal_cancel_friendinvite_out_proto_10003", b"internal_cancel_friendinvite_out_proto_10003", "internal_decline_friendinvite_out_proto_10005", b"internal_decline_friendinvite_out_proto_10005", "internal_dismiss_contact_list_update_response_20017", b"internal_dismiss_contact_list_update_response_20017", "internal_dismiss_outgoing_gameinvites_response_20012", b"internal_dismiss_outgoing_gameinvites_response_20012", "internal_gar_proxy_response_proto_600005", b"internal_gar_proxy_response_proto_600005", "internal_get_account_settings_out_proto_10022", b"internal_get_account_settings_out_proto_10022", "internal_get_client_feature_flags_response_20008", b"internal_get_client_feature_flags_response_20008", "internal_get_contact_listinfo_response_20016", b"internal_get_contact_listinfo_response_20016", "internal_get_facebook_friend_list_out_proto_10014", b"internal_get_facebook_friend_list_out_proto_10014", "internal_get_friend_code_out_proto_10013", b"internal_get_friend_code_out_proto_10013", "internal_get_friend_details_out_proto_10010", b"internal_get_friend_details_out_proto_10010", "internal_get_friend_details_out_proto_20007", b"internal_get_friend_details_out_proto_20007", "internal_get_friend_recommendation_response_20500", b"internal_get_friend_recommendation_response_20500", "internal_get_friends_list_out_proto_10006", b"internal_get_friends_list_out_proto_10006", "internal_get_outgoing_blocks_out_proto_10027", b"internal_get_outgoing_blocks_out_proto_10027", "internal_get_outgoing_friendinvites_out_proto_10007", b"internal_get_outgoing_friendinvites_out_proto_10007", "internal_get_photos_out_proto_10203", b"internal_get_photos_out_proto_10203", "internal_get_player_settings_out_proto_10017", b"internal_get_player_settings_out_proto_10017", "internal_get_player_settings_out_proto_818", b"internal_get_player_settings_out_proto_818", "internal_get_profile_response_20003", b"internal_get_profile_response_20003", "internal_get_signed_url_out_proto_10201", b"internal_get_signed_url_out_proto_10201", "internal_getincoming_friendinvites_out_proto_10008", b"internal_getincoming_friendinvites_out_proto_10008", "internal_getincoming_gameinvites_response_20010", b"internal_getincoming_gameinvites_response_20010", "internal_link_to_account_login_response_proto_600006", b"internal_link_to_account_login_response_proto_600006", "internal_list_friends_response_20006", b"internal_list_friends_response_20006", "internal_list_login_action_out_proto_600002", b"internal_list_login_action_out_proto_600002", "internal_list_opt_out_notification_categories_response_proto_10106", b"internal_list_opt_out_notification_categories_response_proto_10106", "internal_notify_contact_list_friends_response_20018", b"internal_notify_contact_list_friends_response_20018", "internal_push_notification_registry_out_proto_10101", b"internal_push_notification_registry_out_proto_10101", "internal_refer_contact_list_friend_response_20015", b"internal_refer_contact_list_friend_response_20015", "internal_remove_favorite_friend_response_10024", b"internal_remove_favorite_friend_response_10024", "internal_remove_friend_out_proto_10009", b"internal_remove_friend_out_proto_10009", "internal_remove_login_action_out_proto_600001", b"internal_remove_login_action_out_proto_600001", "internal_replace_login_action_out_proto_600003", b"internal_replace_login_action_out_proto_600003", "internal_search_player_out_proto_10000", b"internal_search_player_out_proto_10000", "internal_send_contact_list_friendinvite_response_20014", b"internal_send_contact_list_friendinvite_response_20014", "internal_send_friendinvite_out_proto_10002", b"internal_send_friendinvite_out_proto_10002", "internal_set_account_settings_out_proto_10021", b"internal_set_account_settings_out_proto_10021", "internal_set_birthday_response_proto_600004", b"internal_set_birthday_response_proto_600004", "internal_setin_game_currency_exchange_rate_out_proto_5032", b"internal_setin_game_currency_exchange_rate_out_proto_5032", "internal_submitimage_out_proto_10202", b"internal_submitimage_out_proto_10202", "internal_sync_contact_list_response_20013", b"internal_sync_contact_list_response_20013", "internal_unblock_account_out_proto_10026", b"internal_unblock_account_out_proto_10026", "internal_update_facebook_status_out_proto_10015", b"internal_update_facebook_status_out_proto_10015", "internal_update_friendship_response_20002", b"internal_update_friendship_response_20002", "internal_update_notification_out_proto_10103", b"internal_update_notification_out_proto_10103", "internal_update_profile_response_20001", b"internal_update_profile_response_20001", "internal_updateincoming_gameinvite_response_20011", b"internal_updateincoming_gameinvite_response_20011", "internalinvite_facebook_friend_out_proto_10011", b"internalinvite_facebook_friend_out_proto_10011", "internalinvite_game_response_20004", b"internalinvite_game_response_20004", "internalis_account_blocked_out_proto_10028", b"internalis_account_blocked_out_proto_10028", "internalis_my_friend_out_proto_10012", b"internalis_my_friend_out_proto_10012", "invasion_encounter_out_proto_1204", b"invasion_encounter_out_proto_1204", "is_sku_available_out_proto_172", b"is_sku_available_out_proto_172", "join_bread_lobby_out_proto_2450", b"join_bread_lobby_out_proto_2450", "join_buddy_multiplayer_session_out_proto_1457", b"join_buddy_multiplayer_session_out_proto_1457", "join_lobby_out_proto_159", b"join_lobby_out_proto_159", "join_party_out_proto_2301", b"join_party_out_proto_2301", "kick_other_player_from_party_out_proto_3016", b"kick_other_player_from_party_out_proto_3016", "leave_breadlobby_out_proto_2455", b"leave_breadlobby_out_proto_2455", "leave_buddy_multiplayer_session_out_proto_1458", b"leave_buddy_multiplayer_session_out_proto_1458", "leave_party_out_proto_2303", b"leave_party_out_proto_2303", "leave_weekly_challenge_matchmaking_out_proto_3064", b"leave_weekly_challenge_matchmaking_out_proto_3064", "leavelobby_out_proto_160", b"leavelobby_out_proto_160", "level_up_rewards_out_proto_128", b"level_up_rewards_out_proto_128", "lift_user_age_gate_confirmation_out_proto_830", b"lift_user_age_gate_confirmation_out_proto_830", "like_route_pin_out_proto_1727", b"like_route_pin_out_proto_1727", "list_avatar_appearance_items_out_proto_410", b"list_avatar_appearance_items_out_proto_410", "list_avatar_customizations_out_proto_807", b"list_avatar_customizations_out_proto_807", "list_avatar_store_items_out_proto_409", b"list_avatar_store_items_out_proto_409", "list_device_verification_challenges_response_proto_250102", b"list_device_verification_challenges_response_proto_250102", "list_friend_activities_response_proto_10029", b"list_friend_activities_response_proto_10029", "list_gym_badges_out_proto_811", b"list_gym_badges_out_proto_811", "list_player_devices_response_proto_250101", b"list_player_devices_response_proto_250101", "list_route_badges_out_proto_1409", b"list_route_badges_out_proto_1409", "list_route_stamps_out_proto_1411", b"list_route_stamps_out_proto_1411", "listlogin_action_out_proto_5010", b"listlogin_action_out_proto_5010", "location_ping_out_proto_360001", b"location_ping_out_proto_360001", "location_ping_out_proto_5034", b"location_ping_out_proto_5034", "loot_station_out_proto_2461", b"loot_station_out_proto_2461", "maps_client_telemetry_response_proto_610000", b"maps_client_telemetry_response_proto_610000", "mark_fieldbook_seen_response_proto_3078", b"mark_fieldbook_seen_response_proto_3078", "mark_newsfeed_read_response_5050", b"mark_newsfeed_read_response_5050", "mark_read_news_article_out_proto_817", b"mark_read_news_article_out_proto_817", "mark_remote_tradable_out_proto_2602", b"mark_remote_tradable_out_proto_2602", "mark_save_for_later_out_proto_2463", b"mark_save_for_later_out_proto_2463", "mark_tutorial_complete_out_proto_406", b"mark_tutorial_complete_out_proto_406", "markmilestone_as_viewed_out_proto_1804", b"markmilestone_as_viewed_out_proto_1804", "mega_evolve_pokemon_out_proto_1502", b"mega_evolve_pokemon_out_proto_1502", "mega_level_up_out_proto_3079", b"mega_level_up_out_proto_3079", "natural_art_poi_encounter_out_proto_3070", b"natural_art_poi_encounter_out_proto_3070", "neutral_avatar_badge_reward_out_proto_450", b"neutral_avatar_badge_reward_out_proto_450", "nickname_pokemon_out_proto_149", b"nickname_pokemon_out_proto_149", "npc_open_gift_out_proto_2402", b"npc_open_gift_out_proto_2402", "npc_route_gift_out_proto_1423", b"npc_route_gift_out_proto_1423", "npc_send_gift_out_proto_2401", b"npc_send_gift_out_proto_2401", "npc_update_state_out_proto_2400", b"npc_update_state_out_proto_2400", "open_buddy_giftout_proto_1353", b"open_buddy_giftout_proto_1353", "open_combat_challengeout_proto_993", b"open_combat_challengeout_proto_993", "open_combat_sessionout_proto_1000", b"open_combat_sessionout_proto_1000", "open_giftout_proto_951", b"open_giftout_proto_951", "open_invasion_combat_sessionout_proto_1202", b"open_invasion_combat_sessionout_proto_1202", "open_npc_combat_sessionout_proto_1007", b"open_npc_combat_sessionout_proto_1007", "open_sponsored_giftout_proto_1650", b"open_sponsored_giftout_proto_1650", "open_supply_balloonout_proto_3069", b"open_supply_balloonout_proto_3069", "open_tradingout_proto_970", b"open_tradingout_proto_970", "optout_proto_10104", b"optout_proto_10104", "optout_proto_5003", b"optout_proto_5003", "party_send_dark_launch_log_outproto_2306", b"party_send_dark_launch_log_outproto_2306", "party_update_location_outproto_2305", b"party_update_location_outproto_2305", "ping_responseproto_5007", b"ping_responseproto_5007", "player_spawnablepokemon_outproto_2007", b"player_spawnablepokemon_outproto_2007", "playerprofile_outproto_121", b"playerprofile_outproto_121", "power_uppokestop_encounter_outproto_1900", b"power_uppokestop_encounter_outproto_1900", "prepare_bread_lobby_outproto_2453", b"prepare_bread_lobby_outproto_2453", "preview_contributeparty_item_outproto_3015", b"preview_contributeparty_item_outproto_3015", "process_tappable_outproto_1408", b"process_tappable_outproto_1408", "process_tappable_outproto_1416", b"process_tappable_outproto_1416", "processplayer_inbox_outproto_3024", b"processplayer_inbox_outproto_3024", "profanity_check_outproto_1653", b"profanity_check_outproto_1653", "progress_quest_outproto_906", b"progress_quest_outproto_906", "progress_route_outproto_1406", b"progress_route_outproto_1406", "propose_remote_trade_outproto_2600", b"propose_remote_trade_outproto_2600", "proxy_responseproto_5012", b"proxy_responseproto_5012", "pt_five_outproto_2504", b"pt_five_outproto_2504", "pt_four_outproto_2503", b"pt_four_outproto_2503", "purifypokemon_outproto_1205", b"purifypokemon_outproto_1205", "push_notification_registry_outproto_5000", b"push_notification_registry_outproto_5000", "quest_encounter_out_proto_904", b"quest_encounter_out_proto_904", "quit_combat_out_proto_1002", b"quit_combat_out_proto_1002", "rateroute_out_proto_1412", b"rateroute_out_proto_1412", "read_quest_dialog_out_proto_908", b"read_quest_dialog_out_proto_908", "reassign_player_out_proto_169", b"reassign_player_out_proto_169", "recall_arenaroster_out_proto_3099", b"recall_arenaroster_out_proto_3099", "recallroute_draft_out_proto_1421", b"recallroute_draft_out_proto_1421", "recycle_item_out_proto_137", b"recycle_item_out_proto_137", "redeem_passcoderesponse_proto_5006", b"redeem_passcoderesponse_proto_5006", "redeem_premium_gift_for_user_out_proto_3089", b"redeem_premium_gift_for_user_out_proto_3089", "redeem_ticket_gift_for_friend_out_proto_2001", b"redeem_ticket_gift_for_friend_out_proto_2001", "refresh_proximity_tokensresponse_proto_362000", b"refresh_proximity_tokensresponse_proto_362000", "register_background_deviceresponse_proto_230000", b"register_background_deviceresponse_proto_230000", "register_background_deviceresponse_proto_8", b"register_background_deviceresponse_proto_8", "register_deviceresponse_proto_250100", b"register_deviceresponse_proto_250100", "register_sfidaresponse_800", b"register_sfidaresponse_800", "release_pokemon_out_proto_112", b"release_pokemon_out_proto_112", "release_stationed_pokemon_out_proto_2472", b"release_stationed_pokemon_out_proto_2472", "remote_gift_pingresponse_proto_1503", b"remote_gift_pingresponse_proto_1503", "remove_campfire_forreferee_out_proto_6002", b"remove_campfire_forreferee_out_proto_6002", "remove_login_action_out_proto_5009", b"remove_login_action_out_proto_5009", "remove_player_deviceresponse_proto_250104", b"remove_player_deviceresponse_proto_250104", "remove_pokemon_size_leaderboard_entry_out_proto_2103", b"remove_pokemon_size_leaderboard_entry_out_proto_2103", "remove_ptc_login_action_out_proto_3007", b"remove_ptc_login_action_out_proto_3007", "remove_quest_out_proto_903", b"remove_quest_out_proto_903", "remove_save_for_later_out_proto_2465", b"remove_save_for_later_out_proto_2465", "replace_login_action_out_proto_5015", b"replace_login_action_out_proto_5015", "report_ad_feedbackresponse_1716", b"report_ad_feedbackresponse_1716", "report_ad_interactionresponse_1651", b"report_ad_interactionresponse_1651", "report_proximity_contactsresponse_proto_362001", b"report_proximity_contactsresponse_proto_362001", "report_station_out_proto_2470", b"report_station_out_proto_2470", "reportroute_out_proto_1415", b"reportroute_out_proto_1415", "resend_device_verification_emailresponse_proto_250105", b"resend_device_verification_emailresponse_proto_250105", "respondremote_trade_out_proto_2606", b"respondremote_trade_out_proto_2606", "rotating_spawn_encounter_out_proto_3095", b"rotating_spawn_encounter_out_proto_3095", "route_nearby_notif_shown_out_proto_1422", b"route_nearby_notif_shown_out_proto_1422", "route_update_seen_out_proto_1420", b"route_update_seen_out_proto_1420", "saturday_complete_out_proto_828", b"saturday_complete_out_proto_828", "saturdaystart_out_proto_827", b"saturdaystart_out_proto_827", "save_combat_player_preferences_out_proto_999", b"save_combat_player_preferences_out_proto_999", "save_player_preferences_out_proto_1652", b"save_player_preferences_out_proto_1652", "save_playersnapshot_out_proto_954", b"save_playersnapshot_out_proto_954", "savesocial_playersettings_out_proto_10016", b"savesocial_playersettings_out_proto_10016", "savesocial_playersettings_out_proto_959", b"savesocial_playersettings_out_proto_959", "savestamp_out_proto_1902", b"savestamp_out_proto_1902", "send_bread_battle_invitation_out_proto_1505", b"send_bread_battle_invitation_out_proto_1505", "send_event_rsvp_invitation_out_proto_3039", b"send_event_rsvp_invitation_out_proto_3039", "send_friend_invite_via_referral_code_out_proto_1802", b"send_friend_invite_via_referral_code_out_proto_1802", "send_friend_request_via_player_id_out_proto_2010", b"send_friend_request_via_player_id_out_proto_2010", "send_gift_out_proto_950", b"send_gift_out_proto_950", "send_party_invitation_out_proto_2310", b"send_party_invitation_out_proto_2310", "send_party_invitation_out_proto_3008", b"send_party_invitation_out_proto_3008", "send_probe_out_proto_1020", b"send_probe_out_proto_1020", "send_raid_invitation_out_proto_1504", b"send_raid_invitation_out_proto_1504", "set_avatar_item_as_viewed_out_proto_808", b"set_avatar_item_as_viewed_out_proto_808", "set_avatar_out_proto_404", b"set_avatar_out_proto_404", "set_birthday_response_proto_5048", b"set_birthday_response_proto_5048", "set_bread_lobby_public_out_proto_2452", b"set_bread_lobby_public_out_proto_2452", "set_buddy_pokemon_out_proto_152", b"set_buddy_pokemon_out_proto_152", "set_contactsettings_out_proto_151", b"set_contactsettings_out_proto_151", "set_favorite_pokemon_out_proto_148", b"set_favorite_pokemon_out_proto_148", "set_friend_nickname_out_proto_957", b"set_friend_nickname_out_proto_957", "set_friend_premium_gift_preference_out_proto_963", b"set_friend_premium_gift_preference_out_proto_963", "set_lobby_pokemon_out_proto_162", b"set_lobby_pokemon_out_proto_162", "set_lobby_visibility_out_proto_161", b"set_lobby_visibility_out_proto_161", "set_neutral_avatar_out_proto_408", b"set_neutral_avatar_out_proto_408", "set_player_team_out_proto_405", b"set_player_team_out_proto_405", "set_playerstatus_out_proto_20", b"set_playerstatus_out_proto_20", "set_pokemon_tags_for_pokemon_out_proto_1720", b"set_pokemon_tags_for_pokemon_out_proto_1720", "sfida_associate_response_822", b"sfida_associate_response_822", "sfida_capture_response_806", b"sfida_capture_response_806", "sfida_certification_response_802", b"sfida_certification_response_802", "sfida_check_pairing_response_823", b"sfida_check_pairing_response_823", "sfida_disassociate_response_824", b"sfida_disassociate_response_824", "sfida_dowser_response_805", b"sfida_dowser_response_805", "sfida_update_response_803", b"sfida_update_response_803", "skip_enter_referral_code_out_proto_1915", b"skip_enter_referral_code_out_proto_1915", "smart_glassessyncsettings_response_proto_3027", b"smart_glassessyncsettings_response_proto_3027", "softsfida_capture_out_proto_833", b"softsfida_capture_out_proto_833", "softsfida_location_update_out_proto_834", b"softsfida_location_update_out_proto_834", "softsfida_pause_out_proto_832", b"softsfida_pause_out_proto_832", "softsfida_recap_out_proto_835", b"softsfida_recap_out_proto_835", "softsfidastart_out_proto_831", b"softsfidastart_out_proto_831", "spawn_debug_pokemon_out_proto_3096", b"spawn_debug_pokemon_out_proto_3096", "start_bread_battle_out_proto_2456", b"start_bread_battle_out_proto_2456", "start_incident_out_proto_1200", b"start_incident_out_proto_1200", "start_incident_out_proto_1207", b"start_incident_out_proto_1207", "start_mp_walk_quest_out_proto_2458", b"start_mp_walk_quest_out_proto_2458", "start_party_out_proto_2302", b"start_party_out_proto_2302", "start_party_quest_out_proto_2308", b"start_party_quest_out_proto_2308", "start_pvp_battle_out_proto_3071", b"start_pvp_battle_out_proto_3071", "start_raid_battle_out_proto_165", b"start_raid_battle_out_proto_165", "start_route_out_proto_1404", b"start_route_out_proto_1404", "start_team_leader_battle_out_proto_3059", b"start_team_leader_battle_out_proto_3059", "start_tgr_battle_out_proto_3056", b"start_tgr_battle_out_proto_3056", "start_weekly_challenge_group_matchmaking_out_proto_3047", b"start_weekly_challenge_group_matchmaking_out_proto_3047", "station_arena_roster_out_proto_3098", b"station_arena_roster_out_proto_3098", "station_pokemon_out_proto_2460", b"station_pokemon_out_proto_2460", "submit_combat_challenge_pokemons_out_proto_998", b"submit_combat_challenge_pokemons_out_proto_998", "submit_new_poi_out_proto_5011", b"submit_new_poi_out_proto_5011", "submit_route_draft_out_proto_1402", b"submit_route_draft_out_proto_1402", "sync_battle_inventory_out_proto_3011", b"sync_battle_inventory_out_proto_3011", "sync_weekly_challenge_matchmakingstatus_out_proto_3048", b"sync_weekly_challenge_matchmakingstatus_out_proto_3048", "titan_async_file_upload_complete_out_proto_620402", b"titan_async_file_upload_complete_out_proto_620402", "titan_generate_gmap_signed_url_out_proto_620300", b"titan_generate_gmap_signed_url_out_proto_620300", "titan_get_a_r_mapping_settings_out_proto_620403", b"titan_get_a_r_mapping_settings_out_proto_620403", "titan_get_available_submissions_out_proto_620001", b"titan_get_available_submissions_out_proto_620001", "titan_get_gmap_settings_out_proto_620301", b"titan_get_gmap_settings_out_proto_620301", "titan_get_grapeshot_upload_url_out_proto_620401", b"titan_get_grapeshot_upload_url_out_proto_620401", "titan_get_image_gallery_settings_out_proto_620502", b"titan_get_image_gallery_settings_out_proto_620502", "titan_get_images_for_poi_out_proto_620500", b"titan_get_images_for_poi_out_proto_620500", "titan_get_player_submission_validation_settings_out_proto_620003", b"titan_get_player_submission_validation_settings_out_proto_620003", "titan_get_pois_in_radius_out_proto_620601", b"titan_get_pois_in_radius_out_proto_620601", "titan_submit_new_poi_out_proto_620000", b"titan_submit_new_poi_out_proto_620000", "titan_submit_player_image_vote_for_poi_out_proto_620501", b"titan_submit_player_image_vote_for_poi_out_proto_620501", "transfer_contest_entry_out_proto_2152", b"transfer_contest_entry_out_proto_2152", "transfer_pokemon_size_leaderboard_entry_out_proto_2102", b"transfer_pokemon_size_leaderboard_entry_out_proto_2102", "transfer_pokemonto_pokemon_home_out_proto_1713", b"transfer_pokemonto_pokemon_home_out_proto_1713", "unfuse_pokemon_response_proto_3018", b"unfuse_pokemon_response_proto_3018", "unlink_nintendo_account_out_proto_1711", b"unlink_nintendo_account_out_proto_1711", "unlock_pokemon_move_out_proto_1004", b"unlock_pokemon_move_out_proto_1004", "unlock_temporary_evolution_level_out_proto_1506", b"unlock_temporary_evolution_level_out_proto_1506", "update_adventure_sync_fitness_response_proto_640004", b"update_adventure_sync_fitness_response_proto_640004", "update_adventure_sync_settings_response_proto_5047", b"update_adventure_sync_settings_response_proto_5047", "update_adventure_sync_settings_response_proto_640003", b"update_adventure_sync_settings_response_proto_640003", "update_breadcrumb_history_response_proto_361000", b"update_breadcrumb_history_response_proto_361000", "update_bulk_player_location_response_proto_360002", b"update_bulk_player_location_response_proto_360002", "update_combat_out_proto_1001", b"update_combat_out_proto_1001", "update_contest_entry_out_proto_2151", b"update_contest_entry_out_proto_2151", "update_device_verification_response_proto_250103", b"update_device_verification_response_proto_250103", "update_event_rsvp_selection_out_proto_3040", b"update_event_rsvp_selection_out_proto_3040", "update_field_book_post_catch_pokemon_out_proto_3075", b"update_field_book_post_catch_pokemon_out_proto_3075", "update_invasion_battle_out_proto_1203", b"update_invasion_battle_out_proto_1203", "update_iris_social_scene_out_proto_3020", b"update_iris_social_scene_out_proto_3020", "update_notification_out_proto_5002", b"update_notification_out_proto_5002", "update_player_gps_bookmarks_out_proto_23", b"update_player_gps_bookmarks_out_proto_23", "update_pokemon_size_leaderboard_entry_out_proto_2101", b"update_pokemon_size_leaderboard_entry_out_proto_2101", "update_postcard_out_proto_1911", b"update_postcard_out_proto_1911", "update_route_draft_out_proto_1400", b"update_route_draft_out_proto_1400", "update_survey_eligibility_out_proto_3026", b"update_survey_eligibility_out_proto_3026", "update_trading_out_proto_971", b"update_trading_out_proto_971", "update_vps_event_out_proto_3001", b"update_vps_event_out_proto_3001", "upgrade_pokemon_out_proto_147", b"upgrade_pokemon_out_proto_147", "upload_combat_client_log_out_proto_1916", b"upload_combat_client_log_out_proto_1916", "upload_raid_client_log_out_proto_1914", b"upload_raid_client_log_out_proto_1914", "use_incense_action_out_proto_141", b"use_incense_action_out_proto_141", "use_item_battle_boost_out_proto_174", b"use_item_battle_boost_out_proto_174", "use_item_bulk_heal_out_proto_173", b"use_item_bulk_heal_out_proto_173", "use_item_capture_out_proto_114", b"use_item_capture_out_proto_114", "use_item_egg_incubator_out_proto_140", b"use_item_egg_incubator_out_proto_140", "use_item_encounter_out_proto_154", b"use_item_encounter_out_proto_154", "use_item_lucky_friend_applicator_out_proto_175", b"use_item_lucky_friend_applicator_out_proto_175", "use_item_move_reroll_out_proto_813", b"use_item_move_reroll_out_proto_813", "use_item_mp_replenish_out_proto_2468", b"use_item_mp_replenish_out_proto_2468", "use_item_potion_out_proto_113", b"use_item_potion_out_proto_113", "use_item_rare_candy_out_proto_814", b"use_item_rare_candy_out_proto_814", "use_item_revive_out_proto_116", b"use_item_revive_out_proto_116", "use_item_stardust_boost_out_proto_168", b"use_item_stardust_boost_out_proto_168", "use_item_stat_increase_out_proto_176", b"use_item_stat_increase_out_proto_176", "use_item_xp_boost_out_proto_139", b"use_item_xp_boost_out_proto_139", "use_non_combat_move_response_proto_2014", b"use_non_combat_move_response_proto_2014", "use_save_for_later_out_proto_2464", b"use_save_for_later_out_proto_2464", "verify_challenge_out_proto_601", b"verify_challenge_out_proto_601", "view_route_pin_out_proto_1728", b"view_route_pin_out_proto_1728", "vs_seeker_reward_encounter_out_proto_1307", b"vs_seeker_reward_encounter_out_proto_1307", "vs_seeker_start_matchmaking_out_proto_1300", b"vs_seeker_start_matchmaking_out_proto_1300", "waina_get_rewards_response_825", b"waina_get_rewards_response_825", "waina_submit_sleep_data_response_826", b"waina_submit_sleep_data_response_826", "worldwide_roaming_encounter_out_proto_3097", b"worldwide_roaming_encounter_out_proto_3097"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -28721,6 +29177,7 @@ class AppliedBonusEffectProto(_message.Message):
     ATTACK_DEFENSE_BONUS_FIELD_NUMBER: _builtins.int
     MAX_MOVE_BONUS_FIELD_NUMBER: _builtins.int
     MEGA_MOVE_BONUS_FIELD_NUMBER: _builtins.int
+    MULTI_ATTACK_BONUS_FIELD_NUMBER: _builtins.int
     @_builtins.property
     def time_bonus(self) -> Global___AppliedTimeBonusProto: ...
     @_builtins.property
@@ -28735,6 +29192,8 @@ class AppliedBonusEffectProto(_message.Message):
     def max_move_bonus(self) -> Global___AppliedMaxMoveBonusProto: ...
     @_builtins.property
     def mega_move_bonus(self) -> Global___AppliedMegaMoveBonusProto: ...
+    @_builtins.property
+    def multi_attack_bonus(self) -> Global___AppliedMultiAttackBonusProto: ...
     def __init__(
         self,
         *,
@@ -28745,12 +29204,13 @@ class AppliedBonusEffectProto(_message.Message):
         attack_defense_bonus: Global___AppliedAttackDefenseBonusProto | None = ...,
         max_move_bonus: Global___AppliedMaxMoveBonusProto | None = ...,
         mega_move_bonus: Global___AppliedMegaMoveBonusProto | None = ...,
+        multi_attack_bonus: Global___AppliedMultiAttackBonusProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["Bonus", b"Bonus", "attack_defense_bonus", b"attack_defense_bonus", "day_night_bonus", b"day_night_bonus", "max_move_bonus", b"max_move_bonus", "mega_move_bonus", b"mega_move_bonus", "slow_freeze_bonus", b"slow_freeze_bonus", "space_bonus", b"space_bonus", "time_bonus", b"time_bonus"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["Bonus", b"Bonus", "attack_defense_bonus", b"attack_defense_bonus", "day_night_bonus", b"day_night_bonus", "max_move_bonus", b"max_move_bonus", "mega_move_bonus", b"mega_move_bonus", "multi_attack_bonus", b"multi_attack_bonus", "slow_freeze_bonus", b"slow_freeze_bonus", "space_bonus", b"space_bonus", "time_bonus", b"time_bonus"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["Bonus", b"Bonus", "attack_defense_bonus", b"attack_defense_bonus", "day_night_bonus", b"day_night_bonus", "max_move_bonus", b"max_move_bonus", "mega_move_bonus", b"mega_move_bonus", "slow_freeze_bonus", b"slow_freeze_bonus", "space_bonus", b"space_bonus", "time_bonus", b"time_bonus"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["Bonus", b"Bonus", "attack_defense_bonus", b"attack_defense_bonus", "day_night_bonus", b"day_night_bonus", "max_move_bonus", b"max_move_bonus", "mega_move_bonus", b"mega_move_bonus", "multi_attack_bonus", b"multi_attack_bonus", "slow_freeze_bonus", b"slow_freeze_bonus", "space_bonus", b"space_bonus", "time_bonus", b"time_bonus"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_Bonus: _TypeAlias = _typing.Literal["time_bonus", "space_bonus", "day_night_bonus", "slow_freeze_bonus", "attack_defense_bonus", "max_move_bonus", "mega_move_bonus"]  # noqa: Y015
+    _WhichOneofReturnType_Bonus: _TypeAlias = _typing.Literal["time_bonus", "space_bonus", "day_night_bonus", "slow_freeze_bonus", "attack_defense_bonus", "max_move_bonus", "mega_move_bonus", "multi_attack_bonus"]  # noqa: Y015
     _WhichOneofArgType_Bonus: _TypeAlias = _typing.Literal["Bonus", b"Bonus"]  # noqa: Y015
     def WhichOneof(self, oneof_group: _WhichOneofArgType_Bonus) -> _WhichOneofReturnType_Bonus | None: ...
 
@@ -28933,6 +29393,25 @@ class AppliedMegaMoveBonusProto(_message.Message):
 Global___AppliedMegaMoveBonusProto: _TypeAlias = AppliedMegaMoveBonusProto  # noqa: Y015
 
 @_typing.final
+class AppliedMultiAttackBonusProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    TYPE_FIELD_NUMBER: _builtins.int
+    type: Global___HoloPokemonType.ValueType
+    def __init__(
+        self,
+        *,
+        type: Global___HoloPokemonType.ValueType = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["type", b"type"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___AppliedMultiAttackBonusProto: _TypeAlias = AppliedMultiAttackBonusProto  # noqa: Y015
+
+@_typing.final
 class AppliedSlowFreezeBonusProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -29051,6 +29530,7 @@ class ApproachRaidScreenDetailsProto(_message.Message):
     MEGA_ENRAGE_SHIELD_COUNT_FIELD_NUMBER: _builtins.int
     VISUAL_EFFECTS_FIELD_NUMBER: _builtins.int
     RAID_VISUAL_LEVEL_FIELD_NUMBER: _builtins.int
+    REWARD_POKEMON_FIELD_NUMBER: _builtins.int
     raid_seed: _builtins.int
     free_ticket_available: _builtins.bool
     num_players_in_lobby: _builtins.int
@@ -29069,6 +29549,8 @@ class ApproachRaidScreenDetailsProto(_message.Message):
     def raid_pokemon(self) -> Global___PokemonProto: ...
     @_builtins.property
     def visual_effects(self) -> _containers.RepeatedCompositeFieldContainer[Global___RaidVisualEffect]: ...
+    @_builtins.property
+    def reward_pokemon(self) -> Global___PokemonProto: ...
     def __init__(
         self,
         *,
@@ -29086,10 +29568,11 @@ class ApproachRaidScreenDetailsProto(_message.Message):
         mega_enrage_shield_count: _builtins.int = ...,
         visual_effects: _abc.Iterable[Global___RaidVisualEffect] | None = ...,
         raid_visual_level: _builtins.int = ...,
+        reward_pokemon: Global___PokemonProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["payments_made", b"payments_made", "raid_level_entry_cost", b"raid_level_entry_cost", "raid_pokemon", b"raid_pokemon"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["payments_made", b"payments_made", "raid_level_entry_cost", b"raid_level_entry_cost", "raid_pokemon", b"raid_pokemon", "reward_pokemon", b"reward_pokemon"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["free_ticket_available", b"free_ticket_available", "lobby_creation_ms", b"lobby_creation_ms", "lobby_join_end_ms", b"lobby_join_end_ms", "mega_enrage_shield_count", b"mega_enrage_shield_count", "num_players_in_lobby", b"num_players_in_lobby", "payments_made", b"payments_made", "raid_battle_ms", b"raid_battle_ms", "raid_end_ms", b"raid_end_ms", "raid_level_entry_cost", b"raid_level_entry_cost", "raid_pokemon", b"raid_pokemon", "raid_seed", b"raid_seed", "raid_spawn_ms", b"raid_spawn_ms", "raid_visual_level", b"raid_visual_level", "visual_effects", b"visual_effects"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["free_ticket_available", b"free_ticket_available", "lobby_creation_ms", b"lobby_creation_ms", "lobby_join_end_ms", b"lobby_join_end_ms", "mega_enrage_shield_count", b"mega_enrage_shield_count", "num_players_in_lobby", b"num_players_in_lobby", "payments_made", b"payments_made", "raid_battle_ms", b"raid_battle_ms", "raid_end_ms", b"raid_end_ms", "raid_level_entry_cost", b"raid_level_entry_cost", "raid_pokemon", b"raid_pokemon", "raid_seed", b"raid_seed", "raid_spawn_ms", b"raid_spawn_ms", "raid_visual_level", b"raid_visual_level", "reward_pokemon", b"reward_pokemon", "visual_effects", b"visual_effects"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -29289,8 +29772,8 @@ class ArMappingSettingsProto(_message.Message):
     SCAN_VALIDATION_LUMENS_SMOOTHING_FACTOR_FIELD_NUMBER: _builtins.int
     SCAN_VALIDATION_AVERAGE_PIXEL_THRESHOLD_FIELD_NUMBER: _builtins.int
     SCAN_VALIDATION_AVERAGE_PIXEL_SMOOTHING_FACTOR_FIELD_NUMBER: _builtins.int
-    SCAN_VALIDATION_SPEED_MIN_THRESHOLD_MPER_S_FIELD_NUMBER: _builtins.int
-    SCAN_VALIDATION_SPEED_MAX_THRESHOLD_MPER_S_FIELD_NUMBER: _builtins.int
+    SCAN_VALIDATION_SPEED_MIN_THRESHOLD_M_PER_S_FIELD_NUMBER: _builtins.int
+    SCAN_VALIDATION_SPEED_MAX_THRESHOLD_M_PER_S_FIELD_NUMBER: _builtins.int
     SCAN_VALIDATION_SPEED_SMOOTHING_FACTOR_FIELD_NUMBER: _builtins.int
     SCAN_VALIDATION_MAX_WARNING_TIME_S_FIELD_NUMBER: _builtins.int
     AR_RECORDER_V2_ENABLED_FIELD_NUMBER: _builtins.int
@@ -29315,8 +29798,8 @@ class ArMappingSettingsProto(_message.Message):
     scan_validation_lumens_smoothing_factor: _builtins.float
     scan_validation_average_pixel_threshold: _builtins.float
     scan_validation_average_pixel_smoothing_factor: _builtins.float
-    scan_validation_speed_min_threshold_mper_s: _builtins.float
-    scan_validation_speed_max_threshold_mper_s: _builtins.float
+    scan_validation_speed_min_threshold_m_per_s: _builtins.float
+    scan_validation_speed_max_threshold_m_per_s: _builtins.float
     scan_validation_speed_smoothing_factor: _builtins.float
     scan_validation_max_warning_time_s: _builtins.float
     ar_recorder_v2_enabled: _builtins.bool
@@ -29344,15 +29827,15 @@ class ArMappingSettingsProto(_message.Message):
         scan_validation_lumens_smoothing_factor: _builtins.float = ...,
         scan_validation_average_pixel_threshold: _builtins.float = ...,
         scan_validation_average_pixel_smoothing_factor: _builtins.float = ...,
-        scan_validation_speed_min_threshold_mper_s: _builtins.float = ...,
-        scan_validation_speed_max_threshold_mper_s: _builtins.float = ...,
+        scan_validation_speed_min_threshold_m_per_s: _builtins.float = ...,
+        scan_validation_speed_max_threshold_m_per_s: _builtins.float = ...,
         scan_validation_speed_smoothing_factor: _builtins.float = ...,
         scan_validation_max_warning_time_s: _builtins.float = ...,
         ar_recorder_v2_enabled: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["ar_recorder_v2_enabled", b"ar_recorder_v2_enabled", "ardk_desired_accuracy_mm", b"ardk_desired_accuracy_mm", "ardk_update_distance_mm", b"ardk_update_distance_mm", "enable_sponsor_poi_scan", b"enable_sponsor_poi_scan", "max_pending_upload_kilobytes", b"max_pending_upload_kilobytes", "max_upload_chunk_rejected_count", b"max_upload_chunk_rejected_count", "max_video_time_seconds", b"max_video_time_seconds", "min_disk_space_needed_mb", b"min_disk_space_needed_mb", "min_hours_between_prompt", b"min_hours_between_prompt", "min_video_time_seconds", b"min_video_time_seconds", "preview_frame_rate_fps", b"preview_frame_rate_fps", "preview_frames_to_jump", b"preview_frames_to_jump", "preview_video_bitrate_kbps", b"preview_video_bitrate_kbps", "preview_video_deadline_ms", b"preview_video_deadline_ms", "research_video_bitrate_kbps", b"research_video_bitrate_kbps", "research_video_deadline_ms", b"research_video_deadline_ms", "scan_validation_average_pixel_smoothing_factor", b"scan_validation_average_pixel_smoothing_factor", "scan_validation_average_pixel_threshold", b"scan_validation_average_pixel_threshold", "scan_validation_enabled", b"scan_validation_enabled", "scan_validation_lumens_min_threshold", b"scan_validation_lumens_min_threshold", "scan_validation_lumens_smoothing_factor", b"scan_validation_lumens_smoothing_factor", "scan_validation_max_warning_time_s", b"scan_validation_max_warning_time_s", "scan_validation_speed_max_threshold_mper_s", b"scan_validation_speed_max_threshold_mper_s", "scan_validation_speed_min_threshold_mper_s", b"scan_validation_speed_min_threshold_mper_s", "scan_validation_speed_smoothing_factor", b"scan_validation_speed_smoothing_factor", "scan_validation_start_delay_s", b"scan_validation_start_delay_s"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ar_recorder_v2_enabled", b"ar_recorder_v2_enabled", "ardk_desired_accuracy_mm", b"ardk_desired_accuracy_mm", "ardk_update_distance_mm", b"ardk_update_distance_mm", "enable_sponsor_poi_scan", b"enable_sponsor_poi_scan", "max_pending_upload_kilobytes", b"max_pending_upload_kilobytes", "max_upload_chunk_rejected_count", b"max_upload_chunk_rejected_count", "max_video_time_seconds", b"max_video_time_seconds", "min_disk_space_needed_mb", b"min_disk_space_needed_mb", "min_hours_between_prompt", b"min_hours_between_prompt", "min_video_time_seconds", b"min_video_time_seconds", "preview_frame_rate_fps", b"preview_frame_rate_fps", "preview_frames_to_jump", b"preview_frames_to_jump", "preview_video_bitrate_kbps", b"preview_video_bitrate_kbps", "preview_video_deadline_ms", b"preview_video_deadline_ms", "research_video_bitrate_kbps", b"research_video_bitrate_kbps", "research_video_deadline_ms", b"research_video_deadline_ms", "scan_validation_average_pixel_smoothing_factor", b"scan_validation_average_pixel_smoothing_factor", "scan_validation_average_pixel_threshold", b"scan_validation_average_pixel_threshold", "scan_validation_enabled", b"scan_validation_enabled", "scan_validation_lumens_min_threshold", b"scan_validation_lumens_min_threshold", "scan_validation_lumens_smoothing_factor", b"scan_validation_lumens_smoothing_factor", "scan_validation_max_warning_time_s", b"scan_validation_max_warning_time_s", "scan_validation_speed_max_threshold_m_per_s", b"scan_validation_speed_max_threshold_m_per_s", "scan_validation_speed_min_threshold_m_per_s", b"scan_validation_speed_min_threshold_m_per_s", "scan_validation_speed_smoothing_factor", b"scan_validation_speed_smoothing_factor", "scan_validation_start_delay_s", b"scan_validation_start_delay_s"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -29865,19 +30348,86 @@ class ArdkConfigSettingsProto(_message.Message):
 Global___ArdkConfigSettingsProto: _TypeAlias = ArdkConfigSettingsProto  # noqa: Y015
 
 @_typing.final
-class AsClientTelemetry(_message.Message):
+class ArenaFortStateProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
+    EVENT_ID_FIELD_NUMBER: _builtins.int
+    REGION_ID_FIELD_NUMBER: _builtins.int
+    OWNER_TEAM_ID_FIELD_NUMBER: _builtins.int
+    GYM_LEVEL_FIELD_NUMBER: _builtins.int
+    EVENT_START_MS_FIELD_NUMBER: _builtins.int
+    EVENT_END_MS_FIELD_NUMBER: _builtins.int
+    CURRENT_PHASE_INDEX_FIELD_NUMBER: _builtins.int
+    event_id: _builtins.str
+    region_id: _builtins.str
+    owner_team_id: Global___ArenaTeamId.ValueType
+    gym_level: _builtins.int
+    event_start_ms: _builtins.int
+    event_end_ms: _builtins.int
+    current_phase_index: _builtins.int
     def __init__(
         self,
+        *,
+        event_id: _builtins.str = ...,
+        region_id: _builtins.str = ...,
+        owner_team_id: Global___ArenaTeamId.ValueType = ...,
+        gym_level: _builtins.int = ...,
+        event_start_ms: _builtins.int = ...,
+        event_end_ms: _builtins.int = ...,
+        current_phase_index: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["current_phase_index", b"current_phase_index", "event_end_ms", b"event_end_ms", "event_id", b"event_id", "event_start_ms", b"event_start_ms", "gym_level", b"gym_level", "owner_team_id", b"owner_team_id", "region_id", b"region_id"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AsClientTelemetry: _TypeAlias = AsClientTelemetry  # noqa: Y015
+Global___ArenaFortStateProto: _TypeAlias = ArenaFortStateProto  # noqa: Y015
+
+@_typing.final
+class ArenaStationedRosterProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    FORT_ID_FIELD_NUMBER: _builtins.int
+    EVENT_ID_FIELD_NUMBER: _builtins.int
+    PLAYER_ID_FIELD_NUMBER: _builtins.int
+    TEAM_ID_FIELD_NUMBER: _builtins.int
+    POKEMON_FIELD_NUMBER: _builtins.int
+    STATIONED_AT_MS_FIELD_NUMBER: _builtins.int
+    TRAINER_NAME_FIELD_NUMBER: _builtins.int
+    TRAINER_LEVEL_FIELD_NUMBER: _builtins.int
+    PLAYER_NEUTRAL_AVATAR_FIELD_NUMBER: _builtins.int
+    fort_id: _builtins.str
+    event_id: _builtins.str
+    player_id: _builtins.str
+    team_id: Global___ArenaTeamId.ValueType
+    stationed_at_ms: _builtins.int
+    trainer_name: _builtins.str
+    trainer_level: _builtins.int
+    @_builtins.property
+    def pokemon(self) -> _containers.RepeatedCompositeFieldContainer[Global___PokemonProto]: ...
+    @_builtins.property
+    def player_neutral_avatar(self) -> Global___PlayerNeutralAvatarProto: ...
+    def __init__(
+        self,
+        *,
+        fort_id: _builtins.str = ...,
+        event_id: _builtins.str = ...,
+        player_id: _builtins.str = ...,
+        team_id: Global___ArenaTeamId.ValueType = ...,
+        pokemon: _abc.Iterable[Global___PokemonProto] | None = ...,
+        stationed_at_ms: _builtins.int = ...,
+        trainer_name: _builtins.str = ...,
+        trainer_level: _builtins.int = ...,
+        player_neutral_avatar: Global___PlayerNeutralAvatarProto | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["player_neutral_avatar", b"player_neutral_avatar"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["event_id", b"event_id", "fort_id", b"fort_id", "player_id", b"player_id", "player_neutral_avatar", b"player_neutral_avatar", "pokemon", b"pokemon", "stationed_at_ms", b"stationed_at_ms", "team_id", b"team_id", "trainer_level", b"trainer_level", "trainer_name", b"trainer_name"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ArenaStationedRosterProto: _TypeAlias = ArenaStationedRosterProto  # noqa: Y015
 
 @_typing.final
 class AssertionFailed(_message.Message):
@@ -30772,17 +31322,21 @@ class AuthenticateAppleSignInRequestProto(_message.Message):
 
     APPLE_ID_TOKEN_FIELD_NUMBER: _builtins.int
     AUTH_CODE_FIELD_NUMBER: _builtins.int
+    ACCEPTED_CLIENT_IDS_FIELD_NUMBER: _builtins.int
     apple_id_token: _builtins.bytes
     auth_code: _builtins.bytes
+    @_builtins.property
+    def accepted_client_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     def __init__(
         self,
         *,
         apple_id_token: _builtins.bytes = ...,
         auth_code: _builtins.bytes = ...,
+        accepted_client_ids: _abc.Iterable[_builtins.str] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["apple_id_token", b"apple_id_token", "auth_code", b"auth_code"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["accepted_client_ids", b"accepted_client_ids", "apple_id_token", b"apple_id_token", "auth_code", b"auth_code"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -32703,11 +33257,13 @@ class BattleActorProto(_message.Message):
             END_TURN_FIELD_NUMBER: _builtins.int
             DODGED_FIELD_NUMBER: _builtins.int
             TARGET_ACTOR_ID_FIELD_NUMBER: _builtins.int
+            COMPACT_TARGET_ACTOR_ID_FIELD_NUMBER: _builtins.int
             attack_type: Global___BattlePokemonProto.MoveType.ValueType
             begin_turn: _builtins.int
             end_turn: _builtins.int
             dodged: _builtins.bool
             target_actor_id: _builtins.str
+            compact_target_actor_id: _builtins.int
             def __init__(
                 self,
                 *,
@@ -32716,10 +33272,11 @@ class BattleActorProto(_message.Message):
                 end_turn: _builtins.int = ...,
                 dodged: _builtins.bool = ...,
                 target_actor_id: _builtins.str = ...,
+                compact_target_actor_id: _builtins.int = ...,
             ) -> None: ...
             _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["attack_type", b"attack_type", "begin_turn", b"begin_turn", "dodged", b"dodged", "end_turn", b"end_turn", "target_actor_id", b"target_actor_id"]  # noqa: Y015
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["attack_type", b"attack_type", "begin_turn", b"begin_turn", "compact_target_actor_id", b"compact_target_actor_id", "dodged", b"dodged", "end_turn", b"end_turn", "target_actor_id", b"target_actor_id"]  # noqa: Y015
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -32822,7 +33379,6 @@ class BattleActorProto(_message.Message):
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-    FIELD_ACTOR_METADATA_FIELD_NUMBER: _builtins.int
     ID_FIELD_NUMBER: _builtins.int
     TYPE_FIELD_NUMBER: _builtins.int
     POSITION_X_FIELD_NUMBER: _builtins.int
@@ -32835,6 +33391,8 @@ class BattleActorProto(_message.Message):
     RESOURCES_FIELD_NUMBER: _builtins.int
     ITEM_RESOURCES_FIELD_NUMBER: _builtins.int
     ACTIVE_ABILITIES_FIELD_NUMBER: _builtins.int
+    COMPACT_ID_FIELD_NUMBER: _builtins.int
+    FIELD_ACTOR_METADATA_FIELD_NUMBER: _builtins.int
     id: _builtins.str
     type: Global___BattleActorProto.ActorType.ValueType
     position_x: _builtins.int
@@ -32843,8 +33401,7 @@ class BattleActorProto(_message.Message):
     team: Global___Team.ValueType
     swap_available_turn: _builtins.int
     party_id: _builtins.str
-    @_builtins.property
-    def field_actor_metadata(self) -> Global___BattleActorProto.FieldActorMetadata: ...
+    compact_id: _builtins.int
     @_builtins.property
     def pokemon_roster(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     @_builtins.property
@@ -32853,10 +33410,11 @@ class BattleActorProto(_message.Message):
     def item_resources(self) -> _containers.MessageMap[_builtins.int, Global___BattleResourceProto]: ...
     @_builtins.property
     def active_abilities(self) -> _containers.RepeatedScalarFieldContainer[Global___AbilityProto.AbilityType.ValueType]: ...
+    @_builtins.property
+    def field_actor_metadata(self) -> Global___BattleActorProto.FieldActorMetadata: ...
     def __init__(
         self,
         *,
-        field_actor_metadata: Global___BattleActorProto.FieldActorMetadata | None = ...,
         id: _builtins.str = ...,
         type: Global___BattleActorProto.ActorType.ValueType = ...,
         position_x: _builtins.int = ...,
@@ -32869,10 +33427,12 @@ class BattleActorProto(_message.Message):
         resources: _abc.Mapping[_builtins.int, Global___BattleResourceProto] | None = ...,
         item_resources: _abc.Mapping[_builtins.int, Global___BattleResourceProto] | None = ...,
         active_abilities: _abc.Iterable[Global___AbilityProto.AbilityType.ValueType] | None = ...,
+        compact_id: _builtins.int = ...,
+        field_actor_metadata: Global___BattleActorProto.FieldActorMetadata | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["FieldMetadata", b"FieldMetadata", "field_actor_metadata", b"field_actor_metadata"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["FieldMetadata", b"FieldMetadata", "active_abilities", b"active_abilities", "active_pokemon_id", b"active_pokemon_id", "field_actor_metadata", b"field_actor_metadata", "id", b"id", "item_resources", b"item_resources", "party_id", b"party_id", "pokemon_roster", b"pokemon_roster", "position_x", b"position_x", "position_y", b"position_y", "resources", b"resources", "swap_available_turn", b"swap_available_turn", "team", b"team", "type", b"type"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["FieldMetadata", b"FieldMetadata", "active_abilities", b"active_abilities", "active_pokemon_id", b"active_pokemon_id", "compact_id", b"compact_id", "field_actor_metadata", b"field_actor_metadata", "id", b"id", "item_resources", b"item_resources", "party_id", b"party_id", "pokemon_roster", b"pokemon_roster", "position_x", b"position_x", "position_y", b"position_y", "resources", b"resources", "swap_available_turn", b"swap_available_turn", "team", b"team", "type", b"type"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_FieldMetadata: _TypeAlias = _typing.Literal["field_actor_metadata"]  # noqa: Y015
     _WhichOneofArgType_FieldMetadata: _TypeAlias = _typing.Literal["FieldMetadata", b"FieldMetadata"]  # noqa: Y015
@@ -32891,19 +33451,22 @@ class BattleAnimationConfigProto(_message.Message):
         NORMALIZED_START_OFFSET_FIELD_NUMBER: _builtins.int
         CROSS_FADE_DURATION_SECONDS_FIELD_NUMBER: _builtins.int
         USE_LEGACY_START_OFFSET_FIELD_NUMBER: _builtins.int
+        ALLOW_FAST_MOVE_ANIM_PRIORITY_FIELD_NUMBER: _builtins.int
         normalized_start_offset: _builtins.float
         cross_fade_duration_seconds: _builtins.float
         use_legacy_start_offset: _builtins.bool
+        allow_fast_move_anim_priority: _builtins.bool
         def __init__(
             self,
             *,
             normalized_start_offset: _builtins.float = ...,
             cross_fade_duration_seconds: _builtins.float = ...,
             use_legacy_start_offset: _builtins.bool = ...,
+            allow_fast_move_anim_priority: _builtins.bool = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["cross_fade_duration_seconds", b"cross_fade_duration_seconds", "normalized_start_offset", b"normalized_start_offset", "use_legacy_start_offset", b"use_legacy_start_offset"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["allow_fast_move_anim_priority", b"allow_fast_move_anim_priority", "cross_fade_duration_seconds", b"cross_fade_duration_seconds", "normalized_start_offset", b"normalized_start_offset", "use_legacy_start_offset", b"use_legacy_start_offset"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -33287,21 +33850,45 @@ class BattleEventProto(_message.Message):
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
+        @_typing.final
+        class GetStateLatenciesEntry(_message.Message):
+            DESCRIPTOR: _descriptor.Descriptor
+
+            KEY_FIELD_NUMBER: _builtins.int
+            VALUE_FIELD_NUMBER: _builtins.int
+            key: _builtins.int
+            value: _builtins.int
+            def __init__(
+                self,
+                *,
+                key: _builtins.int = ...,
+                value: _builtins.int = ...,
+            ) -> None: ...
+            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+            def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+            def WhichOneof(self, oneof_group: _Never) -> None: ...
+
         EVENT_LATENCIES_FIELD_NUMBER: _builtins.int
         GET_STATE_RECEIVE_TIME_MS_FIELD_NUMBER: _builtins.int
+        GET_STATE_LATENCIES_FIELD_NUMBER: _builtins.int
         @_builtins.property
         def event_latencies(self) -> _containers.ScalarMap[_builtins.int, _builtins.int]: ...
         @_builtins.property
         def get_state_receive_time_ms(self) -> _containers.ScalarMap[_builtins.int, _builtins.int]: ...
+        @_builtins.property
+        def get_state_latencies(self) -> _containers.ScalarMap[_builtins.int, _builtins.int]: ...
         def __init__(
             self,
             *,
             event_latencies: _abc.Mapping[_builtins.int, _builtins.int] | None = ...,
             get_state_receive_time_ms: _abc.Mapping[_builtins.int, _builtins.int] | None = ...,
+            get_state_latencies: _abc.Mapping[_builtins.int, _builtins.int] | None = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["event_latencies", b"event_latencies", "get_state_receive_time_ms", b"get_state_receive_time_ms"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["event_latencies", b"event_latencies", "get_state_latencies", b"get_state_latencies", "get_state_receive_time_ms", b"get_state_receive_time_ms"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -33346,6 +33933,7 @@ class BattleEventProto(_message.Message):
             MESSAGE_STRING_KEY_BEHEMOTH_BASH_ADVENTURE_EFFECT_BATTLE_LOG: BattleEventProto.BattleLogMessage._MessageStringKey.ValueType  # 2
             MESSAGE_STRING_KEY_DYNAMAX_CANNON_ADVENTURE_EFFECT_BATTLE_LOG: BattleEventProto.BattleLogMessage._MessageStringKey.ValueType  # 3
             MESSAGE_STRING_KEY_SHIELD_BREAK_ADVENTURE_EFFECT_BATTLE_LOG: BattleEventProto.BattleLogMessage._MessageStringKey.ValueType  # 4
+            MESSAGE_STRING_KEY_MULTI_ATTACK_ADVENTURE_EFFECT_BATTLE_LOG: BattleEventProto.BattleLogMessage._MessageStringKey.ValueType  # 5
 
         class MessageStringKey(_MessageStringKey, metaclass=_MessageStringKeyEnumTypeWrapper): ...
         MESSAGE_STRING_KEY_UNSET: BattleEventProto.BattleLogMessage.MessageStringKey.ValueType  # 0
@@ -33353,6 +33941,7 @@ class BattleEventProto(_message.Message):
         MESSAGE_STRING_KEY_BEHEMOTH_BASH_ADVENTURE_EFFECT_BATTLE_LOG: BattleEventProto.BattleLogMessage.MessageStringKey.ValueType  # 2
         MESSAGE_STRING_KEY_DYNAMAX_CANNON_ADVENTURE_EFFECT_BATTLE_LOG: BattleEventProto.BattleLogMessage.MessageStringKey.ValueType  # 3
         MESSAGE_STRING_KEY_SHIELD_BREAK_ADVENTURE_EFFECT_BATTLE_LOG: BattleEventProto.BattleLogMessage.MessageStringKey.ValueType  # 4
+        MESSAGE_STRING_KEY_MULTI_ATTACK_ADVENTURE_EFFECT_BATTLE_LOG: BattleEventProto.BattleLogMessage.MessageStringKey.ValueType  # 5
 
         MESSAGE_STRING_KEY_FIELD_NUMBER: _builtins.int
         message_string_key: Global___BattleEventProto.BattleLogMessage.MessageStringKey.ValueType
@@ -33410,12 +33999,14 @@ class BattleEventProto(_message.Message):
         TYPE_FIELD_NUMBER: _builtins.int
         TARGET_ID_FIELD_NUMBER: _builtins.int
         SOURCE_POKEMON_ID_FIELD_NUMBER: _builtins.int
+        COMPACT_TARGET_ID_FIELD_NUMBER: _builtins.int
         attack_type: Global___BattlePokemonProto.MoveType.ValueType
         score: _builtins.float
         move: Global___HoloPokemonMove.ValueType
         type: Global___HoloPokemonType.ValueType
         target_id: _builtins.str
         source_pokemon_id: _builtins.int
+        compact_target_id: _builtins.int
         def __init__(
             self,
             *,
@@ -33425,10 +34016,11 @@ class BattleEventProto(_message.Message):
             type: Global___HoloPokemonType.ValueType = ...,
             target_id: _builtins.str = ...,
             source_pokemon_id: _builtins.int = ...,
+            compact_target_id: _builtins.int = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["attack_type", b"attack_type", "move", b"move", "score", b"score", "source_pokemon_id", b"source_pokemon_id", "target_id", b"target_id", "type", b"type"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["attack_type", b"attack_type", "compact_target_id", b"compact_target_id", "move", b"move", "score", b"score", "source_pokemon_id", b"source_pokemon_id", "target_id", b"target_id", "type", b"type"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -33469,15 +34061,18 @@ class BattleEventProto(_message.Message):
         SINGLE: BattleEventProto.AttackTelegraph.AttackTelegraphType.ValueType  # 2
 
         TYPE_FIELD_NUMBER: _builtins.int
+        COMPACT_TARGET_ID_FIELD_NUMBER: _builtins.int
         type: Global___BattleEventProto.AttackTelegraph.AttackTelegraphType.ValueType
+        compact_target_id: _builtins.int
         def __init__(
             self,
             *,
             type: Global___BattleEventProto.AttackTelegraph.AttackTelegraphType.ValueType = ...,
+            compact_target_id: _builtins.int = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["type", b"type"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["compact_target_id", b"compact_target_id", "type", b"type"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -33944,6 +34539,7 @@ class BattleEventProto(_message.Message):
         SUPPRESS_PREDICTION_FIELD_NUMBER: _builtins.int
         CHARGE_MOVE_TYPE_FIELD_NUMBER: _builtins.int
         ATTACK_TYPE_FIELD_NUMBER: _builtins.int
+        COMPACT_CONSENSUS_ACTORS_FIELD_NUMBER: _builtins.int
         begin_turn: _builtins.int
         end_turn: _builtins.int
         unblocked_event_type: Global___BattleEventProto.EventType.ValueType
@@ -33954,6 +34550,8 @@ class BattleEventProto(_message.Message):
         attack_type: Global___BattleEventProto.BreadMove.MoveType.ValueType
         @_builtins.property
         def unblocked_event_types(self) -> _containers.RepeatedScalarFieldContainer[Global___BattleEventProto.EventType.ValueType]: ...
+        @_builtins.property
+        def compact_consensus_actors(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
         def __init__(
             self,
             *,
@@ -33966,10 +34564,11 @@ class BattleEventProto(_message.Message):
             suppress_prediction: _builtins.bool = ...,
             charge_move_type: Global___HoloPokemonType.ValueType = ...,
             attack_type: Global___BattleEventProto.BreadMove.MoveType.ValueType = ...,
+            compact_consensus_actors: _abc.Iterable[_builtins.int] | None = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["attack_type", b"attack_type", "begin_turn", b"begin_turn", "charge_move_type", b"charge_move_type", "consensus_event_subtype", b"consensus_event_subtype", "end_turn", b"end_turn", "suppress_prediction", b"suppress_prediction", "unblocked_event_type", b"unblocked_event_type", "unblocked_event_types", b"unblocked_event_types", "vote_end_turn", b"vote_end_turn"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["attack_type", b"attack_type", "begin_turn", b"begin_turn", "charge_move_type", b"charge_move_type", "compact_consensus_actors", b"compact_consensus_actors", "consensus_event_subtype", b"consensus_event_subtype", "end_turn", b"end_turn", "suppress_prediction", b"suppress_prediction", "unblocked_event_type", b"unblocked_event_type", "unblocked_event_types", b"unblocked_event_types", "vote_end_turn", b"vote_end_turn"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -34058,22 +34657,46 @@ class BattleEventProto(_message.Message):
         NOT_VERY_EFFECTIVE: BattleEventProto.Flinch.EffectienessType.ValueType  # 1
         SUPER_EFFECTIVE: BattleEventProto.Flinch.EffectienessType.ValueType  # 2
 
+        @_typing.final
+        class CompactSourceEffectivenessEntry(_message.Message):
+            DESCRIPTOR: _descriptor.Descriptor
+
+            KEY_FIELD_NUMBER: _builtins.int
+            VALUE_FIELD_NUMBER: _builtins.int
+            key: _builtins.int
+            value: Global___BattleEventProto.Flinch.EffectienessType.ValueType
+            def __init__(
+                self,
+                *,
+                key: _builtins.int = ...,
+                value: Global___BattleEventProto.Flinch.EffectienessType.ValueType = ...,
+            ) -> None: ...
+            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+            def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+            def WhichOneof(self, oneof_group: _Never) -> None: ...
+
         EFFECTIVENESS_FIELD_NUMBER: _builtins.int
         SUPPRESS_ANIMATION_FIELD_NUMBER: _builtins.int
         BLOCKED_FIELD_NUMBER: _builtins.int
+        COMPACT_SOURCE_EFFECTIVENESS_FIELD_NUMBER: _builtins.int
         effectiveness: Global___BattleEventProto.Flinch.EffectienessType.ValueType
         suppress_animation: _builtins.bool
         blocked: _builtins.bool
+        @_builtins.property
+        def compact_source_effectiveness(self) -> _containers.ScalarMap[_builtins.int, Global___BattleEventProto.Flinch.EffectienessType.ValueType]: ...
         def __init__(
             self,
             *,
             effectiveness: Global___BattleEventProto.Flinch.EffectienessType.ValueType = ...,
             suppress_animation: _builtins.bool = ...,
             blocked: _builtins.bool = ...,
+            compact_source_effectiveness: _abc.Mapping[_builtins.int, Global___BattleEventProto.Flinch.EffectienessType.ValueType] | None = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["blocked", b"blocked", "effectiveness", b"effectiveness", "suppress_animation", b"suppress_animation"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["blocked", b"blocked", "compact_source_effectiveness", b"compact_source_effectiveness", "effectiveness", b"effectiveness", "suppress_animation", b"suppress_animation"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -34413,11 +35036,15 @@ class BattleEventProto(_message.Message):
     TURN_FIELD_NUMBER: _builtins.int
     SERIAL_FIELD_NUMBER: _builtins.int
     CLIENT_EVENT_ID_FIELD_NUMBER: _builtins.int
+    COMPACT_ACTOR_ID_FIELD_NUMBER: _builtins.int
+    COMPACT_PRIVATE_EVENT_ACTOR_ID_FIELD_NUMBER: _builtins.int
     type: Global___BattleEventProto.EventType.ValueType
     actor_id: _builtins.str
     turn: _builtins.int
     serial: _builtins.int
     client_event_id: _builtins.int
+    compact_actor_id: _builtins.int
+    compact_private_event_actor_id: _builtins.int
     @_builtins.property
     def battle_join(self) -> Global___BattleEventProto.BattleJoin: ...
     @_builtins.property
@@ -34518,10 +35145,12 @@ class BattleEventProto(_message.Message):
         turn: _builtins.int = ...,
         serial: _builtins.int = ...,
         client_event_id: _builtins.int = ...,
+        compact_actor_id: _builtins.int = ...,
+        compact_private_event_actor_id: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["BattleEvent", b"BattleEvent", "ability_trigger", b"ability_trigger", "attack", b"attack", "attack_boost", b"attack_boost", "attack_telegraph", b"attack_telegraph", "battle_end", b"battle_end", "battle_join", b"battle_join", "battle_log_message", b"battle_log_message", "battle_quit", b"battle_quit", "battle_spin_pokeball", b"battle_spin_pokeball", "battle_toast", b"battle_toast", "bread_move", b"bread_move", "cinematic", b"cinematic", "consensus", b"consensus", "countdown", b"countdown", "dodge", b"dodge", "dodge_success", b"dodge_success", "fast_move_prediction_override", b"fast_move_prediction_override", "flinch", b"flinch", "holistic_countdown", b"holistic_countdown", "item", b"item", "record_latency", b"record_latency", "shield", b"shield", "sideline_action", b"sideline_action", "start_battle", b"start_battle", "stat_change", b"stat_change", "swap_pokemon", b"swap_pokemon", "trainer_ability", b"trainer_ability", "transform", b"transform", "trigger_clock_sync", b"trigger_clock_sync", "window", b"window"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["BattleEvent", b"BattleEvent", "ability_trigger", b"ability_trigger", "actor_id", b"actor_id", "attack", b"attack", "attack_boost", b"attack_boost", "attack_telegraph", b"attack_telegraph", "battle_end", b"battle_end", "battle_join", b"battle_join", "battle_log_message", b"battle_log_message", "battle_quit", b"battle_quit", "battle_spin_pokeball", b"battle_spin_pokeball", "battle_toast", b"battle_toast", "bread_move", b"bread_move", "cinematic", b"cinematic", "client_event_id", b"client_event_id", "consensus", b"consensus", "countdown", b"countdown", "dodge", b"dodge", "dodge_success", b"dodge_success", "fast_move_prediction_override", b"fast_move_prediction_override", "flinch", b"flinch", "holistic_countdown", b"holistic_countdown", "item", b"item", "record_latency", b"record_latency", "serial", b"serial", "shield", b"shield", "sideline_action", b"sideline_action", "start_battle", b"start_battle", "stat_change", b"stat_change", "swap_pokemon", b"swap_pokemon", "trainer_ability", b"trainer_ability", "transform", b"transform", "trigger_clock_sync", b"trigger_clock_sync", "turn", b"turn", "type", b"type", "window", b"window"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["BattleEvent", b"BattleEvent", "ability_trigger", b"ability_trigger", "actor_id", b"actor_id", "attack", b"attack", "attack_boost", b"attack_boost", "attack_telegraph", b"attack_telegraph", "battle_end", b"battle_end", "battle_join", b"battle_join", "battle_log_message", b"battle_log_message", "battle_quit", b"battle_quit", "battle_spin_pokeball", b"battle_spin_pokeball", "battle_toast", b"battle_toast", "bread_move", b"bread_move", "cinematic", b"cinematic", "client_event_id", b"client_event_id", "compact_actor_id", b"compact_actor_id", "compact_private_event_actor_id", b"compact_private_event_actor_id", "consensus", b"consensus", "countdown", b"countdown", "dodge", b"dodge", "dodge_success", b"dodge_success", "fast_move_prediction_override", b"fast_move_prediction_override", "flinch", b"flinch", "holistic_countdown", b"holistic_countdown", "item", b"item", "record_latency", b"record_latency", "serial", b"serial", "shield", b"shield", "sideline_action", b"sideline_action", "start_battle", b"start_battle", "stat_change", b"stat_change", "swap_pokemon", b"swap_pokemon", "trainer_ability", b"trainer_ability", "transform", b"transform", "trigger_clock_sync", b"trigger_clock_sync", "turn", b"turn", "type", b"type", "window", b"window"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_BattleEvent: _TypeAlias = _typing.Literal["battle_join", "battle_quit", "attack", "dodge", "shield", "swap_pokemon", "item", "trainer_ability", "stat_change", "start_battle", "transform", "ability_trigger", "battle_end", "countdown", "dodge_success", "flinch", "bread_move", "sideline_action", "attack_telegraph", "cinematic", "consensus", "attack_boost", "window", "battle_log_message", "battle_spin_pokeball", "fast_move_prediction_override", "holistic_countdown", "battle_toast", "record_latency", "trigger_clock_sync"]  # noqa: Y015
     _WhichOneofArgType_BattleEvent: _TypeAlias = _typing.Literal["BattleEvent", b"BattleEvent"]  # noqa: Y015
@@ -34566,6 +35195,50 @@ class BattleEventRequestProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___BattleEventRequestProto: _TypeAlias = BattleEventRequestProto  # noqa: Y015
+
+@_typing.final
+class BattleEventWebsocketOutProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    BATTLE_STATE_FIELD_NUMBER: _builtins.int
+    ACK_REQUEST_ID_FIELD_NUMBER: _builtins.int
+    ack_request_id: _builtins.int
+    @_builtins.property
+    def battle_state(self) -> Global___BattleStateOutProto: ...
+    def __init__(
+        self,
+        *,
+        battle_state: Global___BattleStateOutProto | None = ...,
+        ack_request_id: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["Payload", b"Payload", "battle_state", b"battle_state"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["Payload", b"Payload", "ack_request_id", b"ack_request_id", "battle_state", b"battle_state"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    _WhichOneofReturnType_Payload: _TypeAlias = _typing.Literal["battle_state"]  # noqa: Y015
+    _WhichOneofArgType_Payload: _TypeAlias = _typing.Literal["Payload", b"Payload"]  # noqa: Y015
+    def WhichOneof(self, oneof_group: _WhichOneofArgType_Payload) -> _WhichOneofReturnType_Payload | None: ...
+
+Global___BattleEventWebsocketOutProto: _TypeAlias = BattleEventWebsocketOutProto  # noqa: Y015
+
+@_typing.final
+class BattleEventWebsocketProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    ACK_RESPONSE_ID_FIELD_NUMBER: _builtins.int
+    ack_response_id: _builtins.int
+    def __init__(
+        self,
+        *,
+        ack_response_id: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ack_response_id", b"ack_response_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___BattleEventWebsocketProto: _TypeAlias = BattleEventWebsocketProto  # noqa: Y015
 
 @_typing.final
 class BattleHubBadgeSettings(_message.Message):
@@ -35972,6 +36645,27 @@ class BattleStateProto(_message.Message):
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
+    @_typing.final
+    class CompactActorsEntry(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        KEY_FIELD_NUMBER: _builtins.int
+        VALUE_FIELD_NUMBER: _builtins.int
+        key: _builtins.int
+        @_builtins.property
+        def value(self) -> Global___BattleActorProto: ...
+        def __init__(
+            self,
+            *,
+            key: _builtins.int = ...,
+            value: Global___BattleActorProto | None = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
     ACTORS_FIELD_NUMBER: _builtins.int
     TURN_START_MS_FIELD_NUMBER: _builtins.int
     TURN_FIELD_NUMBER: _builtins.int
@@ -35987,6 +36681,9 @@ class BattleStateProto(_message.Message):
     BATTLE_START_TURN_FIELD_NUMBER: _builtins.int
     UI_MODE_FIELD_NUMBER: _builtins.int
     ALLIED_POKEMON_REMAINING_FIELD_NUMBER: _builtins.int
+    COMPACT_ACTORS_FIELD_NUMBER: _builtins.int
+    COMPACT_CURRENT_ACTOR_ID_FIELD_NUMBER: _builtins.int
+    USE_COMPACT_BATTLE_IDS_FIELD_NUMBER: _builtins.int
     turn_start_ms: _builtins.int
     turn: _builtins.int
     ms_per_turn: _builtins.int
@@ -35997,6 +36694,8 @@ class BattleStateProto(_message.Message):
     battle_start_turn: _builtins.int
     ui_mode: Global___BattleStateProto.UIMode.ValueType
     allied_pokemon_remaining: _builtins.int
+    compact_current_actor_id: _builtins.int
+    use_compact_battle_ids: _builtins.bool
     @_builtins.property
     def actors(self) -> _containers.MessageMap[_builtins.str, Global___BattleActorProto]: ...
     @_builtins.property
@@ -36007,6 +36706,8 @@ class BattleStateProto(_message.Message):
     def party_member_count(self) -> _containers.ScalarMap[_builtins.str, _builtins.int]: ...
     @_builtins.property
     def events(self) -> _containers.RepeatedCompositeFieldContainer[Global___BattleEventProto]: ...
+    @_builtins.property
+    def compact_actors(self) -> _containers.MessageMap[_builtins.int, Global___BattleActorProto]: ...
     def __init__(
         self,
         *,
@@ -36025,10 +36726,13 @@ class BattleStateProto(_message.Message):
         battle_start_turn: _builtins.int = ...,
         ui_mode: Global___BattleStateProto.UIMode.ValueType = ...,
         allied_pokemon_remaining: _builtins.int = ...,
+        compact_actors: _abc.Mapping[_builtins.int, Global___BattleActorProto] | None = ...,
+        compact_current_actor_id: _builtins.int = ...,
+        use_compact_battle_ids: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_actor_count", b"active_actor_count", "actors", b"actors", "allied_pokemon_remaining", b"allied_pokemon_remaining", "battle_end_turn", b"battle_end_turn", "battle_start_turn", b"battle_start_turn", "current_actor_id", b"current_actor_id", "events", b"events", "ms_per_turn", b"ms_per_turn", "party_member_count", b"party_member_count", "pokemon", b"pokemon", "state", b"state", "team_actor_count", b"team_actor_count", "turn", b"turn", "turn_start_ms", b"turn_start_ms", "ui_mode", b"ui_mode"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_actor_count", b"active_actor_count", "actors", b"actors", "allied_pokemon_remaining", b"allied_pokemon_remaining", "battle_end_turn", b"battle_end_turn", "battle_start_turn", b"battle_start_turn", "compact_actors", b"compact_actors", "compact_current_actor_id", b"compact_current_actor_id", "current_actor_id", b"current_actor_id", "events", b"events", "ms_per_turn", b"ms_per_turn", "party_member_count", b"party_member_count", "pokemon", b"pokemon", "state", b"state", "team_actor_count", b"team_actor_count", "turn", b"turn", "turn_start_ms", b"turn_start_ms", "ui_mode", b"ui_mode", "use_compact_battle_ids", b"use_compact_battle_ids"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -37101,6 +37805,7 @@ class BonusEffectSettingsProto(_message.Message):
     ATTACK_DEFENSE_BONUS_FIELD_NUMBER: _builtins.int
     MAX_MOVE_BONUS_FIELD_NUMBER: _builtins.int
     MEGA_MOVE_BONUS_FIELD_NUMBER: _builtins.int
+    MULTI_ATTACK_BONUS_FIELD_NUMBER: _builtins.int
     @_builtins.property
     def time_bonus(self) -> Global___TimeBonusSettingsProto: ...
     @_builtins.property
@@ -37115,6 +37820,8 @@ class BonusEffectSettingsProto(_message.Message):
     def max_move_bonus(self) -> Global___MaxMoveBonusSettingsProto: ...
     @_builtins.property
     def mega_move_bonus(self) -> Global___MegaMoveBonusSettingsProto: ...
+    @_builtins.property
+    def multi_attack_bonus(self) -> Global___MultiAttackBonusSettingsProto: ...
     def __init__(
         self,
         *,
@@ -37125,12 +37832,13 @@ class BonusEffectSettingsProto(_message.Message):
         attack_defense_bonus: Global___AttackDefenseBonusSettingsProto | None = ...,
         max_move_bonus: Global___MaxMoveBonusSettingsProto | None = ...,
         mega_move_bonus: Global___MegaMoveBonusSettingsProto | None = ...,
+        multi_attack_bonus: Global___MultiAttackBonusSettingsProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["Bonus", b"Bonus", "attack_defense_bonus", b"attack_defense_bonus", "day_night_bonus", b"day_night_bonus", "max_move_bonus", b"max_move_bonus", "mega_move_bonus", b"mega_move_bonus", "slow_freeze_bonus", b"slow_freeze_bonus", "space_bonus", b"space_bonus", "time_bonus", b"time_bonus"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["Bonus", b"Bonus", "attack_defense_bonus", b"attack_defense_bonus", "day_night_bonus", b"day_night_bonus", "max_move_bonus", b"max_move_bonus", "mega_move_bonus", b"mega_move_bonus", "multi_attack_bonus", b"multi_attack_bonus", "slow_freeze_bonus", b"slow_freeze_bonus", "space_bonus", b"space_bonus", "time_bonus", b"time_bonus"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["Bonus", b"Bonus", "attack_defense_bonus", b"attack_defense_bonus", "day_night_bonus", b"day_night_bonus", "max_move_bonus", b"max_move_bonus", "mega_move_bonus", b"mega_move_bonus", "slow_freeze_bonus", b"slow_freeze_bonus", "space_bonus", b"space_bonus", "time_bonus", b"time_bonus"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["Bonus", b"Bonus", "attack_defense_bonus", b"attack_defense_bonus", "day_night_bonus", b"day_night_bonus", "max_move_bonus", b"max_move_bonus", "mega_move_bonus", b"mega_move_bonus", "multi_attack_bonus", b"multi_attack_bonus", "slow_freeze_bonus", b"slow_freeze_bonus", "space_bonus", b"space_bonus", "time_bonus", b"time_bonus"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_Bonus: _TypeAlias = _typing.Literal["time_bonus", "space_bonus", "day_night_bonus", "slow_freeze_bonus", "attack_defense_bonus", "max_move_bonus", "mega_move_bonus"]  # noqa: Y015
+    _WhichOneofReturnType_Bonus: _TypeAlias = _typing.Literal["time_bonus", "space_bonus", "day_night_bonus", "slow_freeze_bonus", "attack_defense_bonus", "max_move_bonus", "mega_move_bonus", "multi_attack_bonus"]  # noqa: Y015
     _WhichOneofArgType_Bonus: _TypeAlias = _typing.Literal["Bonus", b"Bonus"]  # noqa: Y015
     def WhichOneof(self, oneof_group: _WhichOneofArgType_Bonus) -> _WhichOneofReturnType_Bonus | None: ...
 
@@ -37557,14 +38265,14 @@ class BreadBattleClientSettingsProto(_message.Message):
     INVITE_COOLDOWN_DURATION_MILLIS_FIELD_NUMBER: _builtins.int
     MAX_NUM_FRIEND_INVITES_PER_ACTION_FIELD_NUMBER: _builtins.int
     PREPARE_BREAD_LOBBY_ENABLED_FIELD_NUMBER: _builtins.int
+    FRIEND_REQUESTS_ENABLED_FIELD_NUMBER: _builtins.int
     FAILED_FRIEND_INVITE_INFO_ENABLED_FIELD_NUMBER: _builtins.int
-    MAX_PLAYERS_PER_BREAD_DOUGH_LOBBY_FIELD_NUMBER: _builtins.int
     MIN_PLAYERS_TO_PREPARE_BREAD_LOBBY_FIELD_NUMBER: _builtins.int
     PREPARE_BREAD_LOBBY_CUTOFF_MS_FIELD_NUMBER: _builtins.int
     PREPARE_BREAD_LOBBY_SOLO_MS_FIELD_NUMBER: _builtins.int
     RVN_VERSION_FIELD_NUMBER: _builtins.int
-    FRIEND_REQUESTS_ENABLED_FIELD_NUMBER: _builtins.int
     BATTLE_REWARDS_VERSION_FIELD_NUMBER: _builtins.int
+    MAX_PLAYERS_PER_BREAD_DOUGH_LOBBY_FIELD_NUMBER: _builtins.int
     MAX_REMOTE_PLAYERS_PER_BREAD_DOUGH_LOBBY_FIELD_NUMBER: _builtins.int
     MIN_PLAYERS_TO_PREPARE_BREAD_DOUGH_LOBBY_FIELD_NUMBER: _builtins.int
     MAX_REMOTE_BREAD_BATTLE_PASSES_ALLOWED_FIELD_NUMBER: _builtins.int
@@ -37588,14 +38296,14 @@ class BreadBattleClientSettingsProto(_message.Message):
     invite_cooldown_duration_millis: _builtins.int
     max_num_friend_invites_per_action: _builtins.int
     prepare_bread_lobby_enabled: _builtins.bool
-    failed_friend_invite_info_enabled: _builtins.int
-    max_players_per_bread_dough_lobby: _builtins.int
+    friend_requests_enabled: _builtins.bool
+    failed_friend_invite_info_enabled: _builtins.bool
     min_players_to_prepare_bread_lobby: _builtins.int
     prepare_bread_lobby_cutoff_ms: _builtins.int
     prepare_bread_lobby_solo_ms: _builtins.int
     rvn_version: _builtins.int
-    friend_requests_enabled: _builtins.bool
     battle_rewards_version: _builtins.int
+    max_players_per_bread_dough_lobby: _builtins.int
     max_remote_players_per_bread_dough_lobby: _builtins.int
     min_players_to_prepare_bread_dough_lobby: _builtins.int
     max_remote_bread_battle_passes_allowed: _builtins.int
@@ -37623,14 +38331,14 @@ class BreadBattleClientSettingsProto(_message.Message):
         invite_cooldown_duration_millis: _builtins.int = ...,
         max_num_friend_invites_per_action: _builtins.int = ...,
         prepare_bread_lobby_enabled: _builtins.bool = ...,
-        failed_friend_invite_info_enabled: _builtins.int = ...,
-        max_players_per_bread_dough_lobby: _builtins.int = ...,
+        friend_requests_enabled: _builtins.bool = ...,
+        failed_friend_invite_info_enabled: _builtins.bool = ...,
         min_players_to_prepare_bread_lobby: _builtins.int = ...,
         prepare_bread_lobby_cutoff_ms: _builtins.int = ...,
         prepare_bread_lobby_solo_ms: _builtins.int = ...,
         rvn_version: _builtins.int = ...,
-        friend_requests_enabled: _builtins.bool = ...,
         battle_rewards_version: _builtins.int = ...,
+        max_players_per_bread_dough_lobby: _builtins.int = ...,
         max_remote_players_per_bread_dough_lobby: _builtins.int = ...,
         min_players_to_prepare_bread_dough_lobby: _builtins.int = ...,
         max_remote_bread_battle_passes_allowed: _builtins.int = ...,
@@ -37658,7 +38366,7 @@ class BreadBattleCreateDetail(_message.Message):
     PLAYER_CAPTURED_S2_CELL_ID_FIELD_NUMBER: _builtins.int
     LOBBY_SIZE_FIELD_NUMBER: _builtins.int
     bread_battle_level: Global___BreadBattleLevel.ValueType
-    """TODO: not in apk yet"""
+    """TODO: not in apk"""
     player_captured_s2_cell_id: _builtins.int
     lobby_size: _builtins.int
     def __init__(
@@ -37938,6 +38646,9 @@ class BreadBattleResultsProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     STATION_STATE_FIELD_NUMBER: _builtins.int
+    ATTACKERS_FIELD_NUMBER: _builtins.int
+    PLAYER_XP_AWARDED_FIELD_NUMBER: _builtins.int
+    PARTICIPATION_FIELD_NUMBER: _builtins.int
     BATTLE_ITEM_REWARDS_FIELD_NUMBER: _builtins.int
     UPGRADE_ITEM_REWARDS_FIELD_NUMBER: _builtins.int
     UPGRADE_COST_FIELD_NUMBER: _builtins.int
@@ -37951,6 +38662,7 @@ class BreadBattleResultsProto(_message.Message):
     BATTLE_ITEM_LOCAL_BONUS_REWARDS_FIELD_NUMBER: _builtins.int
     BATTLE_ITEM_REWARDS_FROM_PLAYER_ACTIVITY_FIELD_NUMBER: _builtins.int
     LOCAL_BONUS_BALL_REWARD_FIELD_NUMBER: _builtins.int
+    player_xp_awarded: _builtins.int
     battle_duration_ms: _builtins.int
     upgrade_ball_reward: _builtins.int
     upgrade_sku: _builtins.str
@@ -37959,12 +38671,11 @@ class BreadBattleResultsProto(_message.Message):
     @_builtins.property
     def station_state(self) -> Global___StationProto: ...
     @_builtins.property
-    def battle_item_rewards(self) -> Global___LootProto:
-        """BattleParticipantProto attackers = 2;
-        int32 player_xp_awarded = 3;
-        ParticipationProto participation = 4;
-        """
-
+    def attackers(self) -> Global___BattleParticipantProto: ...
+    @_builtins.property
+    def participation(self) -> Global___ParticipationProto: ...
+    @_builtins.property
+    def battle_item_rewards(self) -> Global___LootProto: ...
     @_builtins.property
     def upgrade_item_rewards(self) -> Global___LootProto: ...
     @_builtins.property
@@ -37983,6 +38694,9 @@ class BreadBattleResultsProto(_message.Message):
         self,
         *,
         station_state: Global___StationProto | None = ...,
+        attackers: Global___BattleParticipantProto | None = ...,
+        player_xp_awarded: _builtins.int = ...,
+        participation: Global___ParticipationProto | None = ...,
         battle_item_rewards: Global___LootProto | None = ...,
         upgrade_item_rewards: Global___LootProto | None = ...,
         upgrade_cost: Global___CurrencyQuantityProto | None = ...,
@@ -37997,9 +38711,9 @@ class BreadBattleResultsProto(_message.Message):
         battle_item_rewards_from_player_activity: Global___LootProto | None = ...,
         local_bonus_ball_reward: _builtins.int = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["battle_item_local_bonus_rewards", b"battle_item_local_bonus_rewards", "battle_item_rewards", b"battle_item_rewards", "battle_item_rewards_from_player_activity", b"battle_item_rewards_from_player_activity", "leveled_up_friends", b"leveled_up_friends", "post_battle_encounter", b"post_battle_encounter", "station_state", b"station_state", "upgrade_cost", b"upgrade_cost", "upgrade_item_rewards", b"upgrade_item_rewards"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["attackers", b"attackers", "battle_item_local_bonus_rewards", b"battle_item_local_bonus_rewards", "battle_item_rewards", b"battle_item_rewards", "battle_item_rewards_from_player_activity", b"battle_item_rewards_from_player_activity", "leveled_up_friends", b"leveled_up_friends", "participation", b"participation", "post_battle_encounter", b"post_battle_encounter", "station_state", b"station_state", "upgrade_cost", b"upgrade_cost", "upgrade_item_rewards", b"upgrade_item_rewards"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_duration_ms", b"battle_duration_ms", "battle_item_local_bonus_rewards", b"battle_item_local_bonus_rewards", "battle_item_rewards", b"battle_item_rewards", "battle_item_rewards_from_player_activity", b"battle_item_rewards_from_player_activity", "leveled_up_friends", b"leveled_up_friends", "local_bonus_ball_reward", b"local_bonus_ball_reward", "participant_pokemon_ids", b"participant_pokemon_ids", "post_battle_encounter", b"post_battle_encounter", "rsvp_follow_through_pokeballs", b"rsvp_follow_through_pokeballs", "station_state", b"station_state", "upgrade_ball_reward", b"upgrade_ball_reward", "upgrade_cost", b"upgrade_cost", "upgrade_item_rewards", b"upgrade_item_rewards", "upgrade_sku", b"upgrade_sku"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["attackers", b"attackers", "battle_duration_ms", b"battle_duration_ms", "battle_item_local_bonus_rewards", b"battle_item_local_bonus_rewards", "battle_item_rewards", b"battle_item_rewards", "battle_item_rewards_from_player_activity", b"battle_item_rewards_from_player_activity", "leveled_up_friends", b"leveled_up_friends", "local_bonus_ball_reward", b"local_bonus_ball_reward", "participant_pokemon_ids", b"participant_pokemon_ids", "participation", b"participation", "player_xp_awarded", b"player_xp_awarded", "post_battle_encounter", b"post_battle_encounter", "rsvp_follow_through_pokeballs", b"rsvp_follow_through_pokeballs", "station_state", b"station_state", "upgrade_ball_reward", b"upgrade_ball_reward", "upgrade_cost", b"upgrade_cost", "upgrade_item_rewards", b"upgrade_item_rewards", "upgrade_sku", b"upgrade_sku"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -38578,31 +39292,31 @@ class BreadMoveLevelSettingsProto(_message.Message):
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
     GROUP_FIELD_NUMBER: _builtins.int
-    ASETTINGS_FIELD_NUMBER: _builtins.int
-    BSETTINGS_FIELD_NUMBER: _builtins.int
-    CSETTINGS_FIELD_NUMBER: _builtins.int
+    A_SETTINGS_FIELD_NUMBER: _builtins.int
+    B_SETTINGS_FIELD_NUMBER: _builtins.int
+    C_SETTINGS_FIELD_NUMBER: _builtins.int
     XP_REWARD_FIELD_NUMBER: _builtins.int
     group: Global___BreadGroupSettings.BreadTierGroup.ValueType
     @_builtins.property
-    def asettings(self) -> _containers.RepeatedCompositeFieldContainer[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto]: ...
+    def a_settings(self) -> _containers.RepeatedCompositeFieldContainer[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto]: ...
     @_builtins.property
-    def bsettings(self) -> _containers.RepeatedCompositeFieldContainer[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto]: ...
+    def b_settings(self) -> _containers.RepeatedCompositeFieldContainer[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto]: ...
     @_builtins.property
-    def csettings(self) -> _containers.RepeatedCompositeFieldContainer[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto]: ...
+    def c_settings(self) -> _containers.RepeatedCompositeFieldContainer[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto]: ...
     @_builtins.property
     def xp_reward(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     def __init__(
         self,
         *,
         group: Global___BreadGroupSettings.BreadTierGroup.ValueType = ...,
-        asettings: _abc.Iterable[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto] | None = ...,
-        bsettings: _abc.Iterable[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto] | None = ...,
-        csettings: _abc.Iterable[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto] | None = ...,
+        a_settings: _abc.Iterable[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto] | None = ...,
+        b_settings: _abc.Iterable[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto] | None = ...,
+        c_settings: _abc.Iterable[Global___BreadMoveLevelSettingsProto.BreadMoveLevelProto] | None = ...,
         xp_reward: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["asettings", b"asettings", "bsettings", b"bsettings", "csettings", b"csettings", "group", b"group", "xp_reward", b"xp_reward"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["a_settings", b"a_settings", "b_settings", b"b_settings", "c_settings", b"c_settings", "group", b"group", "xp_reward", b"xp_reward"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -41832,10 +42546,10 @@ class CaptureScoreProto(_message.Message):
     STARDUST_FIELD_NUMBER: _builtins.int
     XL_CANDY_FIELD_NUMBER: _builtins.int
     CANDY_FROM_ACTIVE_MEGA_FIELD_NUMBER: _builtins.int
-    ITEMS_FIELD_NUMBER: _builtins.int
     EXPERIENCE_FROM_ACTIVE_MEGA_FIELD_NUMBER: _builtins.int
     TEMP_EVO_SCORE_INFO_FIELD_NUMBER: _builtins.int
     MP_FIELD_NUMBER: _builtins.int
+    ITEMS_FIELD_NUMBER: _builtins.int
     candy_from_active_mega: _builtins.int
     experience_from_active_mega: _builtins.int
     @_builtins.property
@@ -41849,11 +42563,11 @@ class CaptureScoreProto(_message.Message):
     @_builtins.property
     def xl_candy(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     @_builtins.property
-    def items(self) -> _containers.RepeatedCompositeFieldContainer[Global___LootProto]: ...
-    @_builtins.property
     def temp_evo_score_info(self) -> Global___CaptureScoreProto.TempEvoScoreInfo: ...
     @_builtins.property
     def mp(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
+    @_builtins.property
+    def items(self) -> _containers.RepeatedCompositeFieldContainer[Global___LootProto]: ...
     def __init__(
         self,
         *,
@@ -41863,10 +42577,10 @@ class CaptureScoreProto(_message.Message):
         stardust: _abc.Iterable[_builtins.int] | None = ...,
         xl_candy: _abc.Iterable[_builtins.int] | None = ...,
         candy_from_active_mega: _builtins.int = ...,
-        items: _abc.Iterable[Global___LootProto] | None = ...,
         experience_from_active_mega: _builtins.int = ...,
         temp_evo_score_info: Global___CaptureScoreProto.TempEvoScoreInfo | None = ...,
         mp: _abc.Iterable[_builtins.int] | None = ...,
+        items: _abc.Iterable[Global___LootProto] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["temp_evo_score_info", b"temp_evo_score_info"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -41984,12 +42698,14 @@ class CatchPokemonLogEntry(_message.Message):
         POKEMON_CAPTURED: CatchPokemonLogEntry._Result.ValueType  # 1
         POKEMON_FLED: CatchPokemonLogEntry._Result.ValueType  # 2
         POKEMON_HATCHED: CatchPokemonLogEntry._Result.ValueType  # 3
+        PLAYER_FLED: CatchPokemonLogEntry._Result.ValueType  # 4
 
     class Result(_Result, metaclass=_ResultEnumTypeWrapper): ...
     UNSET: CatchPokemonLogEntry.Result.ValueType  # 0
     POKEMON_CAPTURED: CatchPokemonLogEntry.Result.ValueType  # 1
     POKEMON_FLED: CatchPokemonLogEntry.Result.ValueType  # 2
     POKEMON_HATCHED: CatchPokemonLogEntry.Result.ValueType  # 3
+    PLAYER_FLED: CatchPokemonLogEntry.Result.ValueType  # 4
 
     RESULT_FIELD_NUMBER: _builtins.int
     POKEDEX_NUMBER_FIELD_NUMBER: _builtins.int
@@ -46804,7 +47520,9 @@ class CombatLeagueProto(_message.Message):
     BORDER_COLOR_HEX_FIELD_NUMBER: _builtins.int
     ALLOW_TEMP_EVOS_FIELD_NUMBER: _builtins.int
     COMBAT_EXPERIMENT_FIELD_NUMBER: _builtins.int
+    UNK_BOOL_FIELD_FIELD_NUMBER: _builtins.int
     ALLOW_TEMP_EVO_CP_DOWNSCALING_FIELD_NUMBER: _builtins.int
+    REMOVE_TEMP_EVO_SELF_CP_BOOST_ADDITIONAL_LEVELS_FIELD_NUMBER: _builtins.int
     title: _builtins.str
     enabled: _builtins.bool
     icon_url: _builtins.str
@@ -46815,7 +47533,10 @@ class CombatLeagueProto(_message.Message):
     league_type: Global___CombatLeagueProto.LeagueType.ValueType
     border_color_hex: _builtins.str
     allow_temp_evos: _builtins.bool
+    unk_bool_field: _builtins.bool
+    """TODO: not in apk"""
     allow_temp_evo_cp_downscaling: _builtins.bool
+    remove_temp_evo_self_cp_boost_additional_levels: _builtins.bool
     @_builtins.property
     def unlock_condition(self) -> _containers.RepeatedCompositeFieldContainer[Global___CombatLeagueProto.UnlockConditionProto]: ...
     @_builtins.property
@@ -46841,11 +47562,13 @@ class CombatLeagueProto(_message.Message):
         border_color_hex: _builtins.str = ...,
         allow_temp_evos: _builtins.bool = ...,
         combat_experiment: _abc.Iterable[Global___CombatExperiment.ValueType] | None = ...,
+        unk_bool_field: _builtins.bool = ...,
         allow_temp_evo_cp_downscaling: _builtins.bool = ...,
+        remove_temp_evo_self_cp_boost_additional_levels: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["allow_temp_evo_cp_downscaling", b"allow_temp_evo_cp_downscaling", "allow_temp_evos", b"allow_temp_evos", "badge_type", b"badge_type", "banned_pokemon", b"banned_pokemon", "battle_party_combat_league_template_id", b"battle_party_combat_league_template_id", "border_color_hex", b"border_color_hex", "combat_experiment", b"combat_experiment", "enabled", b"enabled", "icon_url", b"icon_url", "league_type", b"league_type", "minigame_defense_chance_limit", b"minigame_defense_chance_limit", "pokemon_condition", b"pokemon_condition", "pokemon_count", b"pokemon_count", "title", b"title", "unlock_condition", b"unlock_condition"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["allow_temp_evo_cp_downscaling", b"allow_temp_evo_cp_downscaling", "allow_temp_evos", b"allow_temp_evos", "badge_type", b"badge_type", "banned_pokemon", b"banned_pokemon", "battle_party_combat_league_template_id", b"battle_party_combat_league_template_id", "border_color_hex", b"border_color_hex", "combat_experiment", b"combat_experiment", "enabled", b"enabled", "icon_url", b"icon_url", "league_type", b"league_type", "minigame_defense_chance_limit", b"minigame_defense_chance_limit", "pokemon_condition", b"pokemon_condition", "pokemon_count", b"pokemon_count", "remove_temp_evo_self_cp_boost_additional_levels", b"remove_temp_evo_self_cp_boost_additional_levels", "title", b"title", "unk_bool_field", b"unk_bool_field", "unlock_condition", b"unlock_condition"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -48835,7 +49558,7 @@ class CombatSettingsProto(_message.Message):
     purified_pokemon_attack_multiplier_vs_shadow: _builtins.float
     show_quick_swap_buttons_during_countdown: _builtins.bool
     ob_int32_1: _builtins.int
-    """is maybe bool but leave int32 if value up 1 // TODO: not in apk."""
+    """is maybe bool but leave int32 if value up 1 // TODO: not in apk"""
     flyin_duration_turns: _builtins.int
     @_builtins.property
     def offensive_input_challenge_settings(self) -> Global___CombatOffensiveInputChallengeSettings: ...
@@ -49637,6 +50360,78 @@ class CompleteCompetitiveSeasonProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___CompleteCompetitiveSeasonProto: _TypeAlias = CompleteCompetitiveSeasonProto  # noqa: Y015
+
+@_typing.final
+class CompleteGymBattleOutProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Result:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ResultEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[CompleteGymBattleOutProto._Result.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: CompleteGymBattleOutProto._Result.ValueType  # 0
+        SUCCESS: CompleteGymBattleOutProto._Result.ValueType  # 1
+        ERROR_BATTLE_RECORD_NOT_FOUND: CompleteGymBattleOutProto._Result.ValueType  # 2
+        ERROR_BATTLE_NOT_COMPLETED: CompleteGymBattleOutProto._Result.ValueType  # 3
+        ERROR_GYM_NOT_FOUND: CompleteGymBattleOutProto._Result.ValueType  # 4
+        ERROR_GVN_DISABLED: CompleteGymBattleOutProto._Result.ValueType  # 5
+        ERROR: CompleteGymBattleOutProto._Result.ValueType  # 6
+
+    class Result(_Result, metaclass=_ResultEnumTypeWrapper): ...
+    UNSET: CompleteGymBattleOutProto.Result.ValueType  # 0
+    SUCCESS: CompleteGymBattleOutProto.Result.ValueType  # 1
+    ERROR_BATTLE_RECORD_NOT_FOUND: CompleteGymBattleOutProto.Result.ValueType  # 2
+    ERROR_BATTLE_NOT_COMPLETED: CompleteGymBattleOutProto.Result.ValueType  # 3
+    ERROR_GYM_NOT_FOUND: CompleteGymBattleOutProto.Result.ValueType  # 4
+    ERROR_GVN_DISABLED: CompleteGymBattleOutProto.Result.ValueType  # 5
+    ERROR: CompleteGymBattleOutProto.Result.ValueType  # 6
+
+    RESULT_FIELD_NUMBER: _builtins.int
+    BATTLE_RESULTS_FIELD_NUMBER: _builtins.int
+    NEXT_BATTLE_FIELD_NUMBER: _builtins.int
+    result: Global___CompleteGymBattleOutProto.Result.ValueType
+    @_builtins.property
+    def battle_results(self) -> Global___GymBattleResultsProto: ...
+    @_builtins.property
+    def next_battle(self) -> Global___GymBattleDetailProto: ...
+    def __init__(
+        self,
+        *,
+        result: Global___CompleteGymBattleOutProto.Result.ValueType = ...,
+        battle_results: Global___GymBattleResultsProto | None = ...,
+        next_battle: Global___GymBattleDetailProto | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["battle_results", b"battle_results", "next_battle", b"next_battle"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_results", b"battle_results", "next_battle", b"next_battle", "result", b"result"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___CompleteGymBattleOutProto: _TypeAlias = CompleteGymBattleOutProto  # noqa: Y015
+
+@_typing.final
+class CompleteGymBattleProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    GYM_ID_FIELD_NUMBER: _builtins.int
+    BATTLE_ID_FIELD_NUMBER: _builtins.int
+    gym_id: _builtins.str
+    battle_id: _builtins.str
+    def __init__(
+        self,
+        *,
+        gym_id: _builtins.str = ...,
+        battle_id: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_id", b"battle_id", "gym_id", b"gym_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___CompleteGymBattleProto: _TypeAlias = CompleteGymBattleProto  # noqa: Y015
 
 @_typing.final
 class CompleteInvasionDialogueOutProto(_message.Message):
@@ -52487,20 +53282,24 @@ class CostSettingsProto(_message.Message):
     CANDY_COST_FIELD_NUMBER: _builtins.int
     STARDUST_COST_FIELD_NUMBER: _builtins.int
     TEMP_EVO_RESOURCE_COST_FIELD_NUMBER: _builtins.int
+    ITEM_COSTS_FIELD_NUMBER: _builtins.int
     candy_cost: _builtins.int
     stardust_cost: _builtins.int
     @_builtins.property
     def temp_evo_resource_cost(self) -> Global___CostSettingsProto.TempEvoResourceCostProto: ...
+    @_builtins.property
+    def item_costs(self) -> _containers.RepeatedCompositeFieldContainer[Global___ItemCostProto]: ...
     def __init__(
         self,
         *,
         candy_cost: _builtins.int = ...,
         stardust_cost: _builtins.int = ...,
         temp_evo_resource_cost: Global___CostSettingsProto.TempEvoResourceCostProto | None = ...,
+        item_costs: _abc.Iterable[Global___ItemCostProto] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["temp_evo_resource_cost", b"temp_evo_resource_cost"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["candy_cost", b"candy_cost", "stardust_cost", b"stardust_cost", "temp_evo_resource_cost", b"temp_evo_resource_cost"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["candy_cost", b"candy_cost", "item_costs", b"item_costs", "stardust_cost", b"stardust_cost", "temp_evo_resource_cost", b"temp_evo_resource_cost"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -56321,6 +57120,37 @@ class DeviceFingerprintIndexProto(_message.Message):
 Global___DeviceFingerprintIndexProto: _TypeAlias = DeviceFingerprintIndexProto  # noqa: Y015
 
 @_typing.final
+class DeviceHealthTelemetry(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    NEW_HEALTH_FIELD_NUMBER: _builtins.int
+    PREVIOUS_HEALTH_FIELD_NUMBER: _builtins.int
+    THERMAL_LEVEL_FIELD_NUMBER: _builtins.int
+    MEMORY_PRESSURE_LEVEL_FIELD_NUMBER: _builtins.int
+    DEVICE_TIER_FIELD_NUMBER: _builtins.int
+    new_health: _builtins.int
+    previous_health: _builtins.int
+    thermal_level: _builtins.int
+    memory_pressure_level: _builtins.int
+    device_tier: _builtins.int
+    def __init__(
+        self,
+        *,
+        new_health: _builtins.int = ...,
+        previous_health: _builtins.int = ...,
+        thermal_level: _builtins.int = ...,
+        memory_pressure_level: _builtins.int = ...,
+        device_tier: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["device_tier", b"device_tier", "memory_pressure_level", b"memory_pressure_level", "new_health", b"new_health", "previous_health", b"previous_health", "thermal_level", b"thermal_level"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___DeviceHealthTelemetry: _TypeAlias = DeviceHealthTelemetry  # noqa: Y015
+
+@_typing.final
 class DeviceInfoProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -57811,9 +58641,9 @@ class EcosystemNaturalArtSettingsProto(_message.Message):
         TEMPERATURES_FIELD_NUMBER: _builtins.int
         LANDFORMS_FIELD_NUMBER: _builtins.int
         MOISTURES_FIELD_NUMBER: _builtins.int
-        SETTLEMENT_TYPES_FIELD_NUMBER: _builtins.int
         DAY_NIGHT_REQUIREMENT_FIELD_NUMBER: _builtins.int
         PRIORITY_FIELD_NUMBER: _builtins.int
+        SETTLEMENT_TYPES_FIELD_NUMBER: _builtins.int
         DAY_NIGHT_FIELD_NUMBER: _builtins.int
         asset: Global___PokemonDisplayProto.NaturalArtBackgroundAsset.ValueType
         day_night_requirement: Global___EcosystemNaturalArtSettingsProto.DayNightRequirement.ValueType
@@ -57840,9 +58670,9 @@ class EcosystemNaturalArtSettingsProto(_message.Message):
             temperatures: _abc.Iterable[Global___BackgroundVisualDetailProto.Temperature.ValueType] | None = ...,
             landforms: _abc.Iterable[Global___BackgroundVisualDetailProto.Landform.ValueType] | None = ...,
             moistures: _abc.Iterable[Global___BackgroundVisualDetailProto.Moisture.ValueType] | None = ...,
-            settlement_types: _abc.Iterable[Global___BackgroundVisualDetailProto.SettlementType.ValueType] | None = ...,
             day_night_requirement: Global___EcosystemNaturalArtSettingsProto.DayNightRequirement.ValueType = ...,
             priority: _builtins.int = ...,
+            settlement_types: _abc.Iterable[Global___BackgroundVisualDetailProto.SettlementType.ValueType] | None = ...,
             day_night: Global___PokemonDisplayProto.DayNight.ValueType = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
@@ -59934,6 +60764,7 @@ class ErrorReportingSettingsProto(_message.Message):
     MAX_TOTAL_EVENTS_BEFORE_SHUTDOWN_FIELD_NUMBER: _builtins.int
     TRACES_SAMPLE_RATE_FIELD_NUMBER: _builtins.int
     METRICKIT_ENABLED_FIELD_NUMBER: _builtins.int
+    STRUCTURED_LOGS_SAMPLE_RATE_FIELD_NUMBER: _builtins.int
     is_enabled: _builtins.bool
     event_sample_rate: _builtins.float
     percent_chance_player_sends: _builtins.float
@@ -59944,6 +60775,7 @@ class ErrorReportingSettingsProto(_message.Message):
     max_total_events_before_shutdown: _builtins.int
     traces_sample_rate: _builtins.float
     metrickit_enabled: _builtins.bool
+    structured_logs_sample_rate: _builtins.float
     def __init__(
         self,
         *,
@@ -59957,10 +60789,11 @@ class ErrorReportingSettingsProto(_message.Message):
         max_total_events_before_shutdown: _builtins.int = ...,
         traces_sample_rate: _builtins.float = ...,
         metrickit_enabled: _builtins.bool = ...,
+        structured_logs_sample_rate: _builtins.float = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["editor_enabled", b"editor_enabled", "editor_sample_rate", b"editor_sample_rate", "event_sample_rate", b"event_sample_rate", "is_enabled", b"is_enabled", "max_events_per_sliding_window", b"max_events_per_sliding_window", "max_total_events_before_shutdown", b"max_total_events_before_shutdown", "metrickit_enabled", b"metrickit_enabled", "percent_chance_player_sends", b"percent_chance_player_sends", "sliding_window_length_s", b"sliding_window_length_s", "traces_sample_rate", b"traces_sample_rate"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["editor_enabled", b"editor_enabled", "editor_sample_rate", b"editor_sample_rate", "event_sample_rate", b"event_sample_rate", "is_enabled", b"is_enabled", "max_events_per_sliding_window", b"max_events_per_sliding_window", "max_total_events_before_shutdown", b"max_total_events_before_shutdown", "metrickit_enabled", b"metrickit_enabled", "percent_chance_player_sends", b"percent_chance_player_sends", "sliding_window_length_s", b"sliding_window_length_s", "structured_logs_sample_rate", b"structured_logs_sample_rate", "traces_sample_rate", b"traces_sample_rate"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -60959,7 +61792,6 @@ class EventPlannerPopularNotificationSettings(_message.Message):
     NOTIF_DELAY_INTERVALS_SECONDS_FIELD_NUMBER: _builtins.int
     TIMESLOT_BUFFER_WINDOW_SECONDS_FIELD_NUMBER: _builtins.int
     BATTLE_LEVELS_FIELD_NUMBER: _builtins.int
-    UNK_STRING_FIELD_NUMBER: _builtins.int
     scan_interval_seconds: _builtins.int
     first_scan_offset_seconds: _builtins.int
     nearby_poi_threshold: _builtins.int
@@ -60968,8 +61800,6 @@ class EventPlannerPopularNotificationSettings(_message.Message):
     max_notif_per_day: _builtins.int
     notif_delay_intervals_seconds: _builtins.int
     timeslot_buffer_window_seconds: _builtins.int
-    unk_string: _builtins.str
-    """TODO: not in apk"""
     @_builtins.property
     def battle_levels(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     def __init__(
@@ -60984,11 +61814,10 @@ class EventPlannerPopularNotificationSettings(_message.Message):
         notif_delay_intervals_seconds: _builtins.int = ...,
         timeslot_buffer_window_seconds: _builtins.int = ...,
         battle_levels: _abc.Iterable[_builtins.int] | None = ...,
-        unk_string: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_levels", b"battle_levels", "first_scan_offset_seconds", b"first_scan_offset_seconds", "max_notif_per_day", b"max_notif_per_day", "nearby_poi_threshold", b"nearby_poi_threshold", "notif_delay_intervals_seconds", b"notif_delay_intervals_seconds", "rural_threshold", b"rural_threshold", "scan_interval_seconds", b"scan_interval_seconds", "timeslot_buffer_window_seconds", b"timeslot_buffer_window_seconds", "unk_string", b"unk_string", "urban_threshold", b"urban_threshold"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_levels", b"battle_levels", "first_scan_offset_seconds", b"first_scan_offset_seconds", "max_notif_per_day", b"max_notif_per_day", "nearby_poi_threshold", b"nearby_poi_threshold", "notif_delay_intervals_seconds", b"notif_delay_intervals_seconds", "rural_threshold", b"rural_threshold", "scan_interval_seconds", b"scan_interval_seconds", "timeslot_buffer_window_seconds", b"timeslot_buffer_window_seconds", "urban_threshold", b"urban_threshold"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -62224,6 +63053,21 @@ Global___Feature: _TypeAlias = Feature  # noqa: Y015
 class FeatureGateProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
+    class _Deployment:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _DeploymentEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[FeatureGateProto._Deployment.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        MANUAL: FeatureGateProto._Deployment.ValueType  # 0
+        POST_SERVER_DEPLOY: FeatureGateProto._Deployment.ValueType  # 1
+        POST_CLIENT_RELEASE: FeatureGateProto._Deployment.ValueType  # 2
+
+    class Deployment(_Deployment, metaclass=_DeploymentEnumTypeWrapper): ...
+    MANUAL: FeatureGateProto.Deployment.ValueType  # 0
+    POST_SERVER_DEPLOY: FeatureGateProto.Deployment.ValueType  # 1
+    POST_CLIENT_RELEASE: FeatureGateProto.Deployment.ValueType  # 2
+
     @_typing.final
     class SubFeatureGateProto(_message.Message):
         DESCRIPTOR: _descriptor.Descriptor
@@ -62256,6 +63100,7 @@ class FeatureGateProto(_message.Message):
     MAX_CLIENT_VERSION_FIELD_NUMBER: _builtins.int
     MIN_SERVER_VERSION_FIELD_NUMBER: _builtins.int
     MAX_SERVER_VERSION_FIELD_NUMBER: _builtins.int
+    DEPLOYMENT_TYPE_FIELD_NUMBER: _builtins.int
     status: _builtins.int
     rollout_percentage: _builtins.int
     code_gate_owner: _builtins.str
@@ -62264,6 +63109,7 @@ class FeatureGateProto(_message.Message):
     max_client_version: _builtins.str
     min_server_version: _builtins.str
     max_server_version: _builtins.str
+    deployment_type: Global___FeatureGateProto.Deployment.ValueType
     @_builtins.property
     def sub_feature_gate_list(self) -> _containers.RepeatedCompositeFieldContainer[Global___FeatureGateProto.SubFeatureGateProto]: ...
     def __init__(
@@ -62278,10 +63124,11 @@ class FeatureGateProto(_message.Message):
         max_client_version: _builtins.str = ...,
         min_server_version: _builtins.str = ...,
         max_server_version: _builtins.str = ...,
+        deployment_type: Global___FeatureGateProto.Deployment.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["code_gate_owner", b"code_gate_owner", "expiration_timestamp_ms", b"expiration_timestamp_ms", "max_client_version", b"max_client_version", "max_server_version", b"max_server_version", "min_client_version", b"min_client_version", "min_server_version", b"min_server_version", "rollout_percentage", b"rollout_percentage", "status", b"status", "sub_feature_gate_list", b"sub_feature_gate_list"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["code_gate_owner", b"code_gate_owner", "deployment_type", b"deployment_type", "expiration_timestamp_ms", b"expiration_timestamp_ms", "max_client_version", b"max_client_version", "max_server_version", b"max_server_version", "min_client_version", b"min_client_version", "min_server_version", b"min_server_version", "rollout_percentage", b"rollout_percentage", "status", b"status", "sub_feature_gate_list", b"sub_feature_gate_list"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -63588,6 +64435,8 @@ class FitnessSample(_message.Message):
         APPLE_WATCH: FitnessSample._FitnessSourceType.ValueType  # 3
         GPS: FitnessSample._FitnessSourceType.ValueType  # 4
         ANDROID_SENSOR_HUB: FitnessSample._FitnessSourceType.ValueType  # 5
+        RECORDING_API_ON_MOBILE: FitnessSample._FitnessSourceType.ValueType  # 6
+        HEALTH_CONNECT: FitnessSample._FitnessSourceType.ValueType  # 7
 
     class FitnessSourceType(_FitnessSourceType, metaclass=_FitnessSourceTypeEnumTypeWrapper): ...
     SOURCE_UNSET: FitnessSample.FitnessSourceType.ValueType  # 0
@@ -63596,6 +64445,8 @@ class FitnessSample(_message.Message):
     APPLE_WATCH: FitnessSample.FitnessSourceType.ValueType  # 3
     GPS: FitnessSample.FitnessSourceType.ValueType  # 4
     ANDROID_SENSOR_HUB: FitnessSample.FitnessSourceType.ValueType  # 5
+    RECORDING_API_ON_MOBILE: FitnessSample.FitnessSourceType.ValueType  # 6
+    HEALTH_CONNECT: FitnessSample.FitnessSourceType.ValueType  # 7
 
     SAMPLE_TYPE_FIELD_NUMBER: _builtins.int
     SAMPLE_START_TIMESTAMP_MS_FIELD_NUMBER: _builtins.int
@@ -65645,7 +66496,6 @@ class FriendshipLevelMilestoneSettingsProto(_message.Message):
     TRADING_DISCOUNT_FIELD_NUMBER: _builtins.int
     UNLOCKED_LUCKY_FRIEND_APPLICATOR_FIELD_NUMBER: _builtins.int
     RELATIVE_POINTS_TO_REACH_FIELD_NUMBER: _builtins.int
-    REPEATABLE_FIELD_NUMBER: _builtins.int
     NUM_BONUS_GIFT_ITEMS_FIELD_NUMBER: _builtins.int
     min_points_to_reach: _builtins.int
     milestone_xp_reward: _builtins.int
@@ -65654,8 +66504,8 @@ class FriendshipLevelMilestoneSettingsProto(_message.Message):
     trading_discount: _builtins.float
     unlocked_lucky_friend_applicator: _builtins.bool
     relative_points_to_reach: _builtins.int
-    repeatable: _builtins.bool
     num_bonus_gift_items: _builtins.int
+    """bool repeatable = 9;"""
     @_builtins.property
     def unlocked_trading(self) -> _containers.RepeatedScalarFieldContainer[Global___FriendshipLevelMilestoneSettingsProto.PokemonTradingType.ValueType]: ...
     def __init__(
@@ -65669,12 +66519,11 @@ class FriendshipLevelMilestoneSettingsProto(_message.Message):
         trading_discount: _builtins.float = ...,
         unlocked_lucky_friend_applicator: _builtins.bool = ...,
         relative_points_to_reach: _builtins.int = ...,
-        repeatable: _builtins.bool = ...,
         num_bonus_gift_items: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["attack_bonus_percentage", b"attack_bonus_percentage", "milestone_xp_reward", b"milestone_xp_reward", "min_points_to_reach", b"min_points_to_reach", "num_bonus_gift_items", b"num_bonus_gift_items", "raid_ball_bonus", b"raid_ball_bonus", "relative_points_to_reach", b"relative_points_to_reach", "repeatable", b"repeatable", "trading_discount", b"trading_discount", "unlocked_lucky_friend_applicator", b"unlocked_lucky_friend_applicator", "unlocked_trading", b"unlocked_trading"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["attack_bonus_percentage", b"attack_bonus_percentage", "milestone_xp_reward", b"milestone_xp_reward", "min_points_to_reach", b"min_points_to_reach", "num_bonus_gift_items", b"num_bonus_gift_items", "raid_ball_bonus", b"raid_ball_bonus", "relative_points_to_reach", b"relative_points_to_reach", "trading_discount", b"trading_discount", "unlocked_lucky_friend_applicator", b"unlocked_lucky_friend_applicator", "unlocked_trading", b"unlocked_trading"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -65869,6 +66718,89 @@ class FusionPokemonDetailsProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___FusionPokemonDetailsProto: _TypeAlias = FusionPokemonDetailsProto  # noqa: Y015
+
+@_typing.final
+class FuzzySearchLanguageSettingsProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _MatchType:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _MatchTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[FuzzySearchLanguageSettingsProto._MatchType.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: FuzzySearchLanguageSettingsProto._MatchType.ValueType  # 0
+        PREFIX: FuzzySearchLanguageSettingsProto._MatchType.ValueType  # 1
+        SUBSTRING: FuzzySearchLanguageSettingsProto._MatchType.ValueType  # 2
+        IN_ORDER_LETTERS: FuzzySearchLanguageSettingsProto._MatchType.ValueType  # 3
+        SCRAMBLED_LETTERS: FuzzySearchLanguageSettingsProto._MatchType.ValueType  # 4
+        TYPOS: FuzzySearchLanguageSettingsProto._MatchType.ValueType  # 5
+
+    class MatchType(_MatchType, metaclass=_MatchTypeEnumTypeWrapper): ...
+    UNSET: FuzzySearchLanguageSettingsProto.MatchType.ValueType  # 0
+    PREFIX: FuzzySearchLanguageSettingsProto.MatchType.ValueType  # 1
+    SUBSTRING: FuzzySearchLanguageSettingsProto.MatchType.ValueType  # 2
+    IN_ORDER_LETTERS: FuzzySearchLanguageSettingsProto.MatchType.ValueType  # 3
+    SCRAMBLED_LETTERS: FuzzySearchLanguageSettingsProto.MatchType.ValueType  # 4
+    TYPOS: FuzzySearchLanguageSettingsProto.MatchType.ValueType  # 5
+
+    @_typing.final
+    class TypoAllowanceProto(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        MIN_LENGTH_FIELD_NUMBER: _builtins.int
+        MAX_TYPOS_FIELD_NUMBER: _builtins.int
+        min_length: _builtins.int
+        max_typos: _builtins.int
+        def __init__(
+            self,
+            *,
+            min_length: _builtins.int = ...,
+            max_typos: _builtins.int = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["max_typos", b"max_typos", "min_length", b"min_length"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+    LANGUAGE_FIELD_NUMBER: _builtins.int
+    MATCH_TYPE_RANKING_FIELD_NUMBER: _builtins.int
+    MIN_TERM_LENGTH_FIELD_NUMBER: _builtins.int
+    MAX_NAME_SUGGESTIONS_FIELD_NUMBER: _builtins.int
+    MAX_DID_YOU_MEAN_SUGGESTIONS_FIELD_NUMBER: _builtins.int
+    TYPO_ALLOWANCES_FIELD_NUMBER: _builtins.int
+    MIN_SCRAMBLE_LENGTH_FIELD_NUMBER: _builtins.int
+    IGNORE_ACCENTS_FIELD_NUMBER: _builtins.int
+    language: _builtins.str
+    min_term_length: _builtins.int
+    max_name_suggestions: _builtins.int
+    max_did_you_mean_suggestions: _builtins.int
+    min_scramble_length: _builtins.int
+    ignore_accents: _builtins.bool
+    @_builtins.property
+    def match_type_ranking(self) -> _containers.RepeatedScalarFieldContainer[Global___FuzzySearchLanguageSettingsProto.MatchType.ValueType]: ...
+    @_builtins.property
+    def typo_allowances(self) -> _containers.RepeatedCompositeFieldContainer[Global___FuzzySearchLanguageSettingsProto.TypoAllowanceProto]: ...
+    def __init__(
+        self,
+        *,
+        language: _builtins.str = ...,
+        match_type_ranking: _abc.Iterable[Global___FuzzySearchLanguageSettingsProto.MatchType.ValueType] | None = ...,
+        min_term_length: _builtins.int = ...,
+        max_name_suggestions: _builtins.int = ...,
+        max_did_you_mean_suggestions: _builtins.int = ...,
+        typo_allowances: _abc.Iterable[Global___FuzzySearchLanguageSettingsProto.TypoAllowanceProto] | None = ...,
+        min_scramble_length: _builtins.int = ...,
+        ignore_accents: _builtins.bool = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ignore_accents", b"ignore_accents", "language", b"language", "match_type_ranking", b"match_type_ranking", "max_did_you_mean_suggestions", b"max_did_you_mean_suggestions", "max_name_suggestions", b"max_name_suggestions", "min_scramble_length", b"min_scramble_length", "min_term_length", b"min_term_length", "typo_allowances", b"typo_allowances"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___FuzzySearchLanguageSettingsProto: _TypeAlias = FuzzySearchLanguageSettingsProto  # noqa: Y015
 
 @_typing.final
 class GMaxDetails(_message.Message):
@@ -66213,6 +67145,9 @@ class GameMasterClientTemplateProto(_message.Message):
     LOCATION_CARD_FEATURE_SETTINGS_FIELD_NUMBER: _builtins.int
     GYM_TOPPER_DISTANCE_SETTINGS_FIELD_NUMBER: _builtins.int
     TEMP_EVO_CATEGORY_SETTINGS_FIELD_NUMBER: _builtins.int
+    WORLDWIDE_MEDAL_SETTINGS_FIELD_NUMBER: _builtins.int
+    WORLDWIDE_DEBUG_MOVE_SETTINGS_FIELD_NUMBER: _builtins.int
+    MAP_EFFECT_OVERRIDE_SETTINGS_FIELD_NUMBER: _builtins.int
     template_id: _builtins.str
     @_builtins.property
     def pokemon(self) -> Global___PokemonSettingsProto: ...
@@ -66707,7 +67642,13 @@ class GameMasterClientTemplateProto(_message.Message):
     @_builtins.property
     def gym_topper_distance_settings(self) -> Global___GymTopperDistanceSettingsProto: ...
     @_builtins.property
-    def temp_evo_category_settings(self) -> Global___TempEvoCategorySettingsProto:
+    def temp_evo_category_settings(self) -> Global___TempEvoCategorySettingsProto: ...
+    @_builtins.property
+    def worldwide_medal_settings(self) -> Global___WorldwideMedalSettingsProto: ...
+    @_builtins.property
+    def worldwide_debug_move_settings(self) -> Global___WorldwideDebugMoveSettingsProto: ...
+    @_builtins.property
+    def map_effect_override_settings(self) -> Global___MapEffectOverrideSettingsProto:
         """EcosystemNaturalArtSettingsProto ecosystem_natural_art_settings = xxx;"""
 
     def __init__(
@@ -66961,12 +67902,15 @@ class GameMasterClientTemplateProto(_message.Message):
         location_card_feature_settings: Global___LocationCardFeatureSettingsProto | None = ...,
         gym_topper_distance_settings: Global___GymTopperDistanceSettingsProto | None = ...,
         temp_evo_category_settings: Global___TempEvoCategorySettingsProto | None = ...,
+        worldwide_medal_settings: Global___WorldwideMedalSettingsProto | None = ...,
+        worldwide_debug_move_settings: Global___WorldwideDebugMoveSettingsProto | None = ...,
+        map_effect_override_settings: Global___MapEffectOverrideSettingsProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["Data", b"Data", "accessibility_settings", b"accessibility_settings", "additive_scene_settings", b"additive_scene_settings", "address_book_import_settings", b"address_book_import_settings", "addressable_pokemon_settings", b"addressable_pokemon_settings", "advanced_settings", b"advanced_settings", "anti_leak_settings", b"anti_leak_settings", "ar_backend_settings", b"ar_backend_settings", "ar_photo_feature_flags", b"ar_photo_feature_flags", "ar_telemetry_settings", b"ar_telemetry_settings", "asset_refresh_proto", b"asset_refresh_proto", "avatar_customization", b"avatar_customization", "avatar_feature_flags", b"avatar_feature_flags", "avatar_group_settings", b"avatar_group_settings", "avatar_item_display", b"avatar_item_display", "avatar_store_footer_flags", b"avatar_store_footer_flags", "avatar_store_subcategory_filtering_flags", b"avatar_store_subcategory_filtering_flags", "background_mode_settings", b"background_mode_settings", "badge", b"badge", "battle_animation_settings", b"battle_animation_settings", "battle_hub_badge_settings", b"battle_hub_badge_settings", "battle_hub_order_settings", b"battle_hub_order_settings", "battle_input_buffer_settings", b"battle_input_buffer_settings", "battle_party_settings", b"battle_party_settings", "battle_settings", b"battle_settings", "battle_visual_settings", b"battle_visual_settings", "beluga_pokemon_whitelist", b"beluga_pokemon_whitelist", "best_friends_plus_settings", b"best_friends_plus_settings", "bread_battle_client_settings", b"bread_battle_client_settings", "bread_feature_flags", b"bread_feature_flags", "bread_lobby_counter_settings", b"bread_lobby_counter_settings", "bread_lobby_update_settings", b"bread_lobby_update_settings", "bread_move_level_settings", b"bread_move_level_settings", "bread_move_mappings", b"bread_move_mappings", "bread_pokemon_scaling_settings", b"bread_pokemon_scaling_settings", "bread_settings", b"bread_settings", "buddy_activity_category_settings", b"buddy_activity_category_settings", "buddy_emotion_level_settings", b"buddy_emotion_level_settings", "buddy_encounter_cameo_settings", b"buddy_encounter_cameo_settings", "buddy_hunger_settings", b"buddy_hunger_settings", "buddy_interaction_settings", b"buddy_interaction_settings", "buddy_level_settings", b"buddy_level_settings", "buddy_swap_settings", b"buddy_swap_settings", "buddy_walk_settings", b"buddy_walk_settings", "bulk_healing_settings", b"bulk_healing_settings", "butterfly_collector_settings", b"butterfly_collector_settings", "campfire_settings", b"campfire_settings", "catch_radius_multiplier_settings", b"catch_radius_multiplier_settings", "client_poi_decoration_group", b"client_poi_decoration_group", "client_quest_template", b"client_quest_template", "code_gate_proto", b"code_gate_proto", "combat_competitive_season_settings", b"combat_competitive_season_settings", "combat_league", b"combat_league", "combat_league_settings", b"combat_league_settings", "combat_move", b"combat_move", "combat_npc_personality", b"combat_npc_personality", "combat_npc_trainer", b"combat_npc_trainer", "combat_ranking_proto_settings", b"combat_ranking_proto_settings", "combat_settings", b"combat_settings", "combat_stat_stage_settings", b"combat_stat_stage_settings", "combat_type", b"combat_type", "contest_settings", b"contest_settings", "conversation_settings", b"conversation_settings", "cross_game_social_settings", b"cross_game_social_settings", "daily_adventure_incense_settings", b"daily_adventure_incense_settings", "deep_linking_settings", b"deep_linking_settings", "egg_hatch_improvements_settings", b"egg_hatch_improvements_settings", "egg_list_adventure_sync_card_settings", b"egg_list_adventure_sync_card_settings", "encounter_settings", b"encounter_settings", "error_reporting_settings", b"error_reporting_settings", "event_conditional_override_settings_priority", b"event_conditional_override_settings_priority", "event_map_decoration_settings", b"event_map_decoration_settings", "event_map_decoration_system_settings", b"event_map_decoration_system_settings", "event_map_refresh_settings", b"event_map_refresh_settings", "event_pass_settings", b"event_pass_settings", "event_pass_system_settings", b"event_pass_system_settings", "event_pass_tier_settings", b"event_pass_tier_settings", "event_planner_popular_notification_settings", b"event_planner_popular_notification_settings", "evolution_chain_display_settings", b"evolution_chain_display_settings", "evolution_quest_template", b"evolution_quest_template", "external_addressable_assets_settings", b"external_addressable_assets_settings", "feature_gate", b"feature_gate", "feature_unlock_level_settings", b"feature_unlock_level_settings", "field_book_settings", b"field_book_settings", "form_settings", b"form_settings", "fort_power_up_level_settings", b"fort_power_up_level_settings", "friendship_milestone_settings", b"friendship_milestone_settings", "garbage_collection_settings", b"garbage_collection_settings", "gender_settings", b"gender_settings", "geotargeted_quest_settings", b"geotargeted_quest_settings", "gifting_settings", b"gifting_settings", "graphics_capabilities_settings", b"graphics_capabilities_settings", "guest_account_game_settings_proto", b"guest_account_game_settings_proto", "gui_search_settings", b"gui_search_settings", "gym_badge_settings", b"gym_badge_settings", "gym_topper_distance_settings", b"gym_topper_distance_settings", "haptics_settings", b"haptics_settings", "home_widget_settings", b"home_widget_settings", "iap_category_display", b"iap_category_display", "iap_item_display", b"iap_item_display", "iap_settings", b"iap_settings", "iap_store_banner", b"iap_store_banner", "ibfc_lightweight_settings", b"ibfc_lightweight_settings", "impression_tracking_settings", b"impression_tracking_settings", "in_app_survey_settings", b"in_app_survey_settings", "incident_priority_settings", b"incident_priority_settings", "incident_visibility_settings", b"incident_visibility_settings", "invasion_npc_display_settings", b"invasion_npc_display_settings", "inventory_settings", b"inventory_settings", "iris_social_settings", b"iris_social_settings", "iris_social_ux_funnel_settings", b"iris_social_ux_funnel_settings", "item", b"item", "item_currency_values", b"item_currency_values", "item_expiration_settings", b"item_expiration_settings", "item_inventory_update_settings", b"item_inventory_update_settings", "join_raid_via_friend_list_settings", b"join_raid_via_friend_list_settings", "language_bundle", b"language_bundle", "language_selector_settings", b"language_selector_settings", "language_settings", b"language_settings", "level_up_rewards", b"level_up_rewards", "limited_purchase_sku_settings", b"limited_purchase_sku_settings", "location_card_feature_settings", b"location_card_feature_settings", "location_card_settings", b"location_card_settings", "lucky_pokemon_settings", b"lucky_pokemon_settings", "main_menu_camera_button_settings", b"main_menu_camera_button_settings", "map_buddy_settings", b"map_buddy_settings", "map_coord_overlay", b"map_coord_overlay", "map_display_settings", b"map_display_settings", "map_icon_sort_order", b"map_icon_sort_order", "map_object_collision_avoidance_settings", b"map_object_collision_avoidance_settings", "map_objects_interaction_range_settings", b"map_objects_interaction_range_settings", "map_scene_feature_flags", b"map_scene_feature_flags", "mega_evo_level_settings", b"mega_evo_level_settings", "mega_evo_settings", b"mega_evo_settings", "monodepth_settings", b"monodepth_settings", "move", b"move", "move_sequence", b"move_sequence", "mp_settings", b"mp_settings", "music_settings", b"music_settings", "natural_art_day_night_feature_settings", b"natural_art_day_night_feature_settings", "nearby_pokemon_settings", b"nearby_pokemon_settings", "neutral_avatar_item_mapping", b"neutral_avatar_item_mapping", "neutral_avatar_mapping", b"neutral_avatar_mapping", "neutral_avatar_settings", b"neutral_avatar_settings", "nia_id_migration_settings", b"nia_id_migration_settings", "non_combat_move_settings", b"non_combat_move_settings", "onboarding_settings", b"onboarding_settings", "optimizations_proto", b"optimizations_proto", "party_dark_launch_settings", b"party_dark_launch_settings", "party_iap_boosts_settings", b"party_iap_boosts_settings", "party_play_general_settings", b"party_play_general_settings", "party_player_summary_settings", b"party_player_summary_settings", "party_recommendation_settings", b"party_recommendation_settings", "party_shared_quest_settings", b"party_shared_quest_settings", "photo_sets_settings_proto", b"photo_sets_settings_proto", "photo_settings", b"photo_settings", "planner_settings", b"planner_settings", "player_bonus_system_settings", b"player_bonus_system_settings", "player_flow_improvements", b"player_flow_improvements", "player_level", b"player_level", "pokeball_throw_property_settings", b"pokeball_throw_property_settings", "pokecoin_purchase_display_gmt", b"pokecoin_purchase_display_gmt", "pokedex_categories_settings", b"pokedex_categories_settings", "pokedex_size_stats_system_settings", b"pokedex_size_stats_system_settings", "pokedex_v2_settings", b"pokedex_v2_settings", "pokedexv2_feature_flags", b"pokedexv2_feature_flags", "pokemon", b"pokemon", "pokemon_extended_settings", b"pokemon_extended_settings", "pokemon_family", b"pokemon_family", "pokemon_fx_settings", b"pokemon_fx_settings", "pokemon_home_energy_costs", b"pokemon_home_energy_costs", "pokemon_home_form_reversion", b"pokemon_home_form_reversion", "pokemon_home_settings", b"pokemon_home_settings", "pokemon_info_panel_settings", b"pokemon_info_panel_settings", "pokemon_inventory_rule_settings", b"pokemon_inventory_rule_settings", "pokemon_scale_settings", b"pokemon_scale_settings", "pokemon_tag_settings", b"pokemon_tag_settings", "pokemon_upgrades", b"pokemon_upgrades", "pokestop_invasion_availability_settings", b"pokestop_invasion_availability_settings", "popup_control_settings", b"popup_control_settings", "postcard_collection_settings", b"postcard_collection_settings", "power_up_pokestops_settings", b"power_up_pokestops_settings", "primal_evo_settings", b"primal_evo_settings", "prohibited_item_settings", b"prohibited_item_settings", "project_vacation", b"project_vacation", "ptc_oauth_settings", b"ptc_oauth_settings", "pvp_next_feature_flags", b"pvp_next_feature_flags", "quest_dialogue_inbox_settings", b"quest_dialogue_inbox_settings", "quest_settings", b"quest_settings", "quick_invite_settings", b"quick_invite_settings", "raid_entry_cost_settings", b"raid_entry_cost_settings", "raid_lobby_counter_settings", b"raid_lobby_counter_settings", "raid_settings_proto", b"raid_settings_proto", "recommended_search_proto", b"recommended_search_proto", "reduced_entry_flow_settings", b"reduced_entry_flow_settings", "referral_settings", b"referral_settings", "region_prohibited_item_settings", b"region_prohibited_item_settings", "remote_trade_settings", b"remote_trade_settings", "roll_back", b"roll_back", "route_badge_settings", b"route_badge_settings", "route_creation_settings", b"route_creation_settings", "route_discovery_settings", b"route_discovery_settings", "route_pin_settings", b"route_pin_settings", "route_play_settings", b"route_play_settings", "route_stamp_category_settings", b"route_stamp_category_settings", "routes_nearby_notif_settings", b"routes_nearby_notif_settings", "routes_party_play_interop_settings", b"routes_party_play_interop_settings", "save_for_later_settings", b"save_for_later_settings", "settings_override_rule", b"settings_override_rule", "shared_fusion_settings", b"shared_fusion_settings", "shared_move_settings", b"shared_move_settings", "smart_glasses_feature_flags", b"smart_glasses_feature_flags", "soft_sfida_settings", b"soft_sfida_settings", "sourdough_move_mapping_settings", b"sourdough_move_mapping_settings", "special_egg_settings", b"special_egg_settings", "special_research_visual_refresh_settings", b"special_research_visual_refresh_settings", "sponsored_geofence_gift_settings", b"sponsored_geofence_gift_settings", "squash_settings", b"squash_settings", "stamp_collection_settings", b"stamp_collection_settings", "station_reward_settings", b"station_reward_settings", "stationed_pokemon_table_settings", b"stationed_pokemon_table_settings", "sticker_category_settings", b"sticker_category_settings", "sticker_metadata", b"sticker_metadata", "streamer_mode_settings", b"streamer_mode_settings", "style_shop_settings", b"style_shop_settings", "supply_balloon_gift_settings", b"supply_balloon_gift_settings", "tappable_settings", b"tappable_settings", "temp_evo_category_settings", b"temp_evo_category_settings", "temporary_evolution_settings", b"temporary_evolution_settings", "ticket_gifting_settings", b"ticket_gifting_settings", "time_boxed_spawn_events_settings", b"time_boxed_spawn_events_settings", "today_view_settings", b"today_view_settings", "tutorial_settings", b"tutorial_settings", "two_for_one_flags", b"two_for_one_flags", "type_effective", b"type_effective", "username_suggestion_settings", b"username_suggestion_settings", "verbose_log_combat_settings", b"verbose_log_combat_settings", "verbose_log_raid_settings", b"verbose_log_raid_settings", "vista_general_settings", b"vista_general_settings", "vnext_battle_config", b"vnext_battle_config", "vps_event_settings", b"vps_event_settings", "vs_seeker_client_settings", b"vs_seeker_client_settings", "vs_seeker_loot_proto", b"vs_seeker_loot_proto", "vs_seeker_pokemon_rewards", b"vs_seeker_pokemon_rewards", "vs_seeker_schedule_settings", b"vs_seeker_schedule_settings", "weather_affinities", b"weather_affinities", "weather_bonus_settings", b"weather_bonus_settings", "welcome_back_rewards_settings", b"welcome_back_rewards_settings"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["Data", b"Data", "accessibility_settings", b"accessibility_settings", "additive_scene_settings", b"additive_scene_settings", "address_book_import_settings", b"address_book_import_settings", "addressable_pokemon_settings", b"addressable_pokemon_settings", "advanced_settings", b"advanced_settings", "anti_leak_settings", b"anti_leak_settings", "ar_backend_settings", b"ar_backend_settings", "ar_photo_feature_flags", b"ar_photo_feature_flags", "ar_telemetry_settings", b"ar_telemetry_settings", "asset_refresh_proto", b"asset_refresh_proto", "avatar_customization", b"avatar_customization", "avatar_feature_flags", b"avatar_feature_flags", "avatar_group_settings", b"avatar_group_settings", "avatar_item_display", b"avatar_item_display", "avatar_store_footer_flags", b"avatar_store_footer_flags", "avatar_store_subcategory_filtering_flags", b"avatar_store_subcategory_filtering_flags", "background_mode_settings", b"background_mode_settings", "badge", b"badge", "battle_animation_settings", b"battle_animation_settings", "battle_hub_badge_settings", b"battle_hub_badge_settings", "battle_hub_order_settings", b"battle_hub_order_settings", "battle_input_buffer_settings", b"battle_input_buffer_settings", "battle_party_settings", b"battle_party_settings", "battle_settings", b"battle_settings", "battle_visual_settings", b"battle_visual_settings", "beluga_pokemon_whitelist", b"beluga_pokemon_whitelist", "best_friends_plus_settings", b"best_friends_plus_settings", "bread_battle_client_settings", b"bread_battle_client_settings", "bread_feature_flags", b"bread_feature_flags", "bread_lobby_counter_settings", b"bread_lobby_counter_settings", "bread_lobby_update_settings", b"bread_lobby_update_settings", "bread_move_level_settings", b"bread_move_level_settings", "bread_move_mappings", b"bread_move_mappings", "bread_pokemon_scaling_settings", b"bread_pokemon_scaling_settings", "bread_settings", b"bread_settings", "buddy_activity_category_settings", b"buddy_activity_category_settings", "buddy_emotion_level_settings", b"buddy_emotion_level_settings", "buddy_encounter_cameo_settings", b"buddy_encounter_cameo_settings", "buddy_hunger_settings", b"buddy_hunger_settings", "buddy_interaction_settings", b"buddy_interaction_settings", "buddy_level_settings", b"buddy_level_settings", "buddy_swap_settings", b"buddy_swap_settings", "buddy_walk_settings", b"buddy_walk_settings", "bulk_healing_settings", b"bulk_healing_settings", "butterfly_collector_settings", b"butterfly_collector_settings", "campfire_settings", b"campfire_settings", "catch_radius_multiplier_settings", b"catch_radius_multiplier_settings", "client_poi_decoration_group", b"client_poi_decoration_group", "client_quest_template", b"client_quest_template", "code_gate_proto", b"code_gate_proto", "combat_competitive_season_settings", b"combat_competitive_season_settings", "combat_league", b"combat_league", "combat_league_settings", b"combat_league_settings", "combat_move", b"combat_move", "combat_npc_personality", b"combat_npc_personality", "combat_npc_trainer", b"combat_npc_trainer", "combat_ranking_proto_settings", b"combat_ranking_proto_settings", "combat_settings", b"combat_settings", "combat_stat_stage_settings", b"combat_stat_stage_settings", "combat_type", b"combat_type", "contest_settings", b"contest_settings", "conversation_settings", b"conversation_settings", "cross_game_social_settings", b"cross_game_social_settings", "daily_adventure_incense_settings", b"daily_adventure_incense_settings", "deep_linking_settings", b"deep_linking_settings", "egg_hatch_improvements_settings", b"egg_hatch_improvements_settings", "egg_list_adventure_sync_card_settings", b"egg_list_adventure_sync_card_settings", "encounter_settings", b"encounter_settings", "error_reporting_settings", b"error_reporting_settings", "event_conditional_override_settings_priority", b"event_conditional_override_settings_priority", "event_map_decoration_settings", b"event_map_decoration_settings", "event_map_decoration_system_settings", b"event_map_decoration_system_settings", "event_map_refresh_settings", b"event_map_refresh_settings", "event_pass_settings", b"event_pass_settings", "event_pass_system_settings", b"event_pass_system_settings", "event_pass_tier_settings", b"event_pass_tier_settings", "event_planner_popular_notification_settings", b"event_planner_popular_notification_settings", "evolution_chain_display_settings", b"evolution_chain_display_settings", "evolution_quest_template", b"evolution_quest_template", "external_addressable_assets_settings", b"external_addressable_assets_settings", "feature_gate", b"feature_gate", "feature_unlock_level_settings", b"feature_unlock_level_settings", "field_book_settings", b"field_book_settings", "form_settings", b"form_settings", "fort_power_up_level_settings", b"fort_power_up_level_settings", "friendship_milestone_settings", b"friendship_milestone_settings", "garbage_collection_settings", b"garbage_collection_settings", "gender_settings", b"gender_settings", "geotargeted_quest_settings", b"geotargeted_quest_settings", "gifting_settings", b"gifting_settings", "graphics_capabilities_settings", b"graphics_capabilities_settings", "guest_account_game_settings_proto", b"guest_account_game_settings_proto", "gui_search_settings", b"gui_search_settings", "gym_badge_settings", b"gym_badge_settings", "gym_topper_distance_settings", b"gym_topper_distance_settings", "haptics_settings", b"haptics_settings", "home_widget_settings", b"home_widget_settings", "iap_category_display", b"iap_category_display", "iap_item_display", b"iap_item_display", "iap_settings", b"iap_settings", "iap_store_banner", b"iap_store_banner", "ibfc_lightweight_settings", b"ibfc_lightweight_settings", "impression_tracking_settings", b"impression_tracking_settings", "in_app_survey_settings", b"in_app_survey_settings", "incident_priority_settings", b"incident_priority_settings", "incident_visibility_settings", b"incident_visibility_settings", "invasion_npc_display_settings", b"invasion_npc_display_settings", "inventory_settings", b"inventory_settings", "iris_social_settings", b"iris_social_settings", "iris_social_ux_funnel_settings", b"iris_social_ux_funnel_settings", "item", b"item", "item_currency_values", b"item_currency_values", "item_expiration_settings", b"item_expiration_settings", "item_inventory_update_settings", b"item_inventory_update_settings", "join_raid_via_friend_list_settings", b"join_raid_via_friend_list_settings", "language_bundle", b"language_bundle", "language_selector_settings", b"language_selector_settings", "language_settings", b"language_settings", "level_up_rewards", b"level_up_rewards", "limited_purchase_sku_settings", b"limited_purchase_sku_settings", "location_card_feature_settings", b"location_card_feature_settings", "location_card_settings", b"location_card_settings", "lucky_pokemon_settings", b"lucky_pokemon_settings", "main_menu_camera_button_settings", b"main_menu_camera_button_settings", "map_buddy_settings", b"map_buddy_settings", "map_coord_overlay", b"map_coord_overlay", "map_display_settings", b"map_display_settings", "map_effect_override_settings", b"map_effect_override_settings", "map_icon_sort_order", b"map_icon_sort_order", "map_object_collision_avoidance_settings", b"map_object_collision_avoidance_settings", "map_objects_interaction_range_settings", b"map_objects_interaction_range_settings", "map_scene_feature_flags", b"map_scene_feature_flags", "mega_evo_level_settings", b"mega_evo_level_settings", "mega_evo_settings", b"mega_evo_settings", "monodepth_settings", b"monodepth_settings", "move", b"move", "move_sequence", b"move_sequence", "mp_settings", b"mp_settings", "music_settings", b"music_settings", "natural_art_day_night_feature_settings", b"natural_art_day_night_feature_settings", "nearby_pokemon_settings", b"nearby_pokemon_settings", "neutral_avatar_item_mapping", b"neutral_avatar_item_mapping", "neutral_avatar_mapping", b"neutral_avatar_mapping", "neutral_avatar_settings", b"neutral_avatar_settings", "nia_id_migration_settings", b"nia_id_migration_settings", "non_combat_move_settings", b"non_combat_move_settings", "onboarding_settings", b"onboarding_settings", "optimizations_proto", b"optimizations_proto", "party_dark_launch_settings", b"party_dark_launch_settings", "party_iap_boosts_settings", b"party_iap_boosts_settings", "party_play_general_settings", b"party_play_general_settings", "party_player_summary_settings", b"party_player_summary_settings", "party_recommendation_settings", b"party_recommendation_settings", "party_shared_quest_settings", b"party_shared_quest_settings", "photo_sets_settings_proto", b"photo_sets_settings_proto", "photo_settings", b"photo_settings", "planner_settings", b"planner_settings", "player_bonus_system_settings", b"player_bonus_system_settings", "player_flow_improvements", b"player_flow_improvements", "player_level", b"player_level", "pokeball_throw_property_settings", b"pokeball_throw_property_settings", "pokecoin_purchase_display_gmt", b"pokecoin_purchase_display_gmt", "pokedex_categories_settings", b"pokedex_categories_settings", "pokedex_size_stats_system_settings", b"pokedex_size_stats_system_settings", "pokedex_v2_settings", b"pokedex_v2_settings", "pokedexv2_feature_flags", b"pokedexv2_feature_flags", "pokemon", b"pokemon", "pokemon_extended_settings", b"pokemon_extended_settings", "pokemon_family", b"pokemon_family", "pokemon_fx_settings", b"pokemon_fx_settings", "pokemon_home_energy_costs", b"pokemon_home_energy_costs", "pokemon_home_form_reversion", b"pokemon_home_form_reversion", "pokemon_home_settings", b"pokemon_home_settings", "pokemon_info_panel_settings", b"pokemon_info_panel_settings", "pokemon_inventory_rule_settings", b"pokemon_inventory_rule_settings", "pokemon_scale_settings", b"pokemon_scale_settings", "pokemon_tag_settings", b"pokemon_tag_settings", "pokemon_upgrades", b"pokemon_upgrades", "pokestop_invasion_availability_settings", b"pokestop_invasion_availability_settings", "popup_control_settings", b"popup_control_settings", "postcard_collection_settings", b"postcard_collection_settings", "power_up_pokestops_settings", b"power_up_pokestops_settings", "primal_evo_settings", b"primal_evo_settings", "prohibited_item_settings", b"prohibited_item_settings", "project_vacation", b"project_vacation", "ptc_oauth_settings", b"ptc_oauth_settings", "pvp_next_feature_flags", b"pvp_next_feature_flags", "quest_dialogue_inbox_settings", b"quest_dialogue_inbox_settings", "quest_settings", b"quest_settings", "quick_invite_settings", b"quick_invite_settings", "raid_entry_cost_settings", b"raid_entry_cost_settings", "raid_lobby_counter_settings", b"raid_lobby_counter_settings", "raid_settings_proto", b"raid_settings_proto", "recommended_search_proto", b"recommended_search_proto", "reduced_entry_flow_settings", b"reduced_entry_flow_settings", "referral_settings", b"referral_settings", "region_prohibited_item_settings", b"region_prohibited_item_settings", "remote_trade_settings", b"remote_trade_settings", "roll_back", b"roll_back", "route_badge_settings", b"route_badge_settings", "route_creation_settings", b"route_creation_settings", "route_discovery_settings", b"route_discovery_settings", "route_pin_settings", b"route_pin_settings", "route_play_settings", b"route_play_settings", "route_stamp_category_settings", b"route_stamp_category_settings", "routes_nearby_notif_settings", b"routes_nearby_notif_settings", "routes_party_play_interop_settings", b"routes_party_play_interop_settings", "save_for_later_settings", b"save_for_later_settings", "settings_override_rule", b"settings_override_rule", "shared_fusion_settings", b"shared_fusion_settings", "shared_move_settings", b"shared_move_settings", "smart_glasses_feature_flags", b"smart_glasses_feature_flags", "soft_sfida_settings", b"soft_sfida_settings", "sourdough_move_mapping_settings", b"sourdough_move_mapping_settings", "special_egg_settings", b"special_egg_settings", "special_research_visual_refresh_settings", b"special_research_visual_refresh_settings", "sponsored_geofence_gift_settings", b"sponsored_geofence_gift_settings", "squash_settings", b"squash_settings", "stamp_collection_settings", b"stamp_collection_settings", "station_reward_settings", b"station_reward_settings", "stationed_pokemon_table_settings", b"stationed_pokemon_table_settings", "sticker_category_settings", b"sticker_category_settings", "sticker_metadata", b"sticker_metadata", "streamer_mode_settings", b"streamer_mode_settings", "style_shop_settings", b"style_shop_settings", "supply_balloon_gift_settings", b"supply_balloon_gift_settings", "tappable_settings", b"tappable_settings", "temp_evo_category_settings", b"temp_evo_category_settings", "temporary_evolution_settings", b"temporary_evolution_settings", "ticket_gifting_settings", b"ticket_gifting_settings", "time_boxed_spawn_events_settings", b"time_boxed_spawn_events_settings", "today_view_settings", b"today_view_settings", "tutorial_settings", b"tutorial_settings", "two_for_one_flags", b"two_for_one_flags", "type_effective", b"type_effective", "username_suggestion_settings", b"username_suggestion_settings", "verbose_log_combat_settings", b"verbose_log_combat_settings", "verbose_log_raid_settings", b"verbose_log_raid_settings", "vista_general_settings", b"vista_general_settings", "vnext_battle_config", b"vnext_battle_config", "vps_event_settings", b"vps_event_settings", "vs_seeker_client_settings", b"vs_seeker_client_settings", "vs_seeker_loot_proto", b"vs_seeker_loot_proto", "vs_seeker_pokemon_rewards", b"vs_seeker_pokemon_rewards", "vs_seeker_schedule_settings", b"vs_seeker_schedule_settings", "weather_affinities", b"weather_affinities", "weather_bonus_settings", b"weather_bonus_settings", "welcome_back_rewards_settings", b"welcome_back_rewards_settings", "worldwide_debug_move_settings", b"worldwide_debug_move_settings", "worldwide_medal_settings", b"worldwide_medal_settings"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["Data", b"Data", "accessibility_settings", b"accessibility_settings", "additive_scene_settings", b"additive_scene_settings", "address_book_import_settings", b"address_book_import_settings", "addressable_pokemon_settings", b"addressable_pokemon_settings", "advanced_settings", b"advanced_settings", "anti_leak_settings", b"anti_leak_settings", "ar_backend_settings", b"ar_backend_settings", "ar_photo_feature_flags", b"ar_photo_feature_flags", "ar_telemetry_settings", b"ar_telemetry_settings", "asset_refresh_proto", b"asset_refresh_proto", "avatar_customization", b"avatar_customization", "avatar_feature_flags", b"avatar_feature_flags", "avatar_group_settings", b"avatar_group_settings", "avatar_item_display", b"avatar_item_display", "avatar_store_footer_flags", b"avatar_store_footer_flags", "avatar_store_subcategory_filtering_flags", b"avatar_store_subcategory_filtering_flags", "background_mode_settings", b"background_mode_settings", "badge", b"badge", "battle_animation_settings", b"battle_animation_settings", "battle_hub_badge_settings", b"battle_hub_badge_settings", "battle_hub_order_settings", b"battle_hub_order_settings", "battle_input_buffer_settings", b"battle_input_buffer_settings", "battle_party_settings", b"battle_party_settings", "battle_settings", b"battle_settings", "battle_visual_settings", b"battle_visual_settings", "beluga_pokemon_whitelist", b"beluga_pokemon_whitelist", "best_friends_plus_settings", b"best_friends_plus_settings", "bread_battle_client_settings", b"bread_battle_client_settings", "bread_feature_flags", b"bread_feature_flags", "bread_lobby_counter_settings", b"bread_lobby_counter_settings", "bread_lobby_update_settings", b"bread_lobby_update_settings", "bread_move_level_settings", b"bread_move_level_settings", "bread_move_mappings", b"bread_move_mappings", "bread_pokemon_scaling_settings", b"bread_pokemon_scaling_settings", "bread_settings", b"bread_settings", "buddy_activity_category_settings", b"buddy_activity_category_settings", "buddy_emotion_level_settings", b"buddy_emotion_level_settings", "buddy_encounter_cameo_settings", b"buddy_encounter_cameo_settings", "buddy_hunger_settings", b"buddy_hunger_settings", "buddy_interaction_settings", b"buddy_interaction_settings", "buddy_level_settings", b"buddy_level_settings", "buddy_swap_settings", b"buddy_swap_settings", "buddy_walk_settings", b"buddy_walk_settings", "bulk_healing_settings", b"bulk_healing_settings", "butterfly_collector_settings", b"butterfly_collector_settings", "campfire_settings", b"campfire_settings", "catch_radius_multiplier_settings", b"catch_radius_multiplier_settings", "client_poi_decoration_group", b"client_poi_decoration_group", "client_quest_template", b"client_quest_template", "code_gate_proto", b"code_gate_proto", "combat_competitive_season_settings", b"combat_competitive_season_settings", "combat_league", b"combat_league", "combat_league_settings", b"combat_league_settings", "combat_move", b"combat_move", "combat_npc_personality", b"combat_npc_personality", "combat_npc_trainer", b"combat_npc_trainer", "combat_ranking_proto_settings", b"combat_ranking_proto_settings", "combat_settings", b"combat_settings", "combat_stat_stage_settings", b"combat_stat_stage_settings", "combat_type", b"combat_type", "contest_settings", b"contest_settings", "conversation_settings", b"conversation_settings", "cross_game_social_settings", b"cross_game_social_settings", "daily_adventure_incense_settings", b"daily_adventure_incense_settings", "deep_linking_settings", b"deep_linking_settings", "egg_hatch_improvements_settings", b"egg_hatch_improvements_settings", "egg_list_adventure_sync_card_settings", b"egg_list_adventure_sync_card_settings", "encounter_settings", b"encounter_settings", "error_reporting_settings", b"error_reporting_settings", "event_conditional_override_settings_priority", b"event_conditional_override_settings_priority", "event_map_decoration_settings", b"event_map_decoration_settings", "event_map_decoration_system_settings", b"event_map_decoration_system_settings", "event_map_refresh_settings", b"event_map_refresh_settings", "event_pass_settings", b"event_pass_settings", "event_pass_system_settings", b"event_pass_system_settings", "event_pass_tier_settings", b"event_pass_tier_settings", "event_planner_popular_notification_settings", b"event_planner_popular_notification_settings", "evolution_chain_display_settings", b"evolution_chain_display_settings", "evolution_quest_template", b"evolution_quest_template", "external_addressable_assets_settings", b"external_addressable_assets_settings", "feature_gate", b"feature_gate", "feature_unlock_level_settings", b"feature_unlock_level_settings", "field_book_settings", b"field_book_settings", "form_settings", b"form_settings", "fort_power_up_level_settings", b"fort_power_up_level_settings", "friendship_milestone_settings", b"friendship_milestone_settings", "garbage_collection_settings", b"garbage_collection_settings", "gender_settings", b"gender_settings", "geotargeted_quest_settings", b"geotargeted_quest_settings", "gifting_settings", b"gifting_settings", "graphics_capabilities_settings", b"graphics_capabilities_settings", "guest_account_game_settings_proto", b"guest_account_game_settings_proto", "gui_search_settings", b"gui_search_settings", "gym_badge_settings", b"gym_badge_settings", "gym_topper_distance_settings", b"gym_topper_distance_settings", "haptics_settings", b"haptics_settings", "home_widget_settings", b"home_widget_settings", "iap_category_display", b"iap_category_display", "iap_item_display", b"iap_item_display", "iap_settings", b"iap_settings", "iap_store_banner", b"iap_store_banner", "ibfc_lightweight_settings", b"ibfc_lightweight_settings", "impression_tracking_settings", b"impression_tracking_settings", "in_app_survey_settings", b"in_app_survey_settings", "incident_priority_settings", b"incident_priority_settings", "incident_visibility_settings", b"incident_visibility_settings", "invasion_npc_display_settings", b"invasion_npc_display_settings", "inventory_settings", b"inventory_settings", "iris_social_settings", b"iris_social_settings", "iris_social_ux_funnel_settings", b"iris_social_ux_funnel_settings", "item", b"item", "item_currency_values", b"item_currency_values", "item_expiration_settings", b"item_expiration_settings", "item_inventory_update_settings", b"item_inventory_update_settings", "join_raid_via_friend_list_settings", b"join_raid_via_friend_list_settings", "language_bundle", b"language_bundle", "language_selector_settings", b"language_selector_settings", "language_settings", b"language_settings", "level_up_rewards", b"level_up_rewards", "limited_purchase_sku_settings", b"limited_purchase_sku_settings", "location_card_feature_settings", b"location_card_feature_settings", "location_card_settings", b"location_card_settings", "lucky_pokemon_settings", b"lucky_pokemon_settings", "main_menu_camera_button_settings", b"main_menu_camera_button_settings", "map_buddy_settings", b"map_buddy_settings", "map_coord_overlay", b"map_coord_overlay", "map_display_settings", b"map_display_settings", "map_icon_sort_order", b"map_icon_sort_order", "map_object_collision_avoidance_settings", b"map_object_collision_avoidance_settings", "map_objects_interaction_range_settings", b"map_objects_interaction_range_settings", "map_scene_feature_flags", b"map_scene_feature_flags", "mega_evo_level_settings", b"mega_evo_level_settings", "mega_evo_settings", b"mega_evo_settings", "monodepth_settings", b"monodepth_settings", "move", b"move", "move_sequence", b"move_sequence", "mp_settings", b"mp_settings", "music_settings", b"music_settings", "natural_art_day_night_feature_settings", b"natural_art_day_night_feature_settings", "nearby_pokemon_settings", b"nearby_pokemon_settings", "neutral_avatar_item_mapping", b"neutral_avatar_item_mapping", "neutral_avatar_mapping", b"neutral_avatar_mapping", "neutral_avatar_settings", b"neutral_avatar_settings", "nia_id_migration_settings", b"nia_id_migration_settings", "non_combat_move_settings", b"non_combat_move_settings", "onboarding_settings", b"onboarding_settings", "optimizations_proto", b"optimizations_proto", "party_dark_launch_settings", b"party_dark_launch_settings", "party_iap_boosts_settings", b"party_iap_boosts_settings", "party_play_general_settings", b"party_play_general_settings", "party_player_summary_settings", b"party_player_summary_settings", "party_recommendation_settings", b"party_recommendation_settings", "party_shared_quest_settings", b"party_shared_quest_settings", "photo_sets_settings_proto", b"photo_sets_settings_proto", "photo_settings", b"photo_settings", "planner_settings", b"planner_settings", "player_bonus_system_settings", b"player_bonus_system_settings", "player_flow_improvements", b"player_flow_improvements", "player_level", b"player_level", "pokeball_throw_property_settings", b"pokeball_throw_property_settings", "pokecoin_purchase_display_gmt", b"pokecoin_purchase_display_gmt", "pokedex_categories_settings", b"pokedex_categories_settings", "pokedex_size_stats_system_settings", b"pokedex_size_stats_system_settings", "pokedex_v2_settings", b"pokedex_v2_settings", "pokedexv2_feature_flags", b"pokedexv2_feature_flags", "pokemon", b"pokemon", "pokemon_extended_settings", b"pokemon_extended_settings", "pokemon_family", b"pokemon_family", "pokemon_fx_settings", b"pokemon_fx_settings", "pokemon_home_energy_costs", b"pokemon_home_energy_costs", "pokemon_home_form_reversion", b"pokemon_home_form_reversion", "pokemon_home_settings", b"pokemon_home_settings", "pokemon_info_panel_settings", b"pokemon_info_panel_settings", "pokemon_inventory_rule_settings", b"pokemon_inventory_rule_settings", "pokemon_scale_settings", b"pokemon_scale_settings", "pokemon_tag_settings", b"pokemon_tag_settings", "pokemon_upgrades", b"pokemon_upgrades", "pokestop_invasion_availability_settings", b"pokestop_invasion_availability_settings", "popup_control_settings", b"popup_control_settings", "postcard_collection_settings", b"postcard_collection_settings", "power_up_pokestops_settings", b"power_up_pokestops_settings", "primal_evo_settings", b"primal_evo_settings", "prohibited_item_settings", b"prohibited_item_settings", "project_vacation", b"project_vacation", "ptc_oauth_settings", b"ptc_oauth_settings", "pvp_next_feature_flags", b"pvp_next_feature_flags", "quest_dialogue_inbox_settings", b"quest_dialogue_inbox_settings", "quest_settings", b"quest_settings", "quick_invite_settings", b"quick_invite_settings", "raid_entry_cost_settings", b"raid_entry_cost_settings", "raid_lobby_counter_settings", b"raid_lobby_counter_settings", "raid_settings_proto", b"raid_settings_proto", "recommended_search_proto", b"recommended_search_proto", "reduced_entry_flow_settings", b"reduced_entry_flow_settings", "referral_settings", b"referral_settings", "region_prohibited_item_settings", b"region_prohibited_item_settings", "remote_trade_settings", b"remote_trade_settings", "roll_back", b"roll_back", "route_badge_settings", b"route_badge_settings", "route_creation_settings", b"route_creation_settings", "route_discovery_settings", b"route_discovery_settings", "route_pin_settings", b"route_pin_settings", "route_play_settings", b"route_play_settings", "route_stamp_category_settings", b"route_stamp_category_settings", "routes_nearby_notif_settings", b"routes_nearby_notif_settings", "routes_party_play_interop_settings", b"routes_party_play_interop_settings", "save_for_later_settings", b"save_for_later_settings", "settings_override_rule", b"settings_override_rule", "shared_fusion_settings", b"shared_fusion_settings", "shared_move_settings", b"shared_move_settings", "smart_glasses_feature_flags", b"smart_glasses_feature_flags", "soft_sfida_settings", b"soft_sfida_settings", "sourdough_move_mapping_settings", b"sourdough_move_mapping_settings", "special_egg_settings", b"special_egg_settings", "special_research_visual_refresh_settings", b"special_research_visual_refresh_settings", "sponsored_geofence_gift_settings", b"sponsored_geofence_gift_settings", "squash_settings", b"squash_settings", "stamp_collection_settings", b"stamp_collection_settings", "station_reward_settings", b"station_reward_settings", "stationed_pokemon_table_settings", b"stationed_pokemon_table_settings", "sticker_category_settings", b"sticker_category_settings", "sticker_metadata", b"sticker_metadata", "streamer_mode_settings", b"streamer_mode_settings", "style_shop_settings", b"style_shop_settings", "supply_balloon_gift_settings", b"supply_balloon_gift_settings", "tappable_settings", b"tappable_settings", "temp_evo_category_settings", b"temp_evo_category_settings", "template_id", b"template_id", "temporary_evolution_settings", b"temporary_evolution_settings", "ticket_gifting_settings", b"ticket_gifting_settings", "time_boxed_spawn_events_settings", b"time_boxed_spawn_events_settings", "today_view_settings", b"today_view_settings", "tutorial_settings", b"tutorial_settings", "two_for_one_flags", b"two_for_one_flags", "type_effective", b"type_effective", "username_suggestion_settings", b"username_suggestion_settings", "verbose_log_combat_settings", b"verbose_log_combat_settings", "verbose_log_raid_settings", b"verbose_log_raid_settings", "vista_general_settings", b"vista_general_settings", "vnext_battle_config", b"vnext_battle_config", "vps_event_settings", b"vps_event_settings", "vs_seeker_client_settings", b"vs_seeker_client_settings", "vs_seeker_loot_proto", b"vs_seeker_loot_proto", "vs_seeker_pokemon_rewards", b"vs_seeker_pokemon_rewards", "vs_seeker_schedule_settings", b"vs_seeker_schedule_settings", "weather_affinities", b"weather_affinities", "weather_bonus_settings", b"weather_bonus_settings", "welcome_back_rewards_settings", b"welcome_back_rewards_settings"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["Data", b"Data", "accessibility_settings", b"accessibility_settings", "additive_scene_settings", b"additive_scene_settings", "address_book_import_settings", b"address_book_import_settings", "addressable_pokemon_settings", b"addressable_pokemon_settings", "advanced_settings", b"advanced_settings", "anti_leak_settings", b"anti_leak_settings", "ar_backend_settings", b"ar_backend_settings", "ar_photo_feature_flags", b"ar_photo_feature_flags", "ar_telemetry_settings", b"ar_telemetry_settings", "asset_refresh_proto", b"asset_refresh_proto", "avatar_customization", b"avatar_customization", "avatar_feature_flags", b"avatar_feature_flags", "avatar_group_settings", b"avatar_group_settings", "avatar_item_display", b"avatar_item_display", "avatar_store_footer_flags", b"avatar_store_footer_flags", "avatar_store_subcategory_filtering_flags", b"avatar_store_subcategory_filtering_flags", "background_mode_settings", b"background_mode_settings", "badge", b"badge", "battle_animation_settings", b"battle_animation_settings", "battle_hub_badge_settings", b"battle_hub_badge_settings", "battle_hub_order_settings", b"battle_hub_order_settings", "battle_input_buffer_settings", b"battle_input_buffer_settings", "battle_party_settings", b"battle_party_settings", "battle_settings", b"battle_settings", "battle_visual_settings", b"battle_visual_settings", "beluga_pokemon_whitelist", b"beluga_pokemon_whitelist", "best_friends_plus_settings", b"best_friends_plus_settings", "bread_battle_client_settings", b"bread_battle_client_settings", "bread_feature_flags", b"bread_feature_flags", "bread_lobby_counter_settings", b"bread_lobby_counter_settings", "bread_lobby_update_settings", b"bread_lobby_update_settings", "bread_move_level_settings", b"bread_move_level_settings", "bread_move_mappings", b"bread_move_mappings", "bread_pokemon_scaling_settings", b"bread_pokemon_scaling_settings", "bread_settings", b"bread_settings", "buddy_activity_category_settings", b"buddy_activity_category_settings", "buddy_emotion_level_settings", b"buddy_emotion_level_settings", "buddy_encounter_cameo_settings", b"buddy_encounter_cameo_settings", "buddy_hunger_settings", b"buddy_hunger_settings", "buddy_interaction_settings", b"buddy_interaction_settings", "buddy_level_settings", b"buddy_level_settings", "buddy_swap_settings", b"buddy_swap_settings", "buddy_walk_settings", b"buddy_walk_settings", "bulk_healing_settings", b"bulk_healing_settings", "butterfly_collector_settings", b"butterfly_collector_settings", "campfire_settings", b"campfire_settings", "catch_radius_multiplier_settings", b"catch_radius_multiplier_settings", "client_poi_decoration_group", b"client_poi_decoration_group", "client_quest_template", b"client_quest_template", "code_gate_proto", b"code_gate_proto", "combat_competitive_season_settings", b"combat_competitive_season_settings", "combat_league", b"combat_league", "combat_league_settings", b"combat_league_settings", "combat_move", b"combat_move", "combat_npc_personality", b"combat_npc_personality", "combat_npc_trainer", b"combat_npc_trainer", "combat_ranking_proto_settings", b"combat_ranking_proto_settings", "combat_settings", b"combat_settings", "combat_stat_stage_settings", b"combat_stat_stage_settings", "combat_type", b"combat_type", "contest_settings", b"contest_settings", "conversation_settings", b"conversation_settings", "cross_game_social_settings", b"cross_game_social_settings", "daily_adventure_incense_settings", b"daily_adventure_incense_settings", "deep_linking_settings", b"deep_linking_settings", "egg_hatch_improvements_settings", b"egg_hatch_improvements_settings", "egg_list_adventure_sync_card_settings", b"egg_list_adventure_sync_card_settings", "encounter_settings", b"encounter_settings", "error_reporting_settings", b"error_reporting_settings", "event_conditional_override_settings_priority", b"event_conditional_override_settings_priority", "event_map_decoration_settings", b"event_map_decoration_settings", "event_map_decoration_system_settings", b"event_map_decoration_system_settings", "event_map_refresh_settings", b"event_map_refresh_settings", "event_pass_settings", b"event_pass_settings", "event_pass_system_settings", b"event_pass_system_settings", "event_pass_tier_settings", b"event_pass_tier_settings", "event_planner_popular_notification_settings", b"event_planner_popular_notification_settings", "evolution_chain_display_settings", b"evolution_chain_display_settings", "evolution_quest_template", b"evolution_quest_template", "external_addressable_assets_settings", b"external_addressable_assets_settings", "feature_gate", b"feature_gate", "feature_unlock_level_settings", b"feature_unlock_level_settings", "field_book_settings", b"field_book_settings", "form_settings", b"form_settings", "fort_power_up_level_settings", b"fort_power_up_level_settings", "friendship_milestone_settings", b"friendship_milestone_settings", "garbage_collection_settings", b"garbage_collection_settings", "gender_settings", b"gender_settings", "geotargeted_quest_settings", b"geotargeted_quest_settings", "gifting_settings", b"gifting_settings", "graphics_capabilities_settings", b"graphics_capabilities_settings", "guest_account_game_settings_proto", b"guest_account_game_settings_proto", "gui_search_settings", b"gui_search_settings", "gym_badge_settings", b"gym_badge_settings", "gym_topper_distance_settings", b"gym_topper_distance_settings", "haptics_settings", b"haptics_settings", "home_widget_settings", b"home_widget_settings", "iap_category_display", b"iap_category_display", "iap_item_display", b"iap_item_display", "iap_settings", b"iap_settings", "iap_store_banner", b"iap_store_banner", "ibfc_lightweight_settings", b"ibfc_lightweight_settings", "impression_tracking_settings", b"impression_tracking_settings", "in_app_survey_settings", b"in_app_survey_settings", "incident_priority_settings", b"incident_priority_settings", "incident_visibility_settings", b"incident_visibility_settings", "invasion_npc_display_settings", b"invasion_npc_display_settings", "inventory_settings", b"inventory_settings", "iris_social_settings", b"iris_social_settings", "iris_social_ux_funnel_settings", b"iris_social_ux_funnel_settings", "item", b"item", "item_currency_values", b"item_currency_values", "item_expiration_settings", b"item_expiration_settings", "item_inventory_update_settings", b"item_inventory_update_settings", "join_raid_via_friend_list_settings", b"join_raid_via_friend_list_settings", "language_bundle", b"language_bundle", "language_selector_settings", b"language_selector_settings", "language_settings", b"language_settings", "level_up_rewards", b"level_up_rewards", "limited_purchase_sku_settings", b"limited_purchase_sku_settings", "location_card_feature_settings", b"location_card_feature_settings", "location_card_settings", b"location_card_settings", "lucky_pokemon_settings", b"lucky_pokemon_settings", "main_menu_camera_button_settings", b"main_menu_camera_button_settings", "map_buddy_settings", b"map_buddy_settings", "map_coord_overlay", b"map_coord_overlay", "map_display_settings", b"map_display_settings", "map_effect_override_settings", b"map_effect_override_settings", "map_icon_sort_order", b"map_icon_sort_order", "map_object_collision_avoidance_settings", b"map_object_collision_avoidance_settings", "map_objects_interaction_range_settings", b"map_objects_interaction_range_settings", "map_scene_feature_flags", b"map_scene_feature_flags", "mega_evo_level_settings", b"mega_evo_level_settings", "mega_evo_settings", b"mega_evo_settings", "monodepth_settings", b"monodepth_settings", "move", b"move", "move_sequence", b"move_sequence", "mp_settings", b"mp_settings", "music_settings", b"music_settings", "natural_art_day_night_feature_settings", b"natural_art_day_night_feature_settings", "nearby_pokemon_settings", b"nearby_pokemon_settings", "neutral_avatar_item_mapping", b"neutral_avatar_item_mapping", "neutral_avatar_mapping", b"neutral_avatar_mapping", "neutral_avatar_settings", b"neutral_avatar_settings", "nia_id_migration_settings", b"nia_id_migration_settings", "non_combat_move_settings", b"non_combat_move_settings", "onboarding_settings", b"onboarding_settings", "optimizations_proto", b"optimizations_proto", "party_dark_launch_settings", b"party_dark_launch_settings", "party_iap_boosts_settings", b"party_iap_boosts_settings", "party_play_general_settings", b"party_play_general_settings", "party_player_summary_settings", b"party_player_summary_settings", "party_recommendation_settings", b"party_recommendation_settings", "party_shared_quest_settings", b"party_shared_quest_settings", "photo_sets_settings_proto", b"photo_sets_settings_proto", "photo_settings", b"photo_settings", "planner_settings", b"planner_settings", "player_bonus_system_settings", b"player_bonus_system_settings", "player_flow_improvements", b"player_flow_improvements", "player_level", b"player_level", "pokeball_throw_property_settings", b"pokeball_throw_property_settings", "pokecoin_purchase_display_gmt", b"pokecoin_purchase_display_gmt", "pokedex_categories_settings", b"pokedex_categories_settings", "pokedex_size_stats_system_settings", b"pokedex_size_stats_system_settings", "pokedex_v2_settings", b"pokedex_v2_settings", "pokedexv2_feature_flags", b"pokedexv2_feature_flags", "pokemon", b"pokemon", "pokemon_extended_settings", b"pokemon_extended_settings", "pokemon_family", b"pokemon_family", "pokemon_fx_settings", b"pokemon_fx_settings", "pokemon_home_energy_costs", b"pokemon_home_energy_costs", "pokemon_home_form_reversion", b"pokemon_home_form_reversion", "pokemon_home_settings", b"pokemon_home_settings", "pokemon_info_panel_settings", b"pokemon_info_panel_settings", "pokemon_inventory_rule_settings", b"pokemon_inventory_rule_settings", "pokemon_scale_settings", b"pokemon_scale_settings", "pokemon_tag_settings", b"pokemon_tag_settings", "pokemon_upgrades", b"pokemon_upgrades", "pokestop_invasion_availability_settings", b"pokestop_invasion_availability_settings", "popup_control_settings", b"popup_control_settings", "postcard_collection_settings", b"postcard_collection_settings", "power_up_pokestops_settings", b"power_up_pokestops_settings", "primal_evo_settings", b"primal_evo_settings", "prohibited_item_settings", b"prohibited_item_settings", "project_vacation", b"project_vacation", "ptc_oauth_settings", b"ptc_oauth_settings", "pvp_next_feature_flags", b"pvp_next_feature_flags", "quest_dialogue_inbox_settings", b"quest_dialogue_inbox_settings", "quest_settings", b"quest_settings", "quick_invite_settings", b"quick_invite_settings", "raid_entry_cost_settings", b"raid_entry_cost_settings", "raid_lobby_counter_settings", b"raid_lobby_counter_settings", "raid_settings_proto", b"raid_settings_proto", "recommended_search_proto", b"recommended_search_proto", "reduced_entry_flow_settings", b"reduced_entry_flow_settings", "referral_settings", b"referral_settings", "region_prohibited_item_settings", b"region_prohibited_item_settings", "remote_trade_settings", b"remote_trade_settings", "roll_back", b"roll_back", "route_badge_settings", b"route_badge_settings", "route_creation_settings", b"route_creation_settings", "route_discovery_settings", b"route_discovery_settings", "route_pin_settings", b"route_pin_settings", "route_play_settings", b"route_play_settings", "route_stamp_category_settings", b"route_stamp_category_settings", "routes_nearby_notif_settings", b"routes_nearby_notif_settings", "routes_party_play_interop_settings", b"routes_party_play_interop_settings", "save_for_later_settings", b"save_for_later_settings", "settings_override_rule", b"settings_override_rule", "shared_fusion_settings", b"shared_fusion_settings", "shared_move_settings", b"shared_move_settings", "smart_glasses_feature_flags", b"smart_glasses_feature_flags", "soft_sfida_settings", b"soft_sfida_settings", "sourdough_move_mapping_settings", b"sourdough_move_mapping_settings", "special_egg_settings", b"special_egg_settings", "special_research_visual_refresh_settings", b"special_research_visual_refresh_settings", "sponsored_geofence_gift_settings", b"sponsored_geofence_gift_settings", "squash_settings", b"squash_settings", "stamp_collection_settings", b"stamp_collection_settings", "station_reward_settings", b"station_reward_settings", "stationed_pokemon_table_settings", b"stationed_pokemon_table_settings", "sticker_category_settings", b"sticker_category_settings", "sticker_metadata", b"sticker_metadata", "streamer_mode_settings", b"streamer_mode_settings", "style_shop_settings", b"style_shop_settings", "supply_balloon_gift_settings", b"supply_balloon_gift_settings", "tappable_settings", b"tappable_settings", "temp_evo_category_settings", b"temp_evo_category_settings", "template_id", b"template_id", "temporary_evolution_settings", b"temporary_evolution_settings", "ticket_gifting_settings", b"ticket_gifting_settings", "time_boxed_spawn_events_settings", b"time_boxed_spawn_events_settings", "today_view_settings", b"today_view_settings", "tutorial_settings", b"tutorial_settings", "two_for_one_flags", b"two_for_one_flags", "type_effective", b"type_effective", "username_suggestion_settings", b"username_suggestion_settings", "verbose_log_combat_settings", b"verbose_log_combat_settings", "verbose_log_raid_settings", b"verbose_log_raid_settings", "vista_general_settings", b"vista_general_settings", "vnext_battle_config", b"vnext_battle_config", "vps_event_settings", b"vps_event_settings", "vs_seeker_client_settings", b"vs_seeker_client_settings", "vs_seeker_loot_proto", b"vs_seeker_loot_proto", "vs_seeker_pokemon_rewards", b"vs_seeker_pokemon_rewards", "vs_seeker_schedule_settings", b"vs_seeker_schedule_settings", "weather_affinities", b"weather_affinities", "weather_bonus_settings", b"weather_bonus_settings", "welcome_back_rewards_settings", b"welcome_back_rewards_settings", "worldwide_debug_move_settings", b"worldwide_debug_move_settings", "worldwide_medal_settings", b"worldwide_medal_settings"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_Data: _TypeAlias = _typing.Literal["pokemon", "item", "move", "move_sequence", "type_effective", "badge", "player_level", "battle_settings", "encounter_settings", "iap_item_display", "iap_settings", "pokemon_upgrades", "quest_settings", "avatar_customization", "form_settings", "gender_settings", "gym_badge_settings", "weather_affinities", "weather_bonus_settings", "pokemon_scale_settings", "iap_category_display", "beluga_pokemon_whitelist", "onboarding_settings", "friendship_milestone_settings", "lucky_pokemon_settings", "combat_settings", "combat_league_settings", "combat_league", "combat_move", "background_mode_settings", "combat_stat_stage_settings", "combat_npc_trainer", "combat_npc_personality", "party_recommendation_settings", "pokecoin_purchase_display_gmt", "invasion_npc_display_settings", "combat_competitive_season_settings", "combat_ranking_proto_settings", "combat_type", "buddy_level_settings", "buddy_activity_category_settings", "buddy_swap_settings", "route_creation_settings", "vs_seeker_client_settings", "buddy_encounter_cameo_settings", "limited_purchase_sku_settings", "buddy_emotion_level_settings", "pokestop_invasion_availability_settings", "buddy_interaction_settings", "vs_seeker_loot_proto", "vs_seeker_pokemon_rewards", "battle_hub_order_settings", "battle_hub_badge_settings", "map_buddy_settings", "buddy_walk_settings", "buddy_hunger_settings", "project_vacation", "mega_evo_settings", "temporary_evolution_settings", "avatar_group_settings", "pokemon_family", "monodepth_settings", "level_up_rewards", "raid_settings_proto", "tappable_settings", "route_play_settings", "sponsored_geofence_gift_settings", "sticker_metadata", "cross_game_social_settings", "map_display_settings", "pokemon_home_energy_costs", "pokemon_home_settings", "ar_telemetry_settings", "battle_party_settings", "pokemon_home_form_reversion", "deep_linking_settings", "gui_search_settings", "evolution_quest_template", "geotargeted_quest_settings", "pokemon_tag_settings", "recommended_search_proto", "inventory_settings", "route_discovery_settings", "fort_power_up_level_settings", "power_up_pokestops_settings", "incident_priority_settings", "referral_settings", "pokedex_categories_settings", "battle_visual_settings", "addressable_pokemon_settings", "verbose_log_raid_settings", "shared_move_settings", "address_book_import_settings", "music_settings", "map_objects_interaction_range_settings", "external_addressable_assets_settings", "username_suggestion_settings", "tutorial_settings", "egg_hatch_improvements_settings", "feature_unlock_level_settings", "in_app_survey_settings", "incident_visibility_settings", "postcard_collection_settings", "verbose_log_combat_settings", "mega_evo_level_settings", "advanced_settings", "impression_tracking_settings", "garbage_collection_settings", "evolution_chain_display_settings", "route_stamp_category_settings", "popup_control_settings", "ticket_gifting_settings", "language_selector_settings", "gifting_settings", "campfire_settings", "photo_settings", "daily_adventure_incense_settings", "item_inventory_update_settings", "sticker_category_settings", "home_widget_settings", "vs_seeker_schedule_settings", "pokedex_size_stats_system_settings", "asset_refresh_proto", "pokemon_fx_settings", "butterfly_collector_settings", "language_settings", "pokemon_extended_settings", "primal_evo_settings", "nia_id_migration_settings", "location_card_settings", "conversation_settings", "vps_event_settings", "catch_radius_multiplier_settings", "haptics_settings", "raid_lobby_counter_settings", "contest_settings", "guest_account_game_settings_proto", "neutral_avatar_settings", "squash_settings", "today_view_settings", "route_pin_settings", "style_shop_settings", "party_play_general_settings", "optimizations_proto", "nearby_pokemon_settings", "party_player_summary_settings", "party_shared_quest_settings", "client_poi_decoration_group", "map_coord_overlay", "vista_general_settings", "route_badge_settings", "party_dark_launch_settings", "routes_party_play_interop_settings", "routes_nearby_notif_settings", "non_combat_move_settings", "player_bonus_system_settings", "ptc_oauth_settings", "graphics_capabilities_settings", "party_iap_boosts_settings", "language_bundle", "bulk_healing_settings", "photo_sets_settings_proto", "main_menu_camera_button_settings", "shared_fusion_settings", "iris_social_settings", "additive_scene_settings", "mp_settings", "bread_feature_flags", "bread_settings", "settings_override_rule", "save_for_later_settings", "iris_social_ux_funnel_settings", "map_icon_sort_order", "bread_battle_client_settings", "error_reporting_settings", "bread_move_level_settings", "item_expiration_settings", "bread_move_mappings", "station_reward_settings", "stationed_pokemon_table_settings", "accessibility_settings", "bread_lobby_counter_settings", "bread_pokemon_scaling_settings", "pokeball_throw_property_settings", "sourdough_move_mapping_settings", "event_map_decoration_settings", "event_map_decoration_system_settings", "pokemon_info_panel_settings", "stamp_collection_settings", "iap_store_banner", "avatar_item_display", "pokedexv2_feature_flags", "code_gate_proto", "pokedex_v2_settings", "join_raid_via_friend_list_settings", "event_pass_settings", "event_pass_tier_settings", "smart_glasses_feature_flags", "planner_settings", "map_scene_feature_flags", "bread_lobby_update_settings", "anti_leak_settings", "battle_input_buffer_settings", "client_quest_template", "event_pass_system_settings", "pvp_next_feature_flags", "neutral_avatar_mapping", "feature_gate", "roll_back", "ibfc_lightweight_settings", "avatar_store_footer_flags", "avatar_store_subcategory_filtering_flags", "two_for_one_flags", "event_planner_popular_notification_settings", "neutral_avatar_item_mapping", "quick_invite_settings", "avatar_feature_flags", "remote_trade_settings", "best_friends_plus_settings", "battle_animation_settings", "vnext_battle_config", "ar_photo_feature_flags", "pokemon_inventory_rule_settings", "special_egg_settings", "supply_balloon_gift_settings", "streamer_mode_settings", "natural_art_day_night_feature_settings", "soft_sfida_settings", "raid_entry_cost_settings", "special_research_visual_refresh_settings", "quest_dialogue_inbox_settings", "field_book_settings", "item_currency_values", "welcome_back_rewards_settings", "reduced_entry_flow_settings", "event_conditional_override_settings_priority", "event_map_refresh_settings", "ar_backend_settings", "prohibited_item_settings", "player_flow_improvements", "egg_list_adventure_sync_card_settings", "region_prohibited_item_settings", "time_boxed_spawn_events_settings", "map_object_collision_avoidance_settings", "location_card_feature_settings", "gym_topper_distance_settings", "temp_evo_category_settings"]  # noqa: Y015
+    _WhichOneofReturnType_Data: _TypeAlias = _typing.Literal["pokemon", "item", "move", "move_sequence", "type_effective", "badge", "player_level", "battle_settings", "encounter_settings", "iap_item_display", "iap_settings", "pokemon_upgrades", "quest_settings", "avatar_customization", "form_settings", "gender_settings", "gym_badge_settings", "weather_affinities", "weather_bonus_settings", "pokemon_scale_settings", "iap_category_display", "beluga_pokemon_whitelist", "onboarding_settings", "friendship_milestone_settings", "lucky_pokemon_settings", "combat_settings", "combat_league_settings", "combat_league", "combat_move", "background_mode_settings", "combat_stat_stage_settings", "combat_npc_trainer", "combat_npc_personality", "party_recommendation_settings", "pokecoin_purchase_display_gmt", "invasion_npc_display_settings", "combat_competitive_season_settings", "combat_ranking_proto_settings", "combat_type", "buddy_level_settings", "buddy_activity_category_settings", "buddy_swap_settings", "route_creation_settings", "vs_seeker_client_settings", "buddy_encounter_cameo_settings", "limited_purchase_sku_settings", "buddy_emotion_level_settings", "pokestop_invasion_availability_settings", "buddy_interaction_settings", "vs_seeker_loot_proto", "vs_seeker_pokemon_rewards", "battle_hub_order_settings", "battle_hub_badge_settings", "map_buddy_settings", "buddy_walk_settings", "buddy_hunger_settings", "project_vacation", "mega_evo_settings", "temporary_evolution_settings", "avatar_group_settings", "pokemon_family", "monodepth_settings", "level_up_rewards", "raid_settings_proto", "tappable_settings", "route_play_settings", "sponsored_geofence_gift_settings", "sticker_metadata", "cross_game_social_settings", "map_display_settings", "pokemon_home_energy_costs", "pokemon_home_settings", "ar_telemetry_settings", "battle_party_settings", "pokemon_home_form_reversion", "deep_linking_settings", "gui_search_settings", "evolution_quest_template", "geotargeted_quest_settings", "pokemon_tag_settings", "recommended_search_proto", "inventory_settings", "route_discovery_settings", "fort_power_up_level_settings", "power_up_pokestops_settings", "incident_priority_settings", "referral_settings", "pokedex_categories_settings", "battle_visual_settings", "addressable_pokemon_settings", "verbose_log_raid_settings", "shared_move_settings", "address_book_import_settings", "music_settings", "map_objects_interaction_range_settings", "external_addressable_assets_settings", "username_suggestion_settings", "tutorial_settings", "egg_hatch_improvements_settings", "feature_unlock_level_settings", "in_app_survey_settings", "incident_visibility_settings", "postcard_collection_settings", "verbose_log_combat_settings", "mega_evo_level_settings", "advanced_settings", "impression_tracking_settings", "garbage_collection_settings", "evolution_chain_display_settings", "route_stamp_category_settings", "popup_control_settings", "ticket_gifting_settings", "language_selector_settings", "gifting_settings", "campfire_settings", "photo_settings", "daily_adventure_incense_settings", "item_inventory_update_settings", "sticker_category_settings", "home_widget_settings", "vs_seeker_schedule_settings", "pokedex_size_stats_system_settings", "asset_refresh_proto", "pokemon_fx_settings", "butterfly_collector_settings", "language_settings", "pokemon_extended_settings", "primal_evo_settings", "nia_id_migration_settings", "location_card_settings", "conversation_settings", "vps_event_settings", "catch_radius_multiplier_settings", "haptics_settings", "raid_lobby_counter_settings", "contest_settings", "guest_account_game_settings_proto", "neutral_avatar_settings", "squash_settings", "today_view_settings", "route_pin_settings", "style_shop_settings", "party_play_general_settings", "optimizations_proto", "nearby_pokemon_settings", "party_player_summary_settings", "party_shared_quest_settings", "client_poi_decoration_group", "map_coord_overlay", "vista_general_settings", "route_badge_settings", "party_dark_launch_settings", "routes_party_play_interop_settings", "routes_nearby_notif_settings", "non_combat_move_settings", "player_bonus_system_settings", "ptc_oauth_settings", "graphics_capabilities_settings", "party_iap_boosts_settings", "language_bundle", "bulk_healing_settings", "photo_sets_settings_proto", "main_menu_camera_button_settings", "shared_fusion_settings", "iris_social_settings", "additive_scene_settings", "mp_settings", "bread_feature_flags", "bread_settings", "settings_override_rule", "save_for_later_settings", "iris_social_ux_funnel_settings", "map_icon_sort_order", "bread_battle_client_settings", "error_reporting_settings", "bread_move_level_settings", "item_expiration_settings", "bread_move_mappings", "station_reward_settings", "stationed_pokemon_table_settings", "accessibility_settings", "bread_lobby_counter_settings", "bread_pokemon_scaling_settings", "pokeball_throw_property_settings", "sourdough_move_mapping_settings", "event_map_decoration_settings", "event_map_decoration_system_settings", "pokemon_info_panel_settings", "stamp_collection_settings", "iap_store_banner", "avatar_item_display", "pokedexv2_feature_flags", "code_gate_proto", "pokedex_v2_settings", "join_raid_via_friend_list_settings", "event_pass_settings", "event_pass_tier_settings", "smart_glasses_feature_flags", "planner_settings", "map_scene_feature_flags", "bread_lobby_update_settings", "anti_leak_settings", "battle_input_buffer_settings", "client_quest_template", "event_pass_system_settings", "pvp_next_feature_flags", "neutral_avatar_mapping", "feature_gate", "roll_back", "ibfc_lightweight_settings", "avatar_store_footer_flags", "avatar_store_subcategory_filtering_flags", "two_for_one_flags", "event_planner_popular_notification_settings", "neutral_avatar_item_mapping", "quick_invite_settings", "avatar_feature_flags", "remote_trade_settings", "best_friends_plus_settings", "battle_animation_settings", "vnext_battle_config", "ar_photo_feature_flags", "pokemon_inventory_rule_settings", "special_egg_settings", "supply_balloon_gift_settings", "streamer_mode_settings", "natural_art_day_night_feature_settings", "soft_sfida_settings", "raid_entry_cost_settings", "special_research_visual_refresh_settings", "quest_dialogue_inbox_settings", "field_book_settings", "item_currency_values", "welcome_back_rewards_settings", "reduced_entry_flow_settings", "event_conditional_override_settings_priority", "event_map_refresh_settings", "ar_backend_settings", "prohibited_item_settings", "player_flow_improvements", "egg_list_adventure_sync_card_settings", "region_prohibited_item_settings", "time_boxed_spawn_events_settings", "map_object_collision_avoidance_settings", "location_card_feature_settings", "gym_topper_distance_settings", "temp_evo_category_settings", "worldwide_medal_settings", "worldwide_debug_move_settings", "map_effect_override_settings"]  # noqa: Y015
     _WhichOneofArgType_Data: _TypeAlias = _typing.Literal["Data", b"Data"]  # noqa: Y015
     def WhichOneof(self, oneof_group: _WhichOneofArgType_Data) -> _WhichOneofReturnType_Data | None: ...
 
@@ -67754,6 +68698,7 @@ class GetAdditionalPokemonDetailsOutProto(_message.Message):
     TRAINING_QUESTS_FIELD_NUMBER: _builtins.int
     VISUAL_DETAIL_FIELD_NUMBER: _builtins.int
     MEGA_BONUS_REWARDS_DETAIL_FIELD_NUMBER: _builtins.int
+    CHIP_MODAL_ENTRIES_FIELD_NUMBER: _builtins.int
     @_builtins.property
     def origin_party_nicknames(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     @_builtins.property
@@ -67766,6 +68711,8 @@ class GetAdditionalPokemonDetailsOutProto(_message.Message):
     def visual_detail(self) -> Global___PokemonVisualDetailProto: ...
     @_builtins.property
     def mega_bonus_rewards_detail(self) -> Global___MegaBonusRewardsDetailProto: ...
+    @_builtins.property
+    def chip_modal_entries(self) -> _containers.RepeatedScalarFieldContainer[Global___PokemonDisplayProto.Chip.ValueType]: ...
     def __init__(
         self,
         *,
@@ -67775,10 +68722,11 @@ class GetAdditionalPokemonDetailsOutProto(_message.Message):
         training_quests: Global___PokemonTrainingQuestProto | None = ...,
         visual_detail: Global___PokemonVisualDetailProto | None = ...,
         mega_bonus_rewards_detail: Global___MegaBonusRewardsDetailProto | None = ...,
+        chip_modal_entries: _abc.Iterable[Global___PokemonDisplayProto.Chip.ValueType] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["component_detail", b"component_detail", "fusion_detail", b"fusion_detail", "mega_bonus_rewards_detail", b"mega_bonus_rewards_detail", "training_quests", b"training_quests", "visual_detail", b"visual_detail"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["component_detail", b"component_detail", "fusion_detail", b"fusion_detail", "mega_bonus_rewards_detail", b"mega_bonus_rewards_detail", "origin_party_nicknames", b"origin_party_nicknames", "training_quests", b"training_quests", "visual_detail", b"visual_detail"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["chip_modal_entries", b"chip_modal_entries", "component_detail", b"component_detail", "fusion_detail", b"fusion_detail", "mega_bonus_rewards_detail", b"mega_bonus_rewards_detail", "origin_party_nicknames", b"origin_party_nicknames", "training_quests", b"training_quests", "visual_detail", b"visual_detail"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -70727,6 +71675,25 @@ class GetIncenseRecapProto(_message.Message):
 Global___GetIncenseRecapProto: _TypeAlias = GetIncenseRecapProto  # noqa: Y015
 
 @_typing.final
+class GetIncompleteBattlesData(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RPC_ID_FIELD_NUMBER: _builtins.int
+    rpc_id: _builtins.int
+    def __init__(
+        self,
+        *,
+        rpc_id: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["rpc_id", b"rpc_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetIncompleteBattlesData: _TypeAlias = GetIncompleteBattlesData  # noqa: Y015
+
+@_typing.final
 class GetIncompleteBattlesOutProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -70778,6 +71745,35 @@ class GetIncompleteBattlesProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___GetIncompleteBattlesProto: _TypeAlias = GetIncompleteBattlesProto  # noqa: Y015
+
+@_typing.final
+class GetIncompleteBattlesResponseData(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RESULT_FIELD_NUMBER: _builtins.int
+    BATTLES_FIELD_NUMBER: _builtins.int
+    RPC_ID_FIELD_NUMBER: _builtins.int
+    ROUND_TRIP_TIME_MS_FIELD_NUMBER: _builtins.int
+    result: Global___GetIncompleteBattlesOutProto.Result.ValueType
+    rpc_id: _builtins.int
+    round_trip_time_ms: _builtins.int
+    @_builtins.property
+    def battles(self) -> _containers.RepeatedCompositeFieldContainer[Global___IncompleteBattleDetailsProto]: ...
+    def __init__(
+        self,
+        *,
+        result: Global___GetIncompleteBattlesOutProto.Result.ValueType = ...,
+        battles: _abc.Iterable[Global___IncompleteBattleDetailsProto] | None = ...,
+        rpc_id: _builtins.int = ...,
+        round_trip_time_ms: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battles", b"battles", "result", b"result", "round_trip_time_ms", b"round_trip_time_ms", "rpc_id", b"rpc_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetIncompleteBattlesResponseData: _TypeAlias = GetIncompleteBattlesResponseData  # noqa: Y015
 
 @_typing.final
 class GetInventoryProto(_message.Message):
@@ -72590,27 +73586,23 @@ class GetPartyOutProto(_message.Message):
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-        PARTY_RESULTS_FIELD_NUMBER: _builtins.int
         INVITES_FIELD_NUMBER: _builtins.int
         ACTIVE_PARTY_RESULT_FIELD_NUMBER: _builtins.int
         @_builtins.property
-        def party_results(self) -> _containers.RepeatedCompositeFieldContainer[Global___GetPartyOutProto.WeeklyChallengePartyProto.PartyResultProto]: ...
-        @_builtins.property
-        def invites(self) -> _containers.RepeatedCompositeFieldContainer[Global___PartyInviteRpcProto]: ...
-        @_builtins.property
-        def active_party_result(self) -> Global___GetPartyOutProto.WeeklyChallengePartyProto.PartyResultProto:
-            """TODO: not in apk"""
+        def invites(self) -> _containers.RepeatedCompositeFieldContainer[Global___PartyInviteRpcProto]:
+            """repeated PartyResultProto party_results = 1;"""
 
+        @_builtins.property
+        def active_party_result(self) -> Global___GetPartyOutProto.WeeklyChallengePartyProto.PartyResultProto: ...
         def __init__(
             self,
             *,
-            party_results: _abc.Iterable[Global___GetPartyOutProto.WeeklyChallengePartyProto.PartyResultProto] | None = ...,
             invites: _abc.Iterable[Global___PartyInviteRpcProto] | None = ...,
             active_party_result: Global___GetPartyOutProto.WeeklyChallengePartyProto.PartyResultProto | None = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _typing.Literal["active_party_result", b"active_party_result"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["active_party_result", b"active_party_result", "invites", b"invites", "party_results", b"party_results"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["active_party_result", b"active_party_result", "invites", b"invites"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -72659,33 +73651,41 @@ Global___GetPartyOutProto: _TypeAlias = GetPartyOutProto  # noqa: Y015
 class GetPartyProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
-    PARTY_TYPE_FIELD_NUMBER: _builtins.int
+    PARTY_ID_FIELD_NUMBER: _builtins.int
+    PARTY_SEED_FIELD_NUMBER: _builtins.int
     ACTIVITY_SUMMARY_REQUESTED_FIELD_NUMBER: _builtins.int
     PLAYER_LOCATIONS_REQUESTED_FIELD_NUMBER: _builtins.int
     PARTY_RPC_NOT_REQUESTED_FIELD_NUMBER: _builtins.int
+    PARTY_TYPE_FIELD_NUMBER: _builtins.int
     INVITES_REQUESTED_FIELD_NUMBER: _builtins.int
-    PARTY_ID_FIELD_NUMBER: _builtins.int
-    PARTY_SEED_FIELD_NUMBER: _builtins.int
-    party_type: Global___PartyType.ValueType
+    party_seed: _builtins.int
     activity_summary_requested: _builtins.bool
     player_locations_requested: _builtins.bool
     party_rpc_not_requested: _builtins.bool
+    party_type: Global___PartyType.ValueType
     invites_requested: _builtins.bool
-    party_seed: _builtins.int
     @_builtins.property
     def party_id(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]:
-        """6 must be unpacked ???"""
+        """
+        PartyType party_type = 1;
+        bool activity_summary_requested = 2;
+        bool player_locations_requested = 3;
+        bool party_rpc_not_requested = 4;
+        bool invites_requested = 5;
+        repeated int32 party_id = 6 [packed = false]; // 6 must be unpacked ???
+        int64 party_seed = 7;
+        """
 
     def __init__(
         self,
         *,
-        party_type: Global___PartyType.ValueType = ...,
+        party_id: _abc.Iterable[_builtins.int] | None = ...,
+        party_seed: _builtins.int = ...,
         activity_summary_requested: _builtins.bool = ...,
         player_locations_requested: _builtins.bool = ...,
         party_rpc_not_requested: _builtins.bool = ...,
+        party_type: Global___PartyType.ValueType = ...,
         invites_requested: _builtins.bool = ...,
-        party_id: _abc.Iterable[_builtins.int] | None = ...,
-        party_seed: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -72845,6 +73845,67 @@ class GetPhotobombProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___GetPhotobombProto: _TypeAlias = GetPhotobombProto  # noqa: Y015
+
+@_typing.final
+class GetPlayerArenaRosterOutProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Result:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ResultEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[GetPlayerArenaRosterOutProto._Result.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: GetPlayerArenaRosterOutProto._Result.ValueType  # 0
+        SUCCESS: GetPlayerArenaRosterOutProto._Result.ValueType  # 1
+        ERROR_NOT_STATIONED: GetPlayerArenaRosterOutProto._Result.ValueType  # 2
+        ERROR_ARENA_NOT_ACTIVE: GetPlayerArenaRosterOutProto._Result.ValueType  # 3
+        ERROR_POI_INACCESSIBLE: GetPlayerArenaRosterOutProto._Result.ValueType  # 4
+
+    class Result(_Result, metaclass=_ResultEnumTypeWrapper): ...
+    UNSET: GetPlayerArenaRosterOutProto.Result.ValueType  # 0
+    SUCCESS: GetPlayerArenaRosterOutProto.Result.ValueType  # 1
+    ERROR_NOT_STATIONED: GetPlayerArenaRosterOutProto.Result.ValueType  # 2
+    ERROR_ARENA_NOT_ACTIVE: GetPlayerArenaRosterOutProto.Result.ValueType  # 3
+    ERROR_POI_INACCESSIBLE: GetPlayerArenaRosterOutProto.Result.ValueType  # 4
+
+    RESULT_FIELD_NUMBER: _builtins.int
+    ROSTER_FIELD_NUMBER: _builtins.int
+    result: Global___GetPlayerArenaRosterOutProto.Result.ValueType
+    @_builtins.property
+    def roster(self) -> Global___ArenaStationedRosterProto: ...
+    def __init__(
+        self,
+        *,
+        result: Global___GetPlayerArenaRosterOutProto.Result.ValueType = ...,
+        roster: Global___ArenaStationedRosterProto | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["roster", b"roster"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["result", b"result", "roster", b"roster"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetPlayerArenaRosterOutProto: _TypeAlias = GetPlayerArenaRosterOutProto  # noqa: Y015
+
+@_typing.final
+class GetPlayerArenaRosterProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    FORT_ID_FIELD_NUMBER: _builtins.int
+    fort_id: _builtins.str
+    def __init__(
+        self,
+        *,
+        fort_id: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["fort_id", b"fort_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetPlayerArenaRosterProto: _TypeAlias = GetPlayerArenaRosterProto  # noqa: Y015
 
 @_typing.final
 class GetPlayerDayOutProto(_message.Message):
@@ -74183,6 +75244,25 @@ class GetRaidDetailsResponseData(_message.Message):
 Global___GetRaidDetailsResponseData: _TypeAlias = GetRaidDetailsResponseData  # noqa: Y015
 
 @_typing.final
+class GetRaidEncounterDetailsData(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RPC_ID_FIELD_NUMBER: _builtins.int
+    rpc_id: _builtins.int
+    def __init__(
+        self,
+        *,
+        rpc_id: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["rpc_id", b"rpc_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetRaidEncounterDetailsData: _TypeAlias = GetRaidEncounterDetailsData  # noqa: Y015
+
+@_typing.final
 class GetRaidEncounterDetailsOutProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -74209,34 +75289,21 @@ class GetRaidEncounterDetailsOutProto(_message.Message):
 
     RESULT_FIELD_NUMBER: _builtins.int
     TRAINER_BATTLE_STATE_FIELD_NUMBER: _builtins.int
-    THROWS_REMAINING_FIELD_NUMBER: _builtins.int
-    RAID_BALL_FIELD_NUMBER: _builtins.int
-    CAPTURE_PROBABILITIES_FIELD_NUMBER: _builtins.int
-    APPLIED_BONUS_FIELD_NUMBER: _builtins.int
-    APPRAISAL_STAR_FIELD_NUMBER: _builtins.int
+    RAID_ENCOUNTER_FIELD_NUMBER: _builtins.int
     result: Global___GetRaidEncounterDetailsOutProto.Result.ValueType
     trainer_battle_state: Global___TrainerBattleState.ValueType
-    throws_remaining: _builtins.int
-    raid_ball: Global___Item.ValueType
-    appraisal_star: _builtins.int
     @_builtins.property
-    def capture_probabilities(self) -> Global___CaptureProbabilityProto: ...
-    @_builtins.property
-    def applied_bonus(self) -> Global___AppliedBonusProto: ...
+    def raid_encounter(self) -> Global___RaidEncounterProto: ...
     def __init__(
         self,
         *,
         result: Global___GetRaidEncounterDetailsOutProto.Result.ValueType = ...,
         trainer_battle_state: Global___TrainerBattleState.ValueType = ...,
-        throws_remaining: _builtins.int = ...,
-        raid_ball: Global___Item.ValueType = ...,
-        capture_probabilities: Global___CaptureProbabilityProto | None = ...,
-        applied_bonus: Global___AppliedBonusProto | None = ...,
-        appraisal_star: _builtins.int = ...,
+        raid_encounter: Global___RaidEncounterProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["applied_bonus", b"applied_bonus", "capture_probabilities", b"capture_probabilities"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["raid_encounter", b"raid_encounter"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["applied_bonus", b"applied_bonus", "appraisal_star", b"appraisal_star", "capture_probabilities", b"capture_probabilities", "raid_ball", b"raid_ball", "result", b"result", "throws_remaining", b"throws_remaining", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["raid_encounter", b"raid_encounter", "result", b"result", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -74266,6 +75333,38 @@ class GetRaidEncounterDetailsProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___GetRaidEncounterDetailsProto: _TypeAlias = GetRaidEncounterDetailsProto  # noqa: Y015
+
+@_typing.final
+class GetRaidEncounterDetailsResponseData(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RESULT_FIELD_NUMBER: _builtins.int
+    TRAINER_BATTLE_STATE_FIELD_NUMBER: _builtins.int
+    RAID_ENCOUNTER_FIELD_NUMBER: _builtins.int
+    RPC_ID_FIELD_NUMBER: _builtins.int
+    ROUND_TRIP_TIME_MS_FIELD_NUMBER: _builtins.int
+    result: Global___GetRaidEncounterDetailsOutProto.Result.ValueType
+    trainer_battle_state: Global___TrainerBattleState.ValueType
+    rpc_id: _builtins.int
+    round_trip_time_ms: _builtins.int
+    @_builtins.property
+    def raid_encounter(self) -> Global___RaidEncounterProto: ...
+    def __init__(
+        self,
+        *,
+        result: Global___GetRaidEncounterDetailsOutProto.Result.ValueType = ...,
+        trainer_battle_state: Global___TrainerBattleState.ValueType = ...,
+        raid_encounter: Global___RaidEncounterProto | None = ...,
+        rpc_id: _builtins.int = ...,
+        round_trip_time_ms: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["raid_encounter", b"raid_encounter"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["raid_encounter", b"raid_encounter", "result", b"result", "round_trip_time_ms", b"round_trip_time_ms", "rpc_id", b"rpc_id", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetRaidEncounterDetailsResponseData: _TypeAlias = GetRaidEncounterDetailsResponseData  # noqa: Y015
 
 @_typing.final
 class GetRaidLobbyCounterOutProto(_message.Message):
@@ -74330,6 +75429,25 @@ class GetRaidLobbyCounterProto(_message.Message):
 Global___GetRaidLobbyCounterProto: _TypeAlias = GetRaidLobbyCounterProto  # noqa: Y015
 
 @_typing.final
+class GetRaidLobbyDetailsData(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RPC_ID_FIELD_NUMBER: _builtins.int
+    rpc_id: _builtins.int
+    def __init__(
+        self,
+        *,
+        rpc_id: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["rpc_id", b"rpc_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetRaidLobbyDetailsData: _TypeAlias = GetRaidLobbyDetailsData  # noqa: Y015
+
+@_typing.final
 class GetRaidLobbyDetailsOutProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -74363,10 +75481,12 @@ class GetRaidLobbyDetailsOutProto(_message.Message):
     SERVER_MS_FIELD_NUMBER: _builtins.int
     SERVER_INSTANCE_FIELD_NUMBER: _builtins.int
     LOBBY_FIELD_NUMBER: _builtins.int
+    NUM_FRIEND_INVITES_REMAINING_FIELD_NUMBER: _builtins.int
     result: Global___GetRaidLobbyDetailsOutProto.Result.ValueType
     trainer_battle_state: Global___TrainerBattleState.ValueType
     server_ms: _builtins.int
     server_instance: _builtins.int
+    num_friend_invites_remaining: _builtins.int
     @_builtins.property
     def lobby(self) -> Global___LobbyProto: ...
     def __init__(
@@ -74377,10 +75497,11 @@ class GetRaidLobbyDetailsOutProto(_message.Message):
         server_ms: _builtins.int = ...,
         server_instance: _builtins.int = ...,
         lobby: Global___LobbyProto | None = ...,
+        num_friend_invites_remaining: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["lobby", b"lobby"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["lobby", b"lobby", "result", b"result", "server_instance", b"server_instance", "server_ms", b"server_ms", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["lobby", b"lobby", "num_friend_invites_remaining", b"num_friend_invites_remaining", "result", b"result", "server_instance", b"server_instance", "server_ms", b"server_ms", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -74423,6 +75544,38 @@ class GetRaidLobbyDetailsProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___GetRaidLobbyDetailsProto: _TypeAlias = GetRaidLobbyDetailsProto  # noqa: Y015
+
+@_typing.final
+class GetRaidLobbyDetailsResponseData(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RESULT_FIELD_NUMBER: _builtins.int
+    TRAINER_BATTLE_STATE_FIELD_NUMBER: _builtins.int
+    LOBBY_FIELD_NUMBER: _builtins.int
+    RPC_ID_FIELD_NUMBER: _builtins.int
+    ROUND_TRIP_TIME_MS_FIELD_NUMBER: _builtins.int
+    result: Global___GetRaidLobbyDetailsOutProto.Result.ValueType
+    trainer_battle_state: Global___TrainerBattleState.ValueType
+    rpc_id: _builtins.int
+    round_trip_time_ms: _builtins.int
+    @_builtins.property
+    def lobby(self) -> Global___LobbyProto: ...
+    def __init__(
+        self,
+        *,
+        result: Global___GetRaidLobbyDetailsOutProto.Result.ValueType = ...,
+        trainer_battle_state: Global___TrainerBattleState.ValueType = ...,
+        lobby: Global___LobbyProto | None = ...,
+        rpc_id: _builtins.int = ...,
+        round_trip_time_ms: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["lobby", b"lobby"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["lobby", b"lobby", "result", b"result", "round_trip_time_ms", b"round_trip_time_ms", "rpc_id", b"rpc_id", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetRaidLobbyDetailsResponseData: _TypeAlias = GetRaidLobbyDetailsResponseData  # noqa: Y015
 
 @_typing.final
 class GetReferralCodeOutProto(_message.Message):
@@ -75199,6 +76352,25 @@ class GetServerTimeProto(_message.Message):
 Global___GetServerTimeProto: _TypeAlias = GetServerTimeProto  # noqa: Y015
 
 @_typing.final
+class GetSimpleRaidDetailsData(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RPC_ID_FIELD_NUMBER: _builtins.int
+    rpc_id: _builtins.int
+    def __init__(
+        self,
+        *,
+        rpc_id: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["rpc_id", b"rpc_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetSimpleRaidDetailsData: _TypeAlias = GetSimpleRaidDetailsData  # noqa: Y015
+
+@_typing.final
 class GetSimpleRaidDetailsOutProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -75236,10 +76408,12 @@ class GetSimpleRaidDetailsOutProto(_message.Message):
     SERVER_MS_FIELD_NUMBER: _builtins.int
     SERVER_INSTANCE_FIELD_NUMBER: _builtins.int
     APPROACH_SCREEN_DETAILS_FIELD_NUMBER: _builtins.int
+    DISPLAY_HIGH_USER_WARNING_FIELD_NUMBER: _builtins.int
     result: Global___GetSimpleRaidDetailsOutProto.Result.ValueType
     trainer_battle_state: Global___TrainerBattleState.ValueType
     server_ms: _builtins.int
     server_instance: _builtins.int
+    display_high_user_warning: _builtins.bool
     @_builtins.property
     def approach_screen_details(self) -> Global___ApproachRaidScreenDetailsProto:
         """RaidEntryCostProto raid_entry_cost = 5;
@@ -75258,10 +76432,11 @@ class GetSimpleRaidDetailsOutProto(_message.Message):
         server_ms: _builtins.int = ...,
         server_instance: _builtins.int = ...,
         approach_screen_details: Global___ApproachRaidScreenDetailsProto | None = ...,
+        display_high_user_warning: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["approach_screen_details", b"approach_screen_details"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["approach_screen_details", b"approach_screen_details", "result", b"result", "server_instance", b"server_instance", "server_ms", b"server_ms", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["approach_screen_details", b"approach_screen_details", "display_high_user_warning", b"display_high_user_warning", "result", b"result", "server_instance", b"server_instance", "server_ms", b"server_ms", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -75304,6 +76479,38 @@ class GetSimpleRaidDetailsProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___GetSimpleRaidDetailsProto: _TypeAlias = GetSimpleRaidDetailsProto  # noqa: Y015
+
+@_typing.final
+class GetSimpleRaidDetailsResponseData(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RESULT_FIELD_NUMBER: _builtins.int
+    TRAINER_BATTLE_STATE_FIELD_NUMBER: _builtins.int
+    APPROACH_SCREEN_DETAILS_FIELD_NUMBER: _builtins.int
+    RPC_ID_FIELD_NUMBER: _builtins.int
+    ROUND_TRIP_TIME_MS_FIELD_NUMBER: _builtins.int
+    result: Global___GetSimpleRaidDetailsOutProto.Result.ValueType
+    trainer_battle_state: Global___TrainerBattleState.ValueType
+    rpc_id: _builtins.int
+    round_trip_time_ms: _builtins.int
+    @_builtins.property
+    def approach_screen_details(self) -> Global___ApproachRaidScreenDetailsProto: ...
+    def __init__(
+        self,
+        *,
+        result: Global___GetSimpleRaidDetailsOutProto.Result.ValueType = ...,
+        trainer_battle_state: Global___TrainerBattleState.ValueType = ...,
+        approach_screen_details: Global___ApproachRaidScreenDetailsProto | None = ...,
+        rpc_id: _builtins.int = ...,
+        round_trip_time_ms: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["approach_screen_details", b"approach_screen_details"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["approach_screen_details", b"approach_screen_details", "result", b"result", "round_trip_time_ms", b"round_trip_time_ms", "rpc_id", b"rpc_id", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetSimpleRaidDetailsResponseData: _TypeAlias = GetSimpleRaidDetailsResponseData  # noqa: Y015
 
 @_typing.final
 class GetStardustQuestProto(_message.Message):
@@ -76756,6 +77963,7 @@ class GlobalEventTicketAttributesProto(_message.Message):
     DETAILS_LINK_KEY_FIELD_NUMBER: _builtins.int
     SPRITE_ID_OVERRIDE_FIELD_NUMBER: _builtins.int
     TICKET_ITEM_STRING_ID_FIELD_NUMBER: _builtins.int
+    GIFT_ITEM_STRING_ID_FIELD_NUMBER: _builtins.int
     CLIENT_EVENT_START_TIME_UTC_MS_FIELD_NUMBER: _builtins.int
     CLIENT_EVENT_END_TIME_UTC_MS_FIELD_NUMBER: _builtins.int
     event_badge: Global___HoloBadgeType.ValueType
@@ -76778,9 +77986,8 @@ class GlobalEventTicketAttributesProto(_message.Message):
     text_rewards_key: _builtins.str
     details_link_key: _builtins.str
     sprite_id_override: _builtins.str
-    """Maybe 102"""
     ticket_item_string_id: _builtins.str
-    """Maybe 103"""
+    gift_item_string_id: _builtins.str
     client_event_start_time_utc_ms: _builtins.int
     client_event_end_time_utc_ms: _builtins.int
     @_builtins.property
@@ -76825,12 +78032,13 @@ class GlobalEventTicketAttributesProto(_message.Message):
         details_link_key: _builtins.str = ...,
         sprite_id_override: _builtins.str = ...,
         ticket_item_string_id: _builtins.str = ...,
+        gift_item_string_id: _builtins.str = ...,
         client_event_start_time_utc_ms: _builtins.int = ...,
         client_event_end_time_utc_ms: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["background_image_url", b"background_image_url", "client_event_end_time_utc_ms", b"client_event_end_time_utc_ms", "client_event_start_time_utc_ms", b"client_event_start_time_utc_ms", "conflict_story_quest_ids", b"conflict_story_quest_ids", "details_link_key", b"details_link_key", "display_v2_enabled", b"display_v2_enabled", "event_badge", b"event_badge", "event_banner_url", b"event_banner_url", "event_datetime_range_key", b"event_datetime_range_key", "event_end_time", b"event_end_time", "event_start_time", b"event_start_time", "event_title_string_key", b"event_title_string_key", "event_variant_badges", b"event_variant_badges", "event_variant_button_string_keys", b"event_variant_button_string_keys", "event_variant_description_string_keys", b"event_variant_description_string_keys", "event_variant_title_string_keys", b"event_variant_title_string_keys", "gift_item", b"gift_item", "gift_purchase_limit", b"gift_purchase_limit", "giftable", b"giftable", "grant_badge_before_event_start_ms", b"grant_badge_before_event_start_ms", "icon_rewards", b"icon_rewards", "item_bag_description_key", b"item_bag_description_key", "item_bag_description_variant_selected", b"item_bag_description_variant_selected", "require_original_ticket_for_gift", b"require_original_ticket_for_gift", "sprite_id_override", b"sprite_id_override", "text_rewards_key", b"text_rewards_key", "ticket_item", b"ticket_item", "ticket_item_string_id", b"ticket_item_string_id", "title_image_url", b"title_image_url"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["background_image_url", b"background_image_url", "client_event_end_time_utc_ms", b"client_event_end_time_utc_ms", "client_event_start_time_utc_ms", b"client_event_start_time_utc_ms", "conflict_story_quest_ids", b"conflict_story_quest_ids", "details_link_key", b"details_link_key", "display_v2_enabled", b"display_v2_enabled", "event_badge", b"event_badge", "event_banner_url", b"event_banner_url", "event_datetime_range_key", b"event_datetime_range_key", "event_end_time", b"event_end_time", "event_start_time", b"event_start_time", "event_title_string_key", b"event_title_string_key", "event_variant_badges", b"event_variant_badges", "event_variant_button_string_keys", b"event_variant_button_string_keys", "event_variant_description_string_keys", b"event_variant_description_string_keys", "event_variant_title_string_keys", b"event_variant_title_string_keys", "gift_item", b"gift_item", "gift_item_string_id", b"gift_item_string_id", "gift_purchase_limit", b"gift_purchase_limit", "giftable", b"giftable", "grant_badge_before_event_start_ms", b"grant_badge_before_event_start_ms", "icon_rewards", b"icon_rewards", "item_bag_description_key", b"item_bag_description_key", "item_bag_description_variant_selected", b"item_bag_description_variant_selected", "require_original_ticket_for_gift", b"require_original_ticket_for_gift", "sprite_id_override", b"sprite_id_override", "text_rewards_key", b"text_rewards_key", "ticket_item", b"ticket_item", "ticket_item_string_id", b"ticket_item_string_id", "title_image_url", b"title_image_url"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -77245,19 +78453,19 @@ Global___GmmSettings: _TypeAlias = GmmSettings  # noqa: Y015
 class GmtSettingsProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
-    ENABLE_GMTDOWNLOAD_V2_FIELD_NUMBER: _builtins.int
+    ENABLE_GMT_DOWNLOAD_V2_FIELD_NUMBER: _builtins.int
     DOWNLOAD_POLL_PERIOD_MS_FIELD_NUMBER: _builtins.int
-    enable_gmtdownload_v2: _builtins.bool
+    enable_gmt_download_v2: _builtins.bool
     download_poll_period_ms: _builtins.int
     def __init__(
         self,
         *,
-        enable_gmtdownload_v2: _builtins.bool = ...,
+        enable_gmt_download_v2: _builtins.bool = ...,
         download_poll_period_ms: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["download_poll_period_ms", b"download_poll_period_ms", "enable_gmtdownload_v2", b"enable_gmtdownload_v2"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["download_poll_period_ms", b"download_poll_period_ms", "enable_gmt_download_v2", b"enable_gmt_download_v2"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -77610,6 +78818,7 @@ class GuiSearchSettingsProto(_message.Message):
     COMPLEX_FILTER_ENABLED_FIELD_NUMBER: _builtins.int
     TRANSFER_WARNING100_ENABLED_FIELD_NUMBER: _builtins.int
     TRANSFER_WARNING_ALONE_ENABLED_FIELD_NUMBER: _builtins.int
+    FUZZY_SEARCH_LANGUAGE_SETTINGS_FIELD_NUMBER: _builtins.int
     gui_search_enabled: _builtins.bool
     max_number_recent_searches: _builtins.int
     max_number_favorite_searches: _builtins.int
@@ -77624,6 +78833,8 @@ class GuiSearchSettingsProto(_message.Message):
     def recommended_search(self) -> _containers.RepeatedCompositeFieldContainer[Global___RecommendedSearchProto]: ...
     @_builtins.property
     def complete_start_letter_count_per_language(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+    @_builtins.property
+    def fuzzy_search_language_settings(self) -> _containers.RepeatedCompositeFieldContainer[Global___FuzzySearchLanguageSettingsProto]: ...
     def __init__(
         self,
         *,
@@ -77639,10 +78850,11 @@ class GuiSearchSettingsProto(_message.Message):
         complex_filter_enabled: _builtins.bool = ...,
         transfer_warning100_enabled: _builtins.bool = ...,
         transfer_warning_alone_enabled: _builtins.bool = ...,
+        fuzzy_search_language_settings: _abc.Iterable[Global___FuzzySearchLanguageSettingsProto] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["complete_start_letter_count_per_language", b"complete_start_letter_count_per_language", "complex_filter_enabled", b"complex_filter_enabled", "gui_search_enabled", b"gui_search_enabled", "max_number_favorite_searches", b"max_number_favorite_searches", "max_number_recent_searches", b"max_number_recent_searches", "max_query_length", b"max_query_length", "recommended_search", b"recommended_search", "search_help_url", b"search_help_url", "show_all_button_enabled", b"show_all_button_enabled", "transfer100_alone_enabled", b"transfer100_alone_enabled", "transfer_warning100_enabled", b"transfer_warning100_enabled", "transfer_warning_alone_enabled", b"transfer_warning_alone_enabled"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["complete_start_letter_count_per_language", b"complete_start_letter_count_per_language", "complex_filter_enabled", b"complex_filter_enabled", "fuzzy_search_language_settings", b"fuzzy_search_language_settings", "gui_search_enabled", b"gui_search_enabled", "max_number_favorite_searches", b"max_number_favorite_searches", "max_number_recent_searches", b"max_number_recent_searches", "max_query_length", b"max_query_length", "recommended_search", b"recommended_search", "search_help_url", b"search_help_url", "show_all_button_enabled", b"show_all_button_enabled", "transfer100_alone_enabled", b"transfer100_alone_enabled", "transfer_warning100_enabled", b"transfer_warning100_enabled", "transfer_warning_alone_enabled", b"transfer_warning_alone_enabled"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -77809,6 +79021,35 @@ class GymBattleAttackProto(_message.Message):
 Global___GymBattleAttackProto: _TypeAlias = GymBattleAttackProto  # noqa: Y015
 
 @_typing.final
+class GymBattleDetailProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RVN_CONNECTION_FIELD_NUMBER: _builtins.int
+    BATTLE_ID_FIELD_NUMBER: _builtins.int
+    SESSION_PLAYER_ID_FIELD_NUMBER: _builtins.int
+    DEFENDER_POKEMON_ID_FIELD_NUMBER: _builtins.int
+    battle_id: _builtins.str
+    session_player_id: _builtins.str
+    defender_pokemon_id: _builtins.int
+    @_builtins.property
+    def rvn_connection(self) -> Global___RvnConnectionProto: ...
+    def __init__(
+        self,
+        *,
+        rvn_connection: Global___RvnConnectionProto | None = ...,
+        battle_id: _builtins.str = ...,
+        session_player_id: _builtins.str = ...,
+        defender_pokemon_id: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["rvn_connection", b"rvn_connection"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_id", b"battle_id", "defender_pokemon_id", b"defender_pokemon_id", "rvn_connection", b"rvn_connection", "session_player_id", b"session_player_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GymBattleDetailProto: _TypeAlias = GymBattleDetailProto  # noqa: Y015
+
+@_typing.final
 class GymBattleProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -77832,6 +79073,44 @@ class GymBattleProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___GymBattleProto: _TypeAlias = GymBattleProto  # noqa: Y015
+
+@_typing.final
+class GymBattleResultsProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _BattleResult:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _BattleResultEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[GymBattleResultsProto._BattleResult.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: GymBattleResultsProto._BattleResult.ValueType  # 0
+        WIN: GymBattleResultsProto._BattleResult.ValueType  # 1
+        LOSS: GymBattleResultsProto._BattleResult.ValueType  # 2
+
+    class BattleResult(_BattleResult, metaclass=_BattleResultEnumTypeWrapper): ...
+    UNSET: GymBattleResultsProto.BattleResult.ValueType  # 0
+    WIN: GymBattleResultsProto.BattleResult.ValueType  # 1
+    LOSS: GymBattleResultsProto.BattleResult.ValueType  # 2
+
+    BATTLE_RESULT_FIELD_NUMBER: _builtins.int
+    GYM_BADGE_FIELD_NUMBER: _builtins.int
+    battle_result: Global___GymBattleResultsProto.BattleResult.ValueType
+    @_builtins.property
+    def gym_badge(self) -> Global___AwardedGymBadge: ...
+    def __init__(
+        self,
+        *,
+        battle_result: Global___GymBattleResultsProto.BattleResult.ValueType = ...,
+        gym_badge: Global___AwardedGymBadge | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["gym_badge", b"gym_badge"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_result", b"battle_result", "gym_badge", b"gym_badge"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GymBattleResultsProto: _TypeAlias = GymBattleResultsProto  # noqa: Y015
 
 @_typing.final
 class GymBattleSettingsProto(_message.Message):
@@ -78679,6 +79958,25 @@ class GymTopperDistanceSettingsProto(_message.Message):
 Global___GymTopperDistanceSettingsProto: _TypeAlias = GymTopperDistanceSettingsProto  # noqa: Y015
 
 @_typing.final
+class GymVNextFeatureFlagsProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    GVN_VERSION_FIELD_NUMBER: _builtins.int
+    gvn_version: _builtins.int
+    def __init__(
+        self,
+        *,
+        gvn_version: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["gvn_version", b"gvn_version"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GymVNextFeatureFlagsProto: _TypeAlias = GymVNextFeatureFlagsProto  # noqa: Y015
+
+@_typing.final
 class HappeningNowSectionProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -78735,21 +80033,6 @@ class HashedKeyProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___HashedKeyProto: _TypeAlias = HashedKeyProto  # noqa: Y015
-
-@_typing.final
-class HeaderHandler(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-
-    def __init__(
-        self,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    def WhichOneof(self, oneof_group: _Never) -> None: ...
-
-Global___HeaderHandler: _TypeAlias = HeaderHandler  # noqa: Y015
 
 @_typing.final
 class HelpshiftSettingsProto(_message.Message):
@@ -79388,6 +80671,7 @@ class HoloholoClientTelemetryOmniProto(_message.Message):
     SOFTSFIDA_TELEMETRY_FIELD_NUMBER: _builtins.int
     MAP_SCREEN_COMPASS_BUTTON_PRESSED_TELEMETRY_FIELD_NUMBER: _builtins.int
     INVENTORY_PERSISTENCE_TELEMETRY_FIELD_NUMBER: _builtins.int
+    DEVICE_HEALTH_TELEMETRY_FIELD_NUMBER: _builtins.int
     SERVER_DATA_FIELD_NUMBER: _builtins.int
     COMMON_FILTERS_FIELD_NUMBER: _builtins.int
     @_builtins.property
@@ -79775,6 +81059,8 @@ class HoloholoClientTelemetryOmniProto(_message.Message):
     @_builtins.property
     def inventory_persistence_telemetry(self) -> Global___InventoryPersistenceTelemetryProto: ...
     @_builtins.property
+    def device_health_telemetry(self) -> Global___DeviceHealthTelemetry: ...
+    @_builtins.property
     def server_data(self) -> Global___PlatformServerData: ...
     @_builtins.property
     def common_filters(self) -> Global___PlatformCommonFilterProto: ...
@@ -79973,14 +81259,15 @@ class HoloholoClientTelemetryOmniProto(_message.Message):
         softsfida_telemetry: Global___SoftSfidaTelemetry | None = ...,
         map_screen_compass_button_pressed_telemetry: Global___MapScreenCompassButtonPressedTelemetry | None = ...,
         inventory_persistence_telemetry: Global___InventoryPersistenceTelemetryProto | None = ...,
+        device_health_telemetry: Global___DeviceHealthTelemetry | None = ...,
         server_data: Global___PlatformServerData | None = ...,
         common_filters: Global___PlatformCommonFilterProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["TelemetryData", b"TelemetryData", "account_deletion_initiated_telemetry", b"account_deletion_initiated_telemetry", "address_book_import_telemetry", b"address_book_import_telemetry", "ar_buddy_multiplayer_session_telemetry", b"ar_buddy_multiplayer_session_telemetry", "ar_mapping_session_telemetry", b"ar_mapping_session_telemetry", "ar_mapping_telemetry", b"ar_mapping_telemetry", "ar_photo_session_telemetry", b"ar_photo_session_telemetry", "asset_bundle_telemetry", b"asset_bundle_telemetry", "asset_poi_download_telemetry", b"asset_poi_download_telemetry", "asset_refresh_telemetry", b"asset_refresh_telemetry", "asset_stream_cache_culled_telemetry", b"asset_stream_cache_culled_telemetry", "asset_stream_download_telemetry", b"asset_stream_download_telemetry", "avatar_items_telemetry", b"avatar_items_telemetry", "blocked_from_gaining_pokemon_by_full_bag_telemetry", b"blocked_from_gaining_pokemon_by_full_bag_telemetry", "blocked_from_gaining_rewards_by_full_bag_telemetry", b"blocked_from_gaining_rewards_by_full_bag_telemetry", "boot_telemetry", b"boot_telemetry", "boot_time", b"boot_time", "buddy_hud_button_pressed_telemetry", b"buddy_hud_button_pressed_telemetry", "buddy_multiplayer_connection_failed_telemetry", b"buddy_multiplayer_connection_failed_telemetry", "buddy_multiplayer_connection_succeeded_telemetry", b"buddy_multiplayer_connection_succeeded_telemetry", "buddy_multiplayer_time_to_get_session_telemetry", b"buddy_multiplayer_time_to_get_session_telemetry", "camera_permission_prompt_telemetry", b"camera_permission_prompt_telemetry", "catch_card_telemetry", b"catch_card_telemetry", "change_ar_telemetry", b"change_ar_telemetry", "change_online_status_telemetry", b"change_online_status_telemetry", "client_settings_telemetry", b"client_settings_telemetry", "client_toggle_settings_telemetry", b"client_toggle_settings_telemetry", "combat_hub_entrance_telemetry", b"combat_hub_entrance_telemetry", "combat_minigame_telemetry", b"combat_minigame_telemetry", "common_filters", b"common_filters", "completed_max_battle_telemetry", b"completed_max_battle_telemetry", "completed_raid_telemetry", b"completed_raid_telemetry", "daily_adventure_incense_telemetry", b"daily_adventure_incense_telemetry", "deep_linking_telemetry", b"deep_linking_telemetry", "device_compatible_telemetry", b"device_compatible_telemetry", "device_os_telemetry", b"device_os_telemetry", "device_service_toggle", b"device_service_toggle", "device_specifications_telemetry", b"device_specifications_telemetry", "download_all_assets_telemetry", b"download_all_assets_telemetry", "egg_hatch_telemetry", b"egg_hatch_telemetry", "encounter_last_pokeball_used_telemetry", b"encounter_last_pokeball_used_telemetry", "encounter_pokemon_caught_telemetry", b"encounter_pokemon_caught_telemetry", "encounter_pokemon_telemetry", b"encounter_pokemon_telemetry", "encountered_pokemon_telemetry", b"encountered_pokemon_telemetry", "entered_max_battle_lobby_telemetry", b"entered_max_battle_lobby_telemetry", "entered_raid_lobby_telemetry", b"entered_raid_lobby_telemetry", "entry_telemetry", b"entry_telemetry", "exit_flow_telemetry", b"exit_flow_telemetry", "feed_pokemon_telemetry", b"feed_pokemon_telemetry", "field_effect_telemetry", b"field_effect_telemetry", "fieldbook_telemetry", b"fieldbook_telemetry", "follower_pokemon_tapped_telemetry", b"follower_pokemon_tapped_telemetry", "fort_update_latency_telemetry", b"fort_update_latency_telemetry", "frame_auto_applied_telemetry", b"frame_auto_applied_telemetry", "frame_rate", b"frame_rate", "frame_removed_telemetry", b"frame_removed_telemetry", "generic_click_telemetry", b"generic_click_telemetry", "get_started_tap_telemetry", b"get_started_tap_telemetry", "graphics_capabilities_telemetry", b"graphics_capabilities_telemetry", "home_widget_telemetry", b"home_widget_telemetry", "image_gallery_telemetry", b"image_gallery_telemetry", "incubated_egg_telemetry", b"incubated_egg_telemetry", "invasion_telemetry", b"invasion_telemetry", "inventory_persistence_telemetry", b"inventory_persistence_telemetry", "iris_social_event_telemetry", b"iris_social_event_telemetry", "item_deleted_telemetry", b"item_deleted_telemetry", "item_telemetry", b"item_telemetry", "language_telemetry", b"language_telemetry", "leave_interaction_range_telemetry", b"leave_interaction_range_telemetry", "leave_point_of_interest_telemetry", b"leave_point_of_interest_telemetry", "login_action_telemetry", b"login_action_telemetry", "main_menu_battle_opened_telemetry", b"main_menu_battle_opened_telemetry", "main_menu_events_opened_telemetry", b"main_menu_events_opened_telemetry", "main_menu_items_opened_telemetry", b"main_menu_items_opened_telemetry", "main_menu_news_opened_telemetry", b"main_menu_news_opened_telemetry", "main_menu_opened_telemetry", b"main_menu_opened_telemetry", "main_menu_pokedex_opened_telemetry", b"main_menu_pokedex_opened_telemetry", "main_menu_pokemon_opened_telemetry", b"main_menu_pokemon_opened_telemetry", "main_menu_settings_opened_telemetry", b"main_menu_settings_opened_telemetry", "main_menu_shop_opened_telemetry", b"main_menu_shop_opened_telemetry", "main_menu_whats_your_favorite_opened_telemetry", b"main_menu_whats_your_favorite_opened_telemetry", "map_righthand_icons_telemetry", b"map_righthand_icons_telemetry", "map_screen_compass_button_pressed_telemetry", b"map_screen_compass_button_pressed_telemetry", "missing_translation_telemetry", b"missing_translation_telemetry", "monodepth_download_telemetry", b"monodepth_download_telemetry", "nearby_menu_opened_telemetry", b"nearby_menu_opened_telemetry", "nearby_menu_pokemon_stop_tracking_pokemon_telemetry", b"nearby_menu_pokemon_stop_tracking_pokemon_telemetry", "nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", b"nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", "nearby_menu_pokemon_tab_tap_pokemon_telemetry", b"nearby_menu_pokemon_tab_tap_pokemon_telemetry", "nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", b"nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", "nearby_menu_powerspot_tab_view_pressed_telemetry", b"nearby_menu_powerspot_tab_view_pressed_telemetry", "nearby_menu_raid_tab_open_ongoing_raid_telemetry", b"nearby_menu_raid_tab_open_ongoing_raid_telemetry", "nearby_menu_raid_tab_open_rsvp_raid_telemetry", b"nearby_menu_raid_tab_open_rsvp_raid_telemetry", "nearby_menu_raid_tab_stop_tracking_raid_telemetry", b"nearby_menu_raid_tab_stop_tracking_raid_telemetry", "nearby_menu_raid_tab_view_on_map_telemetry", b"nearby_menu_raid_tab_view_on_map_telemetry", "nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", b"nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", "nearby_pokemon_tab_focused_telemetry", b"nearby_pokemon_tab_focused_telemetry", "nearby_power_spot_tab_focused_telemetry", b"nearby_power_spot_tab_focused_telemetry", "nearby_raid_tab_focused_telemetry", b"nearby_raid_tab_focused_telemetry", "nearby_route_tab_focused_telemetry", b"nearby_route_tab_focused_telemetry", "nearby_rsvp_tab_focused_telemetry", b"nearby_rsvp_tab_focused_telemetry", "network_check_telemetry", b"network_check_telemetry", "niantic_profile_telemetry", b"niantic_profile_telemetry", "notification_permissions_telemetry", b"notification_permissions_telemetry", "onboarding_telemetry", b"onboarding_telemetry", "open_campfire_map_telemetry", b"open_campfire_map_telemetry", "percent_scrolled_telemetry", b"percent_scrolled_telemetry", "permissions_flow", b"permissions_flow", "photo_error_telemetry", b"photo_error_telemetry", "photo_start_telemetry", b"photo_start_telemetry", "photo_taken_telemetry", b"photo_taken_telemetry", "player_hud_notification_click_telemetry", b"player_hud_notification_click_telemetry", "player_profile_buddy_history_opened_telemetry", b"player_profile_buddy_history_opened_telemetry", "player_profile_exited_telemetry", b"player_profile_exited_telemetry", "player_profile_friends_tab_focused_telemetry", b"player_profile_friends_tab_focused_telemetry", "player_profile_journal_opened_telemetry", b"player_profile_journal_opened_telemetry", "player_profile_me_tab_focused_telemetry", b"player_profile_me_tab_focused_telemetry", "player_profile_opened_telemetry", b"player_profile_opened_telemetry", "player_profile_scrapbook_opened_telemetry", b"player_profile_scrapbook_opened_telemetry", "player_profile_social_tab_focused_telemetry", b"player_profile_social_tab_focused_telemetry", "player_profile_style_shop_opened_telemetry", b"player_profile_style_shop_opened_telemetry", "player_shown_level_up_share_screen_telemetry", b"player_shown_level_up_share_screen_telemetry", "poke_stop_spun_telemetry", b"poke_stop_spun_telemetry", "pokedex_category_selected_telemetry", b"pokedex_category_selected_telemetry", "pokedex_filter_selected_telemetry", b"pokedex_filter_selected_telemetry", "pokedex_pokemon_selected_telemetry", b"pokedex_pokemon_selected_telemetry", "pokedex_region_selected_telemetry", b"pokedex_region_selected_telemetry", "pokedex_see_all_button_pressed_telemetry", b"pokedex_see_all_button_pressed_telemetry", "pokedex_session_telemetry", b"pokedex_session_telemetry", "pokemon_go_plus_telemetry", b"pokemon_go_plus_telemetry", "pokemon_home_telemetry", b"pokemon_home_telemetry", "pokemon_info_gui_action_menu_appraise_telemetry", b"pokemon_info_gui_action_menu_appraise_telemetry", "pokemon_info_gui_action_menu_candy_to_xl_telemetry", b"pokemon_info_gui_action_menu_candy_to_xl_telemetry", "pokemon_info_gui_action_menu_catch_card_telemetry", b"pokemon_info_gui_action_menu_catch_card_telemetry", "pokemon_info_gui_action_menu_favorite_telemetry", b"pokemon_info_gui_action_menu_favorite_telemetry", "pokemon_info_gui_action_menu_items_telemetry", b"pokemon_info_gui_action_menu_items_telemetry", "pokemon_info_gui_action_menu_pokedex_telemetry", b"pokemon_info_gui_action_menu_pokedex_telemetry", "pokemon_info_gui_action_menu_tag_telemetry", b"pokemon_info_gui_action_menu_tag_telemetry", "pokemon_info_gui_action_menu_transfer_confirmed_telemetry", b"pokemon_info_gui_action_menu_transfer_confirmed_telemetry", "pokemon_info_gui_action_menu_transfer_telemetry", b"pokemon_info_gui_action_menu_transfer_telemetry", "pokemon_info_gui_action_menu_unfavorite_telemetry", b"pokemon_info_gui_action_menu_unfavorite_telemetry", "pokemon_info_gui_opened_telemetry", b"pokemon_info_gui_opened_telemetry", "pokemon_load_delay", b"pokemon_load_delay", "pokemon_not_supported_telemetry", b"pokemon_not_supported_telemetry", "pokemon_search_telemetry", b"pokemon_search_telemetry", "pokemon_select_telemetry", b"pokemon_select_telemetry", "popular_rsvp_notification_telemetry", b"popular_rsvp_notification_telemetry", "postcard_book_telemetry", b"postcard_book_telemetry", "push_gateway_telemetry", b"push_gateway_telemetry", "push_gateway_upstream_error_telemetry", b"push_gateway_upstream_error_telemetry", "push_notification_telemetry", b"push_notification_telemetry", "quest_button_pressed_telemetry", b"quest_button_pressed_telemetry", "quest_dialog_telemetry", b"quest_dialog_telemetry", "quest_list_telemetry", b"quest_list_telemetry", "raid_egg_notification_telemetry", b"raid_egg_notification_telemetry", "raid_telemetry", b"raid_telemetry", "read_point_of_interest_description_telemetry", b"read_point_of_interest_description_telemetry", "referral_telemetry", b"referral_telemetry", "remote_raid_telemetry", b"remote_raid_telemetry", "route_discovery_telemetry", b"route_discovery_telemetry", "route_error_telemetry", b"route_error_telemetry", "route_play_tappable_spawned_telemetry", b"route_play_tappable_spawned_telemetry", "rpc_timing_telemetry", b"rpc_timing_telemetry", "screen_resolution_telemetry", b"screen_resolution_telemetry", "server_data", b"server_data", "share_action_telemetry", b"share_action_telemetry", "shopping_page_click_telemetry", b"shopping_page_click_telemetry", "shopping_page_scroll_telemetry", b"shopping_page_scroll_telemetry", "showcase_details_telemetry", b"showcase_details_telemetry", "showcase_rewards_telemetry", b"showcase_rewards_telemetry", "sign_in_action_telemetry", b"sign_in_action_telemetry", "size_record_break_telemetry", b"size_record_break_telemetry", "social_gift_count_telemetry", b"social_gift_count_telemetry", "social_inbox_telemetry", b"social_inbox_telemetry", "social_telemetry", b"social_telemetry", "softsfida_telemetry", b"softsfida_telemetry", "started_max_battle_telemetry", b"started_max_battle_telemetry", "started_raid_telemetry", b"started_raid_telemetry", "sticker_added_telemetry", b"sticker_added_telemetry", "summary_screen_view_telemetry", b"summary_screen_view_telemetry", "time_to_playable_telemetry", b"time_to_playable_telemetry", "today_inner_tab_focused_telemetry", b"today_inner_tab_focused_telemetry", "today_outer_tab_focused_telemetry", b"today_outer_tab_focused_telemetry", "today_view_opened_telemetry", b"today_view_opened_telemetry", "tracked_pokemon_push_notification_telemetry", b"tracked_pokemon_push_notification_telemetry", "tutorial_telemetry", b"tutorial_telemetry", "tutorial_viewed_telemetry", b"tutorial_viewed_telemetry", "update_combat_response_time_telemetry", b"update_combat_response_time_telemetry", "upload_management_telemetry", b"upload_management_telemetry", "user_attributes", b"user_attributes", "user_issue_weather_report", b"user_issue_weather_report", "username_suggestion_telemetry", b"username_suggestion_telemetry", "view_point_of_interest_image_telemetry", b"view_point_of_interest_image_telemetry", "wayspot_edit_telemetry", b"wayspot_edit_telemetry", "web_telemetry", b"web_telemetry"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["TelemetryData", b"TelemetryData", "account_deletion_initiated_telemetry", b"account_deletion_initiated_telemetry", "address_book_import_telemetry", b"address_book_import_telemetry", "ar_buddy_multiplayer_session_telemetry", b"ar_buddy_multiplayer_session_telemetry", "ar_mapping_session_telemetry", b"ar_mapping_session_telemetry", "ar_mapping_telemetry", b"ar_mapping_telemetry", "ar_photo_session_telemetry", b"ar_photo_session_telemetry", "asset_bundle_telemetry", b"asset_bundle_telemetry", "asset_poi_download_telemetry", b"asset_poi_download_telemetry", "asset_refresh_telemetry", b"asset_refresh_telemetry", "asset_stream_cache_culled_telemetry", b"asset_stream_cache_culled_telemetry", "asset_stream_download_telemetry", b"asset_stream_download_telemetry", "avatar_items_telemetry", b"avatar_items_telemetry", "blocked_from_gaining_pokemon_by_full_bag_telemetry", b"blocked_from_gaining_pokemon_by_full_bag_telemetry", "blocked_from_gaining_rewards_by_full_bag_telemetry", b"blocked_from_gaining_rewards_by_full_bag_telemetry", "boot_telemetry", b"boot_telemetry", "boot_time", b"boot_time", "buddy_hud_button_pressed_telemetry", b"buddy_hud_button_pressed_telemetry", "buddy_multiplayer_connection_failed_telemetry", b"buddy_multiplayer_connection_failed_telemetry", "buddy_multiplayer_connection_succeeded_telemetry", b"buddy_multiplayer_connection_succeeded_telemetry", "buddy_multiplayer_time_to_get_session_telemetry", b"buddy_multiplayer_time_to_get_session_telemetry", "camera_permission_prompt_telemetry", b"camera_permission_prompt_telemetry", "catch_card_telemetry", b"catch_card_telemetry", "change_ar_telemetry", b"change_ar_telemetry", "change_online_status_telemetry", b"change_online_status_telemetry", "client_settings_telemetry", b"client_settings_telemetry", "client_toggle_settings_telemetry", b"client_toggle_settings_telemetry", "combat_hub_entrance_telemetry", b"combat_hub_entrance_telemetry", "combat_minigame_telemetry", b"combat_minigame_telemetry", "common_filters", b"common_filters", "completed_max_battle_telemetry", b"completed_max_battle_telemetry", "completed_raid_telemetry", b"completed_raid_telemetry", "daily_adventure_incense_telemetry", b"daily_adventure_incense_telemetry", "deep_linking_telemetry", b"deep_linking_telemetry", "device_compatible_telemetry", b"device_compatible_telemetry", "device_health_telemetry", b"device_health_telemetry", "device_os_telemetry", b"device_os_telemetry", "device_service_toggle", b"device_service_toggle", "device_specifications_telemetry", b"device_specifications_telemetry", "download_all_assets_telemetry", b"download_all_assets_telemetry", "egg_hatch_telemetry", b"egg_hatch_telemetry", "encounter_last_pokeball_used_telemetry", b"encounter_last_pokeball_used_telemetry", "encounter_pokemon_caught_telemetry", b"encounter_pokemon_caught_telemetry", "encounter_pokemon_telemetry", b"encounter_pokemon_telemetry", "encountered_pokemon_telemetry", b"encountered_pokemon_telemetry", "entered_max_battle_lobby_telemetry", b"entered_max_battle_lobby_telemetry", "entered_raid_lobby_telemetry", b"entered_raid_lobby_telemetry", "entry_telemetry", b"entry_telemetry", "exit_flow_telemetry", b"exit_flow_telemetry", "feed_pokemon_telemetry", b"feed_pokemon_telemetry", "field_effect_telemetry", b"field_effect_telemetry", "fieldbook_telemetry", b"fieldbook_telemetry", "follower_pokemon_tapped_telemetry", b"follower_pokemon_tapped_telemetry", "fort_update_latency_telemetry", b"fort_update_latency_telemetry", "frame_auto_applied_telemetry", b"frame_auto_applied_telemetry", "frame_rate", b"frame_rate", "frame_removed_telemetry", b"frame_removed_telemetry", "generic_click_telemetry", b"generic_click_telemetry", "get_started_tap_telemetry", b"get_started_tap_telemetry", "graphics_capabilities_telemetry", b"graphics_capabilities_telemetry", "home_widget_telemetry", b"home_widget_telemetry", "image_gallery_telemetry", b"image_gallery_telemetry", "incubated_egg_telemetry", b"incubated_egg_telemetry", "invasion_telemetry", b"invasion_telemetry", "inventory_persistence_telemetry", b"inventory_persistence_telemetry", "iris_social_event_telemetry", b"iris_social_event_telemetry", "item_deleted_telemetry", b"item_deleted_telemetry", "item_telemetry", b"item_telemetry", "language_telemetry", b"language_telemetry", "leave_interaction_range_telemetry", b"leave_interaction_range_telemetry", "leave_point_of_interest_telemetry", b"leave_point_of_interest_telemetry", "login_action_telemetry", b"login_action_telemetry", "main_menu_battle_opened_telemetry", b"main_menu_battle_opened_telemetry", "main_menu_events_opened_telemetry", b"main_menu_events_opened_telemetry", "main_menu_items_opened_telemetry", b"main_menu_items_opened_telemetry", "main_menu_news_opened_telemetry", b"main_menu_news_opened_telemetry", "main_menu_opened_telemetry", b"main_menu_opened_telemetry", "main_menu_pokedex_opened_telemetry", b"main_menu_pokedex_opened_telemetry", "main_menu_pokemon_opened_telemetry", b"main_menu_pokemon_opened_telemetry", "main_menu_settings_opened_telemetry", b"main_menu_settings_opened_telemetry", "main_menu_shop_opened_telemetry", b"main_menu_shop_opened_telemetry", "main_menu_whats_your_favorite_opened_telemetry", b"main_menu_whats_your_favorite_opened_telemetry", "map_righthand_icons_telemetry", b"map_righthand_icons_telemetry", "map_screen_compass_button_pressed_telemetry", b"map_screen_compass_button_pressed_telemetry", "missing_translation_telemetry", b"missing_translation_telemetry", "monodepth_download_telemetry", b"monodepth_download_telemetry", "nearby_menu_opened_telemetry", b"nearby_menu_opened_telemetry", "nearby_menu_pokemon_stop_tracking_pokemon_telemetry", b"nearby_menu_pokemon_stop_tracking_pokemon_telemetry", "nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", b"nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", "nearby_menu_pokemon_tab_tap_pokemon_telemetry", b"nearby_menu_pokemon_tab_tap_pokemon_telemetry", "nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", b"nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", "nearby_menu_powerspot_tab_view_pressed_telemetry", b"nearby_menu_powerspot_tab_view_pressed_telemetry", "nearby_menu_raid_tab_open_ongoing_raid_telemetry", b"nearby_menu_raid_tab_open_ongoing_raid_telemetry", "nearby_menu_raid_tab_open_rsvp_raid_telemetry", b"nearby_menu_raid_tab_open_rsvp_raid_telemetry", "nearby_menu_raid_tab_stop_tracking_raid_telemetry", b"nearby_menu_raid_tab_stop_tracking_raid_telemetry", "nearby_menu_raid_tab_view_on_map_telemetry", b"nearby_menu_raid_tab_view_on_map_telemetry", "nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", b"nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", "nearby_pokemon_tab_focused_telemetry", b"nearby_pokemon_tab_focused_telemetry", "nearby_power_spot_tab_focused_telemetry", b"nearby_power_spot_tab_focused_telemetry", "nearby_raid_tab_focused_telemetry", b"nearby_raid_tab_focused_telemetry", "nearby_route_tab_focused_telemetry", b"nearby_route_tab_focused_telemetry", "nearby_rsvp_tab_focused_telemetry", b"nearby_rsvp_tab_focused_telemetry", "network_check_telemetry", b"network_check_telemetry", "niantic_profile_telemetry", b"niantic_profile_telemetry", "notification_permissions_telemetry", b"notification_permissions_telemetry", "onboarding_telemetry", b"onboarding_telemetry", "open_campfire_map_telemetry", b"open_campfire_map_telemetry", "percent_scrolled_telemetry", b"percent_scrolled_telemetry", "permissions_flow", b"permissions_flow", "photo_error_telemetry", b"photo_error_telemetry", "photo_start_telemetry", b"photo_start_telemetry", "photo_taken_telemetry", b"photo_taken_telemetry", "player_hud_notification_click_telemetry", b"player_hud_notification_click_telemetry", "player_profile_buddy_history_opened_telemetry", b"player_profile_buddy_history_opened_telemetry", "player_profile_exited_telemetry", b"player_profile_exited_telemetry", "player_profile_friends_tab_focused_telemetry", b"player_profile_friends_tab_focused_telemetry", "player_profile_journal_opened_telemetry", b"player_profile_journal_opened_telemetry", "player_profile_me_tab_focused_telemetry", b"player_profile_me_tab_focused_telemetry", "player_profile_opened_telemetry", b"player_profile_opened_telemetry", "player_profile_scrapbook_opened_telemetry", b"player_profile_scrapbook_opened_telemetry", "player_profile_social_tab_focused_telemetry", b"player_profile_social_tab_focused_telemetry", "player_profile_style_shop_opened_telemetry", b"player_profile_style_shop_opened_telemetry", "player_shown_level_up_share_screen_telemetry", b"player_shown_level_up_share_screen_telemetry", "poke_stop_spun_telemetry", b"poke_stop_spun_telemetry", "pokedex_category_selected_telemetry", b"pokedex_category_selected_telemetry", "pokedex_filter_selected_telemetry", b"pokedex_filter_selected_telemetry", "pokedex_pokemon_selected_telemetry", b"pokedex_pokemon_selected_telemetry", "pokedex_region_selected_telemetry", b"pokedex_region_selected_telemetry", "pokedex_see_all_button_pressed_telemetry", b"pokedex_see_all_button_pressed_telemetry", "pokedex_session_telemetry", b"pokedex_session_telemetry", "pokemon_go_plus_telemetry", b"pokemon_go_plus_telemetry", "pokemon_home_telemetry", b"pokemon_home_telemetry", "pokemon_info_gui_action_menu_appraise_telemetry", b"pokemon_info_gui_action_menu_appraise_telemetry", "pokemon_info_gui_action_menu_candy_to_xl_telemetry", b"pokemon_info_gui_action_menu_candy_to_xl_telemetry", "pokemon_info_gui_action_menu_catch_card_telemetry", b"pokemon_info_gui_action_menu_catch_card_telemetry", "pokemon_info_gui_action_menu_favorite_telemetry", b"pokemon_info_gui_action_menu_favorite_telemetry", "pokemon_info_gui_action_menu_items_telemetry", b"pokemon_info_gui_action_menu_items_telemetry", "pokemon_info_gui_action_menu_pokedex_telemetry", b"pokemon_info_gui_action_menu_pokedex_telemetry", "pokemon_info_gui_action_menu_tag_telemetry", b"pokemon_info_gui_action_menu_tag_telemetry", "pokemon_info_gui_action_menu_transfer_confirmed_telemetry", b"pokemon_info_gui_action_menu_transfer_confirmed_telemetry", "pokemon_info_gui_action_menu_transfer_telemetry", b"pokemon_info_gui_action_menu_transfer_telemetry", "pokemon_info_gui_action_menu_unfavorite_telemetry", b"pokemon_info_gui_action_menu_unfavorite_telemetry", "pokemon_info_gui_opened_telemetry", b"pokemon_info_gui_opened_telemetry", "pokemon_load_delay", b"pokemon_load_delay", "pokemon_not_supported_telemetry", b"pokemon_not_supported_telemetry", "pokemon_search_telemetry", b"pokemon_search_telemetry", "pokemon_select_telemetry", b"pokemon_select_telemetry", "popular_rsvp_notification_telemetry", b"popular_rsvp_notification_telemetry", "postcard_book_telemetry", b"postcard_book_telemetry", "push_gateway_telemetry", b"push_gateway_telemetry", "push_gateway_upstream_error_telemetry", b"push_gateway_upstream_error_telemetry", "push_notification_telemetry", b"push_notification_telemetry", "quest_button_pressed_telemetry", b"quest_button_pressed_telemetry", "quest_dialog_telemetry", b"quest_dialog_telemetry", "quest_list_telemetry", b"quest_list_telemetry", "raid_egg_notification_telemetry", b"raid_egg_notification_telemetry", "raid_telemetry", b"raid_telemetry", "read_point_of_interest_description_telemetry", b"read_point_of_interest_description_telemetry", "referral_telemetry", b"referral_telemetry", "remote_raid_telemetry", b"remote_raid_telemetry", "route_discovery_telemetry", b"route_discovery_telemetry", "route_error_telemetry", b"route_error_telemetry", "route_play_tappable_spawned_telemetry", b"route_play_tappable_spawned_telemetry", "rpc_timing_telemetry", b"rpc_timing_telemetry", "screen_resolution_telemetry", b"screen_resolution_telemetry", "server_data", b"server_data", "share_action_telemetry", b"share_action_telemetry", "shopping_page_click_telemetry", b"shopping_page_click_telemetry", "shopping_page_scroll_telemetry", b"shopping_page_scroll_telemetry", "showcase_details_telemetry", b"showcase_details_telemetry", "showcase_rewards_telemetry", b"showcase_rewards_telemetry", "sign_in_action_telemetry", b"sign_in_action_telemetry", "size_record_break_telemetry", b"size_record_break_telemetry", "social_gift_count_telemetry", b"social_gift_count_telemetry", "social_inbox_telemetry", b"social_inbox_telemetry", "social_telemetry", b"social_telemetry", "softsfida_telemetry", b"softsfida_telemetry", "started_max_battle_telemetry", b"started_max_battle_telemetry", "started_raid_telemetry", b"started_raid_telemetry", "sticker_added_telemetry", b"sticker_added_telemetry", "summary_screen_view_telemetry", b"summary_screen_view_telemetry", "time_to_playable_telemetry", b"time_to_playable_telemetry", "today_inner_tab_focused_telemetry", b"today_inner_tab_focused_telemetry", "today_outer_tab_focused_telemetry", b"today_outer_tab_focused_telemetry", "today_view_opened_telemetry", b"today_view_opened_telemetry", "tracked_pokemon_push_notification_telemetry", b"tracked_pokemon_push_notification_telemetry", "tutorial_telemetry", b"tutorial_telemetry", "tutorial_viewed_telemetry", b"tutorial_viewed_telemetry", "update_combat_response_time_telemetry", b"update_combat_response_time_telemetry", "upload_management_telemetry", b"upload_management_telemetry", "user_attributes", b"user_attributes", "user_issue_weather_report", b"user_issue_weather_report", "username_suggestion_telemetry", b"username_suggestion_telemetry", "view_point_of_interest_image_telemetry", b"view_point_of_interest_image_telemetry", "wayspot_edit_telemetry", b"wayspot_edit_telemetry", "web_telemetry", b"web_telemetry"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["TelemetryData", b"TelemetryData", "account_deletion_initiated_telemetry", b"account_deletion_initiated_telemetry", "address_book_import_telemetry", b"address_book_import_telemetry", "ar_buddy_multiplayer_session_telemetry", b"ar_buddy_multiplayer_session_telemetry", "ar_mapping_session_telemetry", b"ar_mapping_session_telemetry", "ar_mapping_telemetry", b"ar_mapping_telemetry", "ar_photo_session_telemetry", b"ar_photo_session_telemetry", "asset_bundle_telemetry", b"asset_bundle_telemetry", "asset_poi_download_telemetry", b"asset_poi_download_telemetry", "asset_refresh_telemetry", b"asset_refresh_telemetry", "asset_stream_cache_culled_telemetry", b"asset_stream_cache_culled_telemetry", "asset_stream_download_telemetry", b"asset_stream_download_telemetry", "avatar_items_telemetry", b"avatar_items_telemetry", "blocked_from_gaining_pokemon_by_full_bag_telemetry", b"blocked_from_gaining_pokemon_by_full_bag_telemetry", "blocked_from_gaining_rewards_by_full_bag_telemetry", b"blocked_from_gaining_rewards_by_full_bag_telemetry", "boot_telemetry", b"boot_telemetry", "boot_time", b"boot_time", "buddy_hud_button_pressed_telemetry", b"buddy_hud_button_pressed_telemetry", "buddy_multiplayer_connection_failed_telemetry", b"buddy_multiplayer_connection_failed_telemetry", "buddy_multiplayer_connection_succeeded_telemetry", b"buddy_multiplayer_connection_succeeded_telemetry", "buddy_multiplayer_time_to_get_session_telemetry", b"buddy_multiplayer_time_to_get_session_telemetry", "camera_permission_prompt_telemetry", b"camera_permission_prompt_telemetry", "catch_card_telemetry", b"catch_card_telemetry", "change_ar_telemetry", b"change_ar_telemetry", "change_online_status_telemetry", b"change_online_status_telemetry", "client_settings_telemetry", b"client_settings_telemetry", "client_toggle_settings_telemetry", b"client_toggle_settings_telemetry", "combat_hub_entrance_telemetry", b"combat_hub_entrance_telemetry", "combat_minigame_telemetry", b"combat_minigame_telemetry", "common_filters", b"common_filters", "completed_max_battle_telemetry", b"completed_max_battle_telemetry", "completed_raid_telemetry", b"completed_raid_telemetry", "daily_adventure_incense_telemetry", b"daily_adventure_incense_telemetry", "deep_linking_telemetry", b"deep_linking_telemetry", "device_compatible_telemetry", b"device_compatible_telemetry", "device_os_telemetry", b"device_os_telemetry", "device_service_toggle", b"device_service_toggle", "device_specifications_telemetry", b"device_specifications_telemetry", "download_all_assets_telemetry", b"download_all_assets_telemetry", "egg_hatch_telemetry", b"egg_hatch_telemetry", "encounter_last_pokeball_used_telemetry", b"encounter_last_pokeball_used_telemetry", "encounter_pokemon_caught_telemetry", b"encounter_pokemon_caught_telemetry", "encounter_pokemon_telemetry", b"encounter_pokemon_telemetry", "encountered_pokemon_telemetry", b"encountered_pokemon_telemetry", "entered_max_battle_lobby_telemetry", b"entered_max_battle_lobby_telemetry", "entered_raid_lobby_telemetry", b"entered_raid_lobby_telemetry", "entry_telemetry", b"entry_telemetry", "exit_flow_telemetry", b"exit_flow_telemetry", "feed_pokemon_telemetry", b"feed_pokemon_telemetry", "field_effect_telemetry", b"field_effect_telemetry", "fieldbook_telemetry", b"fieldbook_telemetry", "follower_pokemon_tapped_telemetry", b"follower_pokemon_tapped_telemetry", "fort_update_latency_telemetry", b"fort_update_latency_telemetry", "frame_auto_applied_telemetry", b"frame_auto_applied_telemetry", "frame_rate", b"frame_rate", "frame_removed_telemetry", b"frame_removed_telemetry", "generic_click_telemetry", b"generic_click_telemetry", "get_started_tap_telemetry", b"get_started_tap_telemetry", "graphics_capabilities_telemetry", b"graphics_capabilities_telemetry", "home_widget_telemetry", b"home_widget_telemetry", "image_gallery_telemetry", b"image_gallery_telemetry", "incubated_egg_telemetry", b"incubated_egg_telemetry", "invasion_telemetry", b"invasion_telemetry", "inventory_persistence_telemetry", b"inventory_persistence_telemetry", "iris_social_event_telemetry", b"iris_social_event_telemetry", "item_deleted_telemetry", b"item_deleted_telemetry", "item_telemetry", b"item_telemetry", "language_telemetry", b"language_telemetry", "leave_interaction_range_telemetry", b"leave_interaction_range_telemetry", "leave_point_of_interest_telemetry", b"leave_point_of_interest_telemetry", "login_action_telemetry", b"login_action_telemetry", "main_menu_battle_opened_telemetry", b"main_menu_battle_opened_telemetry", "main_menu_events_opened_telemetry", b"main_menu_events_opened_telemetry", "main_menu_items_opened_telemetry", b"main_menu_items_opened_telemetry", "main_menu_news_opened_telemetry", b"main_menu_news_opened_telemetry", "main_menu_opened_telemetry", b"main_menu_opened_telemetry", "main_menu_pokedex_opened_telemetry", b"main_menu_pokedex_opened_telemetry", "main_menu_pokemon_opened_telemetry", b"main_menu_pokemon_opened_telemetry", "main_menu_settings_opened_telemetry", b"main_menu_settings_opened_telemetry", "main_menu_shop_opened_telemetry", b"main_menu_shop_opened_telemetry", "main_menu_whats_your_favorite_opened_telemetry", b"main_menu_whats_your_favorite_opened_telemetry", "map_righthand_icons_telemetry", b"map_righthand_icons_telemetry", "map_screen_compass_button_pressed_telemetry", b"map_screen_compass_button_pressed_telemetry", "missing_translation_telemetry", b"missing_translation_telemetry", "monodepth_download_telemetry", b"monodepth_download_telemetry", "nearby_menu_opened_telemetry", b"nearby_menu_opened_telemetry", "nearby_menu_pokemon_stop_tracking_pokemon_telemetry", b"nearby_menu_pokemon_stop_tracking_pokemon_telemetry", "nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", b"nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", "nearby_menu_pokemon_tab_tap_pokemon_telemetry", b"nearby_menu_pokemon_tab_tap_pokemon_telemetry", "nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", b"nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", "nearby_menu_powerspot_tab_view_pressed_telemetry", b"nearby_menu_powerspot_tab_view_pressed_telemetry", "nearby_menu_raid_tab_open_ongoing_raid_telemetry", b"nearby_menu_raid_tab_open_ongoing_raid_telemetry", "nearby_menu_raid_tab_open_rsvp_raid_telemetry", b"nearby_menu_raid_tab_open_rsvp_raid_telemetry", "nearby_menu_raid_tab_stop_tracking_raid_telemetry", b"nearby_menu_raid_tab_stop_tracking_raid_telemetry", "nearby_menu_raid_tab_view_on_map_telemetry", b"nearby_menu_raid_tab_view_on_map_telemetry", "nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", b"nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", "nearby_pokemon_tab_focused_telemetry", b"nearby_pokemon_tab_focused_telemetry", "nearby_power_spot_tab_focused_telemetry", b"nearby_power_spot_tab_focused_telemetry", "nearby_raid_tab_focused_telemetry", b"nearby_raid_tab_focused_telemetry", "nearby_route_tab_focused_telemetry", b"nearby_route_tab_focused_telemetry", "nearby_rsvp_tab_focused_telemetry", b"nearby_rsvp_tab_focused_telemetry", "network_check_telemetry", b"network_check_telemetry", "niantic_profile_telemetry", b"niantic_profile_telemetry", "notification_permissions_telemetry", b"notification_permissions_telemetry", "onboarding_telemetry", b"onboarding_telemetry", "open_campfire_map_telemetry", b"open_campfire_map_telemetry", "percent_scrolled_telemetry", b"percent_scrolled_telemetry", "permissions_flow", b"permissions_flow", "photo_error_telemetry", b"photo_error_telemetry", "photo_start_telemetry", b"photo_start_telemetry", "photo_taken_telemetry", b"photo_taken_telemetry", "player_hud_notification_click_telemetry", b"player_hud_notification_click_telemetry", "player_profile_buddy_history_opened_telemetry", b"player_profile_buddy_history_opened_telemetry", "player_profile_exited_telemetry", b"player_profile_exited_telemetry", "player_profile_friends_tab_focused_telemetry", b"player_profile_friends_tab_focused_telemetry", "player_profile_journal_opened_telemetry", b"player_profile_journal_opened_telemetry", "player_profile_me_tab_focused_telemetry", b"player_profile_me_tab_focused_telemetry", "player_profile_opened_telemetry", b"player_profile_opened_telemetry", "player_profile_scrapbook_opened_telemetry", b"player_profile_scrapbook_opened_telemetry", "player_profile_social_tab_focused_telemetry", b"player_profile_social_tab_focused_telemetry", "player_profile_style_shop_opened_telemetry", b"player_profile_style_shop_opened_telemetry", "player_shown_level_up_share_screen_telemetry", b"player_shown_level_up_share_screen_telemetry", "poke_stop_spun_telemetry", b"poke_stop_spun_telemetry", "pokedex_category_selected_telemetry", b"pokedex_category_selected_telemetry", "pokedex_filter_selected_telemetry", b"pokedex_filter_selected_telemetry", "pokedex_pokemon_selected_telemetry", b"pokedex_pokemon_selected_telemetry", "pokedex_region_selected_telemetry", b"pokedex_region_selected_telemetry", "pokedex_see_all_button_pressed_telemetry", b"pokedex_see_all_button_pressed_telemetry", "pokedex_session_telemetry", b"pokedex_session_telemetry", "pokemon_go_plus_telemetry", b"pokemon_go_plus_telemetry", "pokemon_home_telemetry", b"pokemon_home_telemetry", "pokemon_info_gui_action_menu_appraise_telemetry", b"pokemon_info_gui_action_menu_appraise_telemetry", "pokemon_info_gui_action_menu_candy_to_xl_telemetry", b"pokemon_info_gui_action_menu_candy_to_xl_telemetry", "pokemon_info_gui_action_menu_catch_card_telemetry", b"pokemon_info_gui_action_menu_catch_card_telemetry", "pokemon_info_gui_action_menu_favorite_telemetry", b"pokemon_info_gui_action_menu_favorite_telemetry", "pokemon_info_gui_action_menu_items_telemetry", b"pokemon_info_gui_action_menu_items_telemetry", "pokemon_info_gui_action_menu_pokedex_telemetry", b"pokemon_info_gui_action_menu_pokedex_telemetry", "pokemon_info_gui_action_menu_tag_telemetry", b"pokemon_info_gui_action_menu_tag_telemetry", "pokemon_info_gui_action_menu_transfer_confirmed_telemetry", b"pokemon_info_gui_action_menu_transfer_confirmed_telemetry", "pokemon_info_gui_action_menu_transfer_telemetry", b"pokemon_info_gui_action_menu_transfer_telemetry", "pokemon_info_gui_action_menu_unfavorite_telemetry", b"pokemon_info_gui_action_menu_unfavorite_telemetry", "pokemon_info_gui_opened_telemetry", b"pokemon_info_gui_opened_telemetry", "pokemon_load_delay", b"pokemon_load_delay", "pokemon_not_supported_telemetry", b"pokemon_not_supported_telemetry", "pokemon_search_telemetry", b"pokemon_search_telemetry", "pokemon_select_telemetry", b"pokemon_select_telemetry", "popular_rsvp_notification_telemetry", b"popular_rsvp_notification_telemetry", "postcard_book_telemetry", b"postcard_book_telemetry", "push_gateway_telemetry", b"push_gateway_telemetry", "push_gateway_upstream_error_telemetry", b"push_gateway_upstream_error_telemetry", "push_notification_telemetry", b"push_notification_telemetry", "quest_button_pressed_telemetry", b"quest_button_pressed_telemetry", "quest_dialog_telemetry", b"quest_dialog_telemetry", "quest_list_telemetry", b"quest_list_telemetry", "raid_egg_notification_telemetry", b"raid_egg_notification_telemetry", "raid_telemetry", b"raid_telemetry", "read_point_of_interest_description_telemetry", b"read_point_of_interest_description_telemetry", "referral_telemetry", b"referral_telemetry", "remote_raid_telemetry", b"remote_raid_telemetry", "route_discovery_telemetry", b"route_discovery_telemetry", "route_error_telemetry", b"route_error_telemetry", "route_play_tappable_spawned_telemetry", b"route_play_tappable_spawned_telemetry", "rpc_timing_telemetry", b"rpc_timing_telemetry", "screen_resolution_telemetry", b"screen_resolution_telemetry", "server_data", b"server_data", "share_action_telemetry", b"share_action_telemetry", "shopping_page_click_telemetry", b"shopping_page_click_telemetry", "shopping_page_scroll_telemetry", b"shopping_page_scroll_telemetry", "showcase_details_telemetry", b"showcase_details_telemetry", "showcase_rewards_telemetry", b"showcase_rewards_telemetry", "sign_in_action_telemetry", b"sign_in_action_telemetry", "size_record_break_telemetry", b"size_record_break_telemetry", "social_gift_count_telemetry", b"social_gift_count_telemetry", "social_inbox_telemetry", b"social_inbox_telemetry", "social_telemetry", b"social_telemetry", "softsfida_telemetry", b"softsfida_telemetry", "started_max_battle_telemetry", b"started_max_battle_telemetry", "started_raid_telemetry", b"started_raid_telemetry", "sticker_added_telemetry", b"sticker_added_telemetry", "summary_screen_view_telemetry", b"summary_screen_view_telemetry", "time_to_playable_telemetry", b"time_to_playable_telemetry", "today_inner_tab_focused_telemetry", b"today_inner_tab_focused_telemetry", "today_outer_tab_focused_telemetry", b"today_outer_tab_focused_telemetry", "today_view_opened_telemetry", b"today_view_opened_telemetry", "tracked_pokemon_push_notification_telemetry", b"tracked_pokemon_push_notification_telemetry", "tutorial_telemetry", b"tutorial_telemetry", "tutorial_viewed_telemetry", b"tutorial_viewed_telemetry", "update_combat_response_time_telemetry", b"update_combat_response_time_telemetry", "upload_management_telemetry", b"upload_management_telemetry", "user_attributes", b"user_attributes", "user_issue_weather_report", b"user_issue_weather_report", "username_suggestion_telemetry", b"username_suggestion_telemetry", "view_point_of_interest_image_telemetry", b"view_point_of_interest_image_telemetry", "wayspot_edit_telemetry", b"wayspot_edit_telemetry", "web_telemetry", b"web_telemetry"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["TelemetryData", b"TelemetryData", "account_deletion_initiated_telemetry", b"account_deletion_initiated_telemetry", "address_book_import_telemetry", b"address_book_import_telemetry", "ar_buddy_multiplayer_session_telemetry", b"ar_buddy_multiplayer_session_telemetry", "ar_mapping_session_telemetry", b"ar_mapping_session_telemetry", "ar_mapping_telemetry", b"ar_mapping_telemetry", "ar_photo_session_telemetry", b"ar_photo_session_telemetry", "asset_bundle_telemetry", b"asset_bundle_telemetry", "asset_poi_download_telemetry", b"asset_poi_download_telemetry", "asset_refresh_telemetry", b"asset_refresh_telemetry", "asset_stream_cache_culled_telemetry", b"asset_stream_cache_culled_telemetry", "asset_stream_download_telemetry", b"asset_stream_download_telemetry", "avatar_items_telemetry", b"avatar_items_telemetry", "blocked_from_gaining_pokemon_by_full_bag_telemetry", b"blocked_from_gaining_pokemon_by_full_bag_telemetry", "blocked_from_gaining_rewards_by_full_bag_telemetry", b"blocked_from_gaining_rewards_by_full_bag_telemetry", "boot_telemetry", b"boot_telemetry", "boot_time", b"boot_time", "buddy_hud_button_pressed_telemetry", b"buddy_hud_button_pressed_telemetry", "buddy_multiplayer_connection_failed_telemetry", b"buddy_multiplayer_connection_failed_telemetry", "buddy_multiplayer_connection_succeeded_telemetry", b"buddy_multiplayer_connection_succeeded_telemetry", "buddy_multiplayer_time_to_get_session_telemetry", b"buddy_multiplayer_time_to_get_session_telemetry", "camera_permission_prompt_telemetry", b"camera_permission_prompt_telemetry", "catch_card_telemetry", b"catch_card_telemetry", "change_ar_telemetry", b"change_ar_telemetry", "change_online_status_telemetry", b"change_online_status_telemetry", "client_settings_telemetry", b"client_settings_telemetry", "client_toggle_settings_telemetry", b"client_toggle_settings_telemetry", "combat_hub_entrance_telemetry", b"combat_hub_entrance_telemetry", "combat_minigame_telemetry", b"combat_minigame_telemetry", "common_filters", b"common_filters", "completed_max_battle_telemetry", b"completed_max_battle_telemetry", "completed_raid_telemetry", b"completed_raid_telemetry", "daily_adventure_incense_telemetry", b"daily_adventure_incense_telemetry", "deep_linking_telemetry", b"deep_linking_telemetry", "device_compatible_telemetry", b"device_compatible_telemetry", "device_health_telemetry", b"device_health_telemetry", "device_os_telemetry", b"device_os_telemetry", "device_service_toggle", b"device_service_toggle", "device_specifications_telemetry", b"device_specifications_telemetry", "download_all_assets_telemetry", b"download_all_assets_telemetry", "egg_hatch_telemetry", b"egg_hatch_telemetry", "encounter_last_pokeball_used_telemetry", b"encounter_last_pokeball_used_telemetry", "encounter_pokemon_caught_telemetry", b"encounter_pokemon_caught_telemetry", "encounter_pokemon_telemetry", b"encounter_pokemon_telemetry", "encountered_pokemon_telemetry", b"encountered_pokemon_telemetry", "entered_max_battle_lobby_telemetry", b"entered_max_battle_lobby_telemetry", "entered_raid_lobby_telemetry", b"entered_raid_lobby_telemetry", "entry_telemetry", b"entry_telemetry", "exit_flow_telemetry", b"exit_flow_telemetry", "feed_pokemon_telemetry", b"feed_pokemon_telemetry", "field_effect_telemetry", b"field_effect_telemetry", "fieldbook_telemetry", b"fieldbook_telemetry", "follower_pokemon_tapped_telemetry", b"follower_pokemon_tapped_telemetry", "fort_update_latency_telemetry", b"fort_update_latency_telemetry", "frame_auto_applied_telemetry", b"frame_auto_applied_telemetry", "frame_rate", b"frame_rate", "frame_removed_telemetry", b"frame_removed_telemetry", "generic_click_telemetry", b"generic_click_telemetry", "get_started_tap_telemetry", b"get_started_tap_telemetry", "graphics_capabilities_telemetry", b"graphics_capabilities_telemetry", "home_widget_telemetry", b"home_widget_telemetry", "image_gallery_telemetry", b"image_gallery_telemetry", "incubated_egg_telemetry", b"incubated_egg_telemetry", "invasion_telemetry", b"invasion_telemetry", "inventory_persistence_telemetry", b"inventory_persistence_telemetry", "iris_social_event_telemetry", b"iris_social_event_telemetry", "item_deleted_telemetry", b"item_deleted_telemetry", "item_telemetry", b"item_telemetry", "language_telemetry", b"language_telemetry", "leave_interaction_range_telemetry", b"leave_interaction_range_telemetry", "leave_point_of_interest_telemetry", b"leave_point_of_interest_telemetry", "login_action_telemetry", b"login_action_telemetry", "main_menu_battle_opened_telemetry", b"main_menu_battle_opened_telemetry", "main_menu_events_opened_telemetry", b"main_menu_events_opened_telemetry", "main_menu_items_opened_telemetry", b"main_menu_items_opened_telemetry", "main_menu_news_opened_telemetry", b"main_menu_news_opened_telemetry", "main_menu_opened_telemetry", b"main_menu_opened_telemetry", "main_menu_pokedex_opened_telemetry", b"main_menu_pokedex_opened_telemetry", "main_menu_pokemon_opened_telemetry", b"main_menu_pokemon_opened_telemetry", "main_menu_settings_opened_telemetry", b"main_menu_settings_opened_telemetry", "main_menu_shop_opened_telemetry", b"main_menu_shop_opened_telemetry", "main_menu_whats_your_favorite_opened_telemetry", b"main_menu_whats_your_favorite_opened_telemetry", "map_righthand_icons_telemetry", b"map_righthand_icons_telemetry", "map_screen_compass_button_pressed_telemetry", b"map_screen_compass_button_pressed_telemetry", "missing_translation_telemetry", b"missing_translation_telemetry", "monodepth_download_telemetry", b"monodepth_download_telemetry", "nearby_menu_opened_telemetry", b"nearby_menu_opened_telemetry", "nearby_menu_pokemon_stop_tracking_pokemon_telemetry", b"nearby_menu_pokemon_stop_tracking_pokemon_telemetry", "nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", b"nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", "nearby_menu_pokemon_tab_tap_pokemon_telemetry", b"nearby_menu_pokemon_tab_tap_pokemon_telemetry", "nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", b"nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", "nearby_menu_powerspot_tab_view_pressed_telemetry", b"nearby_menu_powerspot_tab_view_pressed_telemetry", "nearby_menu_raid_tab_open_ongoing_raid_telemetry", b"nearby_menu_raid_tab_open_ongoing_raid_telemetry", "nearby_menu_raid_tab_open_rsvp_raid_telemetry", b"nearby_menu_raid_tab_open_rsvp_raid_telemetry", "nearby_menu_raid_tab_stop_tracking_raid_telemetry", b"nearby_menu_raid_tab_stop_tracking_raid_telemetry", "nearby_menu_raid_tab_view_on_map_telemetry", b"nearby_menu_raid_tab_view_on_map_telemetry", "nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", b"nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", "nearby_pokemon_tab_focused_telemetry", b"nearby_pokemon_tab_focused_telemetry", "nearby_power_spot_tab_focused_telemetry", b"nearby_power_spot_tab_focused_telemetry", "nearby_raid_tab_focused_telemetry", b"nearby_raid_tab_focused_telemetry", "nearby_route_tab_focused_telemetry", b"nearby_route_tab_focused_telemetry", "nearby_rsvp_tab_focused_telemetry", b"nearby_rsvp_tab_focused_telemetry", "network_check_telemetry", b"network_check_telemetry", "niantic_profile_telemetry", b"niantic_profile_telemetry", "notification_permissions_telemetry", b"notification_permissions_telemetry", "onboarding_telemetry", b"onboarding_telemetry", "open_campfire_map_telemetry", b"open_campfire_map_telemetry", "percent_scrolled_telemetry", b"percent_scrolled_telemetry", "permissions_flow", b"permissions_flow", "photo_error_telemetry", b"photo_error_telemetry", "photo_start_telemetry", b"photo_start_telemetry", "photo_taken_telemetry", b"photo_taken_telemetry", "player_hud_notification_click_telemetry", b"player_hud_notification_click_telemetry", "player_profile_buddy_history_opened_telemetry", b"player_profile_buddy_history_opened_telemetry", "player_profile_exited_telemetry", b"player_profile_exited_telemetry", "player_profile_friends_tab_focused_telemetry", b"player_profile_friends_tab_focused_telemetry", "player_profile_journal_opened_telemetry", b"player_profile_journal_opened_telemetry", "player_profile_me_tab_focused_telemetry", b"player_profile_me_tab_focused_telemetry", "player_profile_opened_telemetry", b"player_profile_opened_telemetry", "player_profile_scrapbook_opened_telemetry", b"player_profile_scrapbook_opened_telemetry", "player_profile_social_tab_focused_telemetry", b"player_profile_social_tab_focused_telemetry", "player_profile_style_shop_opened_telemetry", b"player_profile_style_shop_opened_telemetry", "player_shown_level_up_share_screen_telemetry", b"player_shown_level_up_share_screen_telemetry", "poke_stop_spun_telemetry", b"poke_stop_spun_telemetry", "pokedex_category_selected_telemetry", b"pokedex_category_selected_telemetry", "pokedex_filter_selected_telemetry", b"pokedex_filter_selected_telemetry", "pokedex_pokemon_selected_telemetry", b"pokedex_pokemon_selected_telemetry", "pokedex_region_selected_telemetry", b"pokedex_region_selected_telemetry", "pokedex_see_all_button_pressed_telemetry", b"pokedex_see_all_button_pressed_telemetry", "pokedex_session_telemetry", b"pokedex_session_telemetry", "pokemon_go_plus_telemetry", b"pokemon_go_plus_telemetry", "pokemon_home_telemetry", b"pokemon_home_telemetry", "pokemon_info_gui_action_menu_appraise_telemetry", b"pokemon_info_gui_action_menu_appraise_telemetry", "pokemon_info_gui_action_menu_candy_to_xl_telemetry", b"pokemon_info_gui_action_menu_candy_to_xl_telemetry", "pokemon_info_gui_action_menu_catch_card_telemetry", b"pokemon_info_gui_action_menu_catch_card_telemetry", "pokemon_info_gui_action_menu_favorite_telemetry", b"pokemon_info_gui_action_menu_favorite_telemetry", "pokemon_info_gui_action_menu_items_telemetry", b"pokemon_info_gui_action_menu_items_telemetry", "pokemon_info_gui_action_menu_pokedex_telemetry", b"pokemon_info_gui_action_menu_pokedex_telemetry", "pokemon_info_gui_action_menu_tag_telemetry", b"pokemon_info_gui_action_menu_tag_telemetry", "pokemon_info_gui_action_menu_transfer_confirmed_telemetry", b"pokemon_info_gui_action_menu_transfer_confirmed_telemetry", "pokemon_info_gui_action_menu_transfer_telemetry", b"pokemon_info_gui_action_menu_transfer_telemetry", "pokemon_info_gui_action_menu_unfavorite_telemetry", b"pokemon_info_gui_action_menu_unfavorite_telemetry", "pokemon_info_gui_opened_telemetry", b"pokemon_info_gui_opened_telemetry", "pokemon_load_delay", b"pokemon_load_delay", "pokemon_not_supported_telemetry", b"pokemon_not_supported_telemetry", "pokemon_search_telemetry", b"pokemon_search_telemetry", "pokemon_select_telemetry", b"pokemon_select_telemetry", "popular_rsvp_notification_telemetry", b"popular_rsvp_notification_telemetry", "postcard_book_telemetry", b"postcard_book_telemetry", "push_gateway_telemetry", b"push_gateway_telemetry", "push_gateway_upstream_error_telemetry", b"push_gateway_upstream_error_telemetry", "push_notification_telemetry", b"push_notification_telemetry", "quest_button_pressed_telemetry", b"quest_button_pressed_telemetry", "quest_dialog_telemetry", b"quest_dialog_telemetry", "quest_list_telemetry", b"quest_list_telemetry", "raid_egg_notification_telemetry", b"raid_egg_notification_telemetry", "raid_telemetry", b"raid_telemetry", "read_point_of_interest_description_telemetry", b"read_point_of_interest_description_telemetry", "referral_telemetry", b"referral_telemetry", "remote_raid_telemetry", b"remote_raid_telemetry", "route_discovery_telemetry", b"route_discovery_telemetry", "route_error_telemetry", b"route_error_telemetry", "route_play_tappable_spawned_telemetry", b"route_play_tappable_spawned_telemetry", "rpc_timing_telemetry", b"rpc_timing_telemetry", "screen_resolution_telemetry", b"screen_resolution_telemetry", "server_data", b"server_data", "share_action_telemetry", b"share_action_telemetry", "shopping_page_click_telemetry", b"shopping_page_click_telemetry", "shopping_page_scroll_telemetry", b"shopping_page_scroll_telemetry", "showcase_details_telemetry", b"showcase_details_telemetry", "showcase_rewards_telemetry", b"showcase_rewards_telemetry", "sign_in_action_telemetry", b"sign_in_action_telemetry", "size_record_break_telemetry", b"size_record_break_telemetry", "social_gift_count_telemetry", b"social_gift_count_telemetry", "social_inbox_telemetry", b"social_inbox_telemetry", "social_telemetry", b"social_telemetry", "softsfida_telemetry", b"softsfida_telemetry", "started_max_battle_telemetry", b"started_max_battle_telemetry", "started_raid_telemetry", b"started_raid_telemetry", "sticker_added_telemetry", b"sticker_added_telemetry", "summary_screen_view_telemetry", b"summary_screen_view_telemetry", "time_to_playable_telemetry", b"time_to_playable_telemetry", "today_inner_tab_focused_telemetry", b"today_inner_tab_focused_telemetry", "today_outer_tab_focused_telemetry", b"today_outer_tab_focused_telemetry", "today_view_opened_telemetry", b"today_view_opened_telemetry", "tracked_pokemon_push_notification_telemetry", b"tracked_pokemon_push_notification_telemetry", "tutorial_telemetry", b"tutorial_telemetry", "tutorial_viewed_telemetry", b"tutorial_viewed_telemetry", "update_combat_response_time_telemetry", b"update_combat_response_time_telemetry", "upload_management_telemetry", b"upload_management_telemetry", "user_attributes", b"user_attributes", "user_issue_weather_report", b"user_issue_weather_report", "username_suggestion_telemetry", b"username_suggestion_telemetry", "view_point_of_interest_image_telemetry", b"view_point_of_interest_image_telemetry", "wayspot_edit_telemetry", b"wayspot_edit_telemetry", "web_telemetry", b"web_telemetry"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_TelemetryData: _TypeAlias = _typing.Literal["boot_time", "frame_rate", "generic_click_telemetry", "encounter_pokemon_telemetry", "feed_pokemon_telemetry", "item_telemetry", "raid_telemetry", "push_notification_telemetry", "read_point_of_interest_description_telemetry", "web_telemetry", "change_ar_telemetry", "user_issue_weather_report", "social_telemetry", "pokemon_go_plus_telemetry", "rpc_timing_telemetry", "social_gift_count_telemetry", "asset_bundle_telemetry", "asset_poi_download_telemetry", "asset_stream_download_telemetry", "asset_stream_cache_culled_telemetry", "permissions_flow", "device_service_toggle", "boot_telemetry", "user_attributes", "onboarding_telemetry", "login_action_telemetry", "ar_photo_session_telemetry", "invasion_telemetry", "combat_minigame_telemetry", "leave_point_of_interest_telemetry", "view_point_of_interest_image_telemetry", "combat_hub_entrance_telemetry", "leave_interaction_range_telemetry", "shopping_page_click_telemetry", "shopping_page_scroll_telemetry", "device_specifications_telemetry", "screen_resolution_telemetry", "ar_buddy_multiplayer_session_telemetry", "buddy_multiplayer_connection_failed_telemetry", "buddy_multiplayer_connection_succeeded_telemetry", "buddy_multiplayer_time_to_get_session_telemetry", "player_hud_notification_click_telemetry", "monodepth_download_telemetry", "ar_mapping_telemetry", "remote_raid_telemetry", "device_os_telemetry", "niantic_profile_telemetry", "change_online_status_telemetry", "deep_linking_telemetry", "ar_mapping_session_telemetry", "pokemon_home_telemetry", "pokemon_search_telemetry", "image_gallery_telemetry", "player_shown_level_up_share_screen_telemetry", "referral_telemetry", "upload_management_telemetry", "wayspot_edit_telemetry", "client_settings_telemetry", "pokedex_category_selected_telemetry", "percent_scrolled_telemetry", "address_book_import_telemetry", "missing_translation_telemetry", "egg_hatch_telemetry", "push_gateway_telemetry", "push_gateway_upstream_error_telemetry", "username_suggestion_telemetry", "tutorial_telemetry", "postcard_book_telemetry", "social_inbox_telemetry", "home_widget_telemetry", "pokemon_load_delay", "account_deletion_initiated_telemetry", "fort_update_latency_telemetry", "update_combat_response_time_telemetry", "open_campfire_map_telemetry", "download_all_assets_telemetry", "daily_adventure_incense_telemetry", "client_toggle_settings_telemetry", "notification_permissions_telemetry", "asset_refresh_telemetry", "catch_card_telemetry", "follower_pokemon_tapped_telemetry", "size_record_break_telemetry", "time_to_playable_telemetry", "language_telemetry", "quest_list_telemetry", "map_righthand_icons_telemetry", "showcase_details_telemetry", "showcase_rewards_telemetry", "route_discovery_telemetry", "route_play_tappable_spawned_telemetry", "route_error_telemetry", "field_effect_telemetry", "graphics_capabilities_telemetry", "iris_social_event_telemetry", "pokedex_filter_selected_telemetry", "pokedex_region_selected_telemetry", "pokedex_pokemon_selected_telemetry", "pokedex_session_telemetry", "quest_dialog_telemetry", "raid_egg_notification_telemetry", "tracked_pokemon_push_notification_telemetry", "popular_rsvp_notification_telemetry", "summary_screen_view_telemetry", "entry_telemetry", "camera_permission_prompt_telemetry", "device_compatible_telemetry", "exit_flow_telemetry", "frame_auto_applied_telemetry", "frame_removed_telemetry", "get_started_tap_telemetry", "network_check_telemetry", "photo_error_telemetry", "photo_start_telemetry", "photo_taken_telemetry", "pokemon_not_supported_telemetry", "pokemon_select_telemetry", "share_action_telemetry", "sign_in_action_telemetry", "sticker_added_telemetry", "tutorial_viewed_telemetry", "fieldbook_telemetry", "poke_stop_spun_telemetry", "item_deleted_telemetry", "incubated_egg_telemetry", "quest_button_pressed_telemetry", "buddy_hud_button_pressed_telemetry", "encountered_pokemon_telemetry", "encounter_pokemon_caught_telemetry", "encounter_last_pokeball_used_telemetry", "entered_raid_lobby_telemetry", "started_raid_telemetry", "completed_raid_telemetry", "entered_max_battle_lobby_telemetry", "started_max_battle_telemetry", "completed_max_battle_telemetry", "main_menu_opened_telemetry", "main_menu_pokedex_opened_telemetry", "main_menu_pokemon_opened_telemetry", "main_menu_shop_opened_telemetry", "main_menu_battle_opened_telemetry", "main_menu_items_opened_telemetry", "main_menu_settings_opened_telemetry", "main_menu_events_opened_telemetry", "main_menu_news_opened_telemetry", "main_menu_whats_your_favorite_opened_telemetry", "nearby_menu_opened_telemetry", "nearby_pokemon_tab_focused_telemetry", "nearby_raid_tab_focused_telemetry", "nearby_power_spot_tab_focused_telemetry", "nearby_rsvp_tab_focused_telemetry", "nearby_route_tab_focused_telemetry", "nearby_menu_pokemon_tab_tap_pokemon_telemetry", "nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", "nearby_menu_pokemon_stop_tracking_pokemon_telemetry", "nearby_menu_raid_tab_view_on_map_telemetry", "nearby_menu_raid_tab_stop_tracking_raid_telemetry", "nearby_menu_raid_tab_open_rsvp_raid_telemetry", "nearby_menu_raid_tab_open_ongoing_raid_telemetry", "nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", "nearby_menu_powerspot_tab_view_pressed_telemetry", "nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", "player_profile_opened_telemetry", "player_profile_exited_telemetry", "player_profile_me_tab_focused_telemetry", "player_profile_friends_tab_focused_telemetry", "player_profile_social_tab_focused_telemetry", "player_profile_buddy_history_opened_telemetry", "player_profile_scrapbook_opened_telemetry", "player_profile_journal_opened_telemetry", "player_profile_style_shop_opened_telemetry", "today_view_opened_telemetry", "today_outer_tab_focused_telemetry", "today_inner_tab_focused_telemetry", "pokemon_info_gui_opened_telemetry", "pokedex_see_all_button_pressed_telemetry", "pokemon_info_gui_action_menu_pokedex_telemetry", "pokemon_info_gui_action_menu_items_telemetry", "pokemon_info_gui_action_menu_candy_to_xl_telemetry", "pokemon_info_gui_action_menu_catch_card_telemetry", "pokemon_info_gui_action_menu_tag_telemetry", "pokemon_info_gui_action_menu_favorite_telemetry", "pokemon_info_gui_action_menu_unfavorite_telemetry", "pokemon_info_gui_action_menu_appraise_telemetry", "pokemon_info_gui_action_menu_transfer_telemetry", "pokemon_info_gui_action_menu_transfer_confirmed_telemetry", "blocked_from_gaining_rewards_by_full_bag_telemetry", "blocked_from_gaining_pokemon_by_full_bag_telemetry", "avatar_items_telemetry", "softsfida_telemetry", "map_screen_compass_button_pressed_telemetry", "inventory_persistence_telemetry"]  # noqa: Y015
+    _WhichOneofReturnType_TelemetryData: _TypeAlias = _typing.Literal["boot_time", "frame_rate", "generic_click_telemetry", "encounter_pokemon_telemetry", "feed_pokemon_telemetry", "item_telemetry", "raid_telemetry", "push_notification_telemetry", "read_point_of_interest_description_telemetry", "web_telemetry", "change_ar_telemetry", "user_issue_weather_report", "social_telemetry", "pokemon_go_plus_telemetry", "rpc_timing_telemetry", "social_gift_count_telemetry", "asset_bundle_telemetry", "asset_poi_download_telemetry", "asset_stream_download_telemetry", "asset_stream_cache_culled_telemetry", "permissions_flow", "device_service_toggle", "boot_telemetry", "user_attributes", "onboarding_telemetry", "login_action_telemetry", "ar_photo_session_telemetry", "invasion_telemetry", "combat_minigame_telemetry", "leave_point_of_interest_telemetry", "view_point_of_interest_image_telemetry", "combat_hub_entrance_telemetry", "leave_interaction_range_telemetry", "shopping_page_click_telemetry", "shopping_page_scroll_telemetry", "device_specifications_telemetry", "screen_resolution_telemetry", "ar_buddy_multiplayer_session_telemetry", "buddy_multiplayer_connection_failed_telemetry", "buddy_multiplayer_connection_succeeded_telemetry", "buddy_multiplayer_time_to_get_session_telemetry", "player_hud_notification_click_telemetry", "monodepth_download_telemetry", "ar_mapping_telemetry", "remote_raid_telemetry", "device_os_telemetry", "niantic_profile_telemetry", "change_online_status_telemetry", "deep_linking_telemetry", "ar_mapping_session_telemetry", "pokemon_home_telemetry", "pokemon_search_telemetry", "image_gallery_telemetry", "player_shown_level_up_share_screen_telemetry", "referral_telemetry", "upload_management_telemetry", "wayspot_edit_telemetry", "client_settings_telemetry", "pokedex_category_selected_telemetry", "percent_scrolled_telemetry", "address_book_import_telemetry", "missing_translation_telemetry", "egg_hatch_telemetry", "push_gateway_telemetry", "push_gateway_upstream_error_telemetry", "username_suggestion_telemetry", "tutorial_telemetry", "postcard_book_telemetry", "social_inbox_telemetry", "home_widget_telemetry", "pokemon_load_delay", "account_deletion_initiated_telemetry", "fort_update_latency_telemetry", "update_combat_response_time_telemetry", "open_campfire_map_telemetry", "download_all_assets_telemetry", "daily_adventure_incense_telemetry", "client_toggle_settings_telemetry", "notification_permissions_telemetry", "asset_refresh_telemetry", "catch_card_telemetry", "follower_pokemon_tapped_telemetry", "size_record_break_telemetry", "time_to_playable_telemetry", "language_telemetry", "quest_list_telemetry", "map_righthand_icons_telemetry", "showcase_details_telemetry", "showcase_rewards_telemetry", "route_discovery_telemetry", "route_play_tappable_spawned_telemetry", "route_error_telemetry", "field_effect_telemetry", "graphics_capabilities_telemetry", "iris_social_event_telemetry", "pokedex_filter_selected_telemetry", "pokedex_region_selected_telemetry", "pokedex_pokemon_selected_telemetry", "pokedex_session_telemetry", "quest_dialog_telemetry", "raid_egg_notification_telemetry", "tracked_pokemon_push_notification_telemetry", "popular_rsvp_notification_telemetry", "summary_screen_view_telemetry", "entry_telemetry", "camera_permission_prompt_telemetry", "device_compatible_telemetry", "exit_flow_telemetry", "frame_auto_applied_telemetry", "frame_removed_telemetry", "get_started_tap_telemetry", "network_check_telemetry", "photo_error_telemetry", "photo_start_telemetry", "photo_taken_telemetry", "pokemon_not_supported_telemetry", "pokemon_select_telemetry", "share_action_telemetry", "sign_in_action_telemetry", "sticker_added_telemetry", "tutorial_viewed_telemetry", "fieldbook_telemetry", "poke_stop_spun_telemetry", "item_deleted_telemetry", "incubated_egg_telemetry", "quest_button_pressed_telemetry", "buddy_hud_button_pressed_telemetry", "encountered_pokemon_telemetry", "encounter_pokemon_caught_telemetry", "encounter_last_pokeball_used_telemetry", "entered_raid_lobby_telemetry", "started_raid_telemetry", "completed_raid_telemetry", "entered_max_battle_lobby_telemetry", "started_max_battle_telemetry", "completed_max_battle_telemetry", "main_menu_opened_telemetry", "main_menu_pokedex_opened_telemetry", "main_menu_pokemon_opened_telemetry", "main_menu_shop_opened_telemetry", "main_menu_battle_opened_telemetry", "main_menu_items_opened_telemetry", "main_menu_settings_opened_telemetry", "main_menu_events_opened_telemetry", "main_menu_news_opened_telemetry", "main_menu_whats_your_favorite_opened_telemetry", "nearby_menu_opened_telemetry", "nearby_pokemon_tab_focused_telemetry", "nearby_raid_tab_focused_telemetry", "nearby_power_spot_tab_focused_telemetry", "nearby_rsvp_tab_focused_telemetry", "nearby_route_tab_focused_telemetry", "nearby_menu_pokemon_tab_tap_pokemon_telemetry", "nearby_menu_pokemon_tab_start_tracking_pokemon_telemetry", "nearby_menu_pokemon_stop_tracking_pokemon_telemetry", "nearby_menu_raid_tab_view_on_map_telemetry", "nearby_menu_raid_tab_stop_tracking_raid_telemetry", "nearby_menu_raid_tab_open_rsvp_raid_telemetry", "nearby_menu_raid_tab_open_ongoing_raid_telemetry", "nearby_menu_rsvp_tab_tap_reminder_widget_telemetry", "nearby_menu_powerspot_tab_view_pressed_telemetry", "nearby_menu_powerspot_tab_view_on_map_pressed_telemetry", "player_profile_opened_telemetry", "player_profile_exited_telemetry", "player_profile_me_tab_focused_telemetry", "player_profile_friends_tab_focused_telemetry", "player_profile_social_tab_focused_telemetry", "player_profile_buddy_history_opened_telemetry", "player_profile_scrapbook_opened_telemetry", "player_profile_journal_opened_telemetry", "player_profile_style_shop_opened_telemetry", "today_view_opened_telemetry", "today_outer_tab_focused_telemetry", "today_inner_tab_focused_telemetry", "pokemon_info_gui_opened_telemetry", "pokedex_see_all_button_pressed_telemetry", "pokemon_info_gui_action_menu_pokedex_telemetry", "pokemon_info_gui_action_menu_items_telemetry", "pokemon_info_gui_action_menu_candy_to_xl_telemetry", "pokemon_info_gui_action_menu_catch_card_telemetry", "pokemon_info_gui_action_menu_tag_telemetry", "pokemon_info_gui_action_menu_favorite_telemetry", "pokemon_info_gui_action_menu_unfavorite_telemetry", "pokemon_info_gui_action_menu_appraise_telemetry", "pokemon_info_gui_action_menu_transfer_telemetry", "pokemon_info_gui_action_menu_transfer_confirmed_telemetry", "blocked_from_gaining_rewards_by_full_bag_telemetry", "blocked_from_gaining_pokemon_by_full_bag_telemetry", "avatar_items_telemetry", "softsfida_telemetry", "map_screen_compass_button_pressed_telemetry", "inventory_persistence_telemetry", "device_health_telemetry"]  # noqa: Y015
     _WhichOneofArgType_TelemetryData: _TypeAlias = _typing.Literal["TelemetryData", b"TelemetryData"]  # noqa: Y015
     def WhichOneof(self, oneof_group: _WhichOneofArgType_TelemetryData) -> _WhichOneofReturnType_TelemetryData | None: ...
 
@@ -80886,19 +82173,21 @@ class IapInAppPurchaseSubscriptionInfo(_message.Message):
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
     SUBSCRIPTION_ID_FIELD_NUMBER: _builtins.int
+    STATE_FIELD_NUMBER: _builtins.int
     SKU_ID_FIELD_NUMBER: _builtins.int
+    NATIVE_STORE_VENDOR_FIELD_NUMBER: _builtins.int
     PURCHASE_PERIOD_FIELD_NUMBER: _builtins.int
     LAST_NOTIFICATION_TIME_MS_FIELD_NUMBER: _builtins.int
+    PAYMENT_STATE_FIELD_NUMBER: _builtins.int
     LOOKUP_ID_FIELD_NUMBER: _builtins.int
     TIERED_SUB_PRICE_FIELD_NUMBER: _builtins.int
-    STATE_FIELD_NUMBER: _builtins.int
-    PAYMENT_STATE_FIELD_NUMBER: _builtins.int
     subscription_id: _builtins.str
-    sku_id: _builtins.str
-    last_notification_time_ms: _builtins.int
-    lookup_id: _builtins.str
     state: Global___IapInAppPurchaseSubscriptionInfo.State.ValueType
+    sku_id: _builtins.str
+    native_store_vendor: Global___IapInAppPurchaseSubscriptionInfo.NativeStoreVendor.ValueType
+    last_notification_time_ms: _builtins.int
     payment_state: Global___IapInAppPurchaseSubscriptionInfo.PaymentState.ValueType
+    lookup_id: _builtins.str
     @_builtins.property
     def purchase_period(self) -> _containers.RepeatedCompositeFieldContainer[Global___IapInAppPurchaseSubscriptionInfo.PurchasePeriod]: ...
     @_builtins.property
@@ -80907,17 +82196,18 @@ class IapInAppPurchaseSubscriptionInfo(_message.Message):
         self,
         *,
         subscription_id: _builtins.str = ...,
+        state: Global___IapInAppPurchaseSubscriptionInfo.State.ValueType = ...,
         sku_id: _builtins.str = ...,
+        native_store_vendor: Global___IapInAppPurchaseSubscriptionInfo.NativeStoreVendor.ValueType = ...,
         purchase_period: _abc.Iterable[Global___IapInAppPurchaseSubscriptionInfo.PurchasePeriod] | None = ...,
         last_notification_time_ms: _builtins.int = ...,
+        payment_state: Global___IapInAppPurchaseSubscriptionInfo.PaymentState.ValueType = ...,
         lookup_id: _builtins.str = ...,
         tiered_sub_price: _abc.Mapping[_builtins.str, Global___IapSkuStorePrice] | None = ...,
-        state: Global___IapInAppPurchaseSubscriptionInfo.State.ValueType = ...,
-        payment_state: Global___IapInAppPurchaseSubscriptionInfo.PaymentState.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["last_notification_time_ms", b"last_notification_time_ms", "lookup_id", b"lookup_id", "payment_state", b"payment_state", "purchase_period", b"purchase_period", "sku_id", b"sku_id", "state", b"state", "subscription_id", b"subscription_id", "tiered_sub_price", b"tiered_sub_price"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["last_notification_time_ms", b"last_notification_time_ms", "lookup_id", b"lookup_id", "native_store_vendor", b"native_store_vendor", "payment_state", b"payment_state", "purchase_period", b"purchase_period", "sku_id", b"sku_id", "state", b"state", "subscription_id", b"subscription_id", "tiered_sub_price", b"tiered_sub_price"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -82287,12 +83577,12 @@ class IbfcTransitionSettings(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     ANIMATION_DURATION_TURNS_FIELD_NUMBER: _builtins.int
-    PLAYER_FIELD_NUMBER: _builtins.int
+    ANIMATION_PLAY_POINT_FIELD_NUMBER: _builtins.int
     IBFC_VFX_KEY_FIELD_NUMBER: _builtins.int
     CURRENT_MOVE_FIELD_NUMBER: _builtins.int
     REPLACEMENT_MOVE_FIELD_NUMBER: _builtins.int
     animation_duration_turns: _builtins.int
-    player: Global___AnimationPlayPoint.ValueType
+    animation_play_point: Global___AnimationPlayPoint.ValueType
     ibfc_vfx_key: Global___IbfcVfxKey.ValueType
     current_move: Global___HoloPokemonMove.ValueType
     replacement_move: Global___HoloPokemonMove.ValueType
@@ -82300,14 +83590,14 @@ class IbfcTransitionSettings(_message.Message):
         self,
         *,
         animation_duration_turns: _builtins.int = ...,
-        player: Global___AnimationPlayPoint.ValueType = ...,
+        animation_play_point: Global___AnimationPlayPoint.ValueType = ...,
         ibfc_vfx_key: Global___IbfcVfxKey.ValueType = ...,
         current_move: Global___HoloPokemonMove.ValueType = ...,
         replacement_move: Global___HoloPokemonMove.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["animation_duration_turns", b"animation_duration_turns", "current_move", b"current_move", "ibfc_vfx_key", b"ibfc_vfx_key", "player", b"player", "replacement_move", b"replacement_move"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["animation_duration_turns", b"animation_duration_turns", "animation_play_point", b"animation_play_point", "current_move", b"current_move", "ibfc_vfx_key", b"ibfc_vfx_key", "replacement_move", b"replacement_move"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -82550,17 +83840,23 @@ class InAppSurveySettingsProto(_message.Message):
 
     FEATURE_ENABLED_FIELD_NUMBER: _builtins.int
     SURVEY_POLL_FREQUENCY_S_FIELD_NUMBER: _builtins.int
+    AUTOMATED_SURVEY_TARGETING_ENABLED_FIELD_NUMBER: _builtins.int
+    MIN_SURVEY_COOLDOWN_MS_FIELD_NUMBER: _builtins.int
     feature_enabled: _builtins.bool
     survey_poll_frequency_s: _builtins.int
+    automated_survey_targeting_enabled: _builtins.bool
+    min_survey_cooldown_ms: _builtins.int
     def __init__(
         self,
         *,
         feature_enabled: _builtins.bool = ...,
         survey_poll_frequency_s: _builtins.int = ...,
+        automated_survey_targeting_enabled: _builtins.bool = ...,
+        min_survey_cooldown_ms: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature_enabled", b"feature_enabled", "survey_poll_frequency_s", b"survey_poll_frequency_s"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["automated_survey_targeting_enabled", b"automated_survey_targeting_enabled", "feature_enabled", b"feature_enabled", "min_survey_cooldown_ms", b"min_survey_cooldown_ms", "survey_poll_frequency_s", b"survey_poll_frequency_s"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -82949,11 +84245,17 @@ class IncompleteRaidInfoProto(_message.Message):
     BATTLE_ID_FIELD_NUMBER: _builtins.int
     GYM_LAT_DEGREES_FIELD_NUMBER: _builtins.int
     GYM_LNG_DEGREES_FIELD_NUMBER: _builtins.int
+    TRAINER_BATTLE_STATE_FIELD_NUMBER: _builtins.int
+    INVITER_ID_FIELD_NUMBER: _builtins.int
+    SOURCE_OF_INVITE_FIELD_NUMBER: _builtins.int
     raid_seed: _builtins.int
     gym_id: _builtins.str
     battle_id: _builtins.str
     gym_lat_degrees: _builtins.float
     gym_lng_degrees: _builtins.float
+    trainer_battle_state: Global___TrainerBattleState.ValueType
+    inviter_id: _builtins.str
+    source_of_invite: Global___SourceOfInvite.ValueType
     @_builtins.property
     def lobby_id(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     def __init__(
@@ -82965,10 +84267,13 @@ class IncompleteRaidInfoProto(_message.Message):
         battle_id: _builtins.str = ...,
         gym_lat_degrees: _builtins.float = ...,
         gym_lng_degrees: _builtins.float = ...,
+        trainer_battle_state: Global___TrainerBattleState.ValueType = ...,
+        inviter_id: _builtins.str = ...,
+        source_of_invite: Global___SourceOfInvite.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_id", b"battle_id", "gym_id", b"gym_id", "gym_lat_degrees", b"gym_lat_degrees", "gym_lng_degrees", b"gym_lng_degrees", "lobby_id", b"lobby_id", "raid_seed", b"raid_seed"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_id", b"battle_id", "gym_id", b"gym_id", "gym_lat_degrees", b"gym_lat_degrees", "gym_lng_degrees", b"gym_lng_degrees", "inviter_id", b"inviter_id", "lobby_id", b"lobby_id", "raid_seed", b"raid_seed", "source_of_invite", b"source_of_invite", "trainer_battle_state", b"trainer_battle_state"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -83995,17 +85300,21 @@ class InternalAuthenticateAppleSignInRequestProto(_message.Message):
 
     APPLE_ID_TOKEN_FIELD_NUMBER: _builtins.int
     AUTH_CODE_FIELD_NUMBER: _builtins.int
+    ACCEPTED_CLIENT_IDS_FIELD_NUMBER: _builtins.int
     apple_id_token: _builtins.bytes
     auth_code: _builtins.bytes
+    @_builtins.property
+    def accepted_client_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     def __init__(
         self,
         *,
         apple_id_token: _builtins.bytes = ...,
         auth_code: _builtins.bytes = ...,
+        accepted_client_ids: _abc.Iterable[_builtins.str] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["apple_id_token", b"apple_id_token", "auth_code", b"auth_code"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["accepted_client_ids", b"accepted_client_ids", "apple_id_token", b"apple_id_token", "auth_code", b"auth_code"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -84053,23 +85362,6 @@ Global___InternalAuthenticateAppleSignInResponseProto: _TypeAlias = InternalAuth
 @_typing.final
 class InternalAvatarImageMetadata(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
-
-    class _GetPhotoMode:
-        ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
-
-    class _GetPhotoModeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[InternalAvatarImageMetadata._GetPhotoMode.ValueType], _builtins.type):
-        DESCRIPTOR: _descriptor.EnumDescriptor
-        ORIGINAL: InternalAvatarImageMetadata._GetPhotoMode.ValueType  # 0
-        MIN_SIZE_64: InternalAvatarImageMetadata._GetPhotoMode.ValueType  # 1
-        MIN_SIZE_256: InternalAvatarImageMetadata._GetPhotoMode.ValueType  # 2
-        MIN_SIZE_1080: InternalAvatarImageMetadata._GetPhotoMode.ValueType  # 3
-
-    class GetPhotoMode(_GetPhotoMode, metaclass=_GetPhotoModeEnumTypeWrapper): ...
-    ORIGINAL: InternalAvatarImageMetadata.GetPhotoMode.ValueType  # 0
-    MIN_SIZE_64: InternalAvatarImageMetadata.GetPhotoMode.ValueType  # 1
-    MIN_SIZE_256: InternalAvatarImageMetadata.GetPhotoMode.ValueType  # 2
-    MIN_SIZE_1080: InternalAvatarImageMetadata.GetPhotoMode.ValueType  # 3
 
     class _ImageSpec:
         ValueType = _typing.NewType("ValueType", _builtins.int)
@@ -84591,16 +85883,20 @@ class InternalClientInbox(_message.Message):
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
     NOTIFICATIONS_FIELD_NUMBER: _builtins.int
+    BUILTIN_VARIABLES_FIELD_NUMBER: _builtins.int
     @_builtins.property
     def notifications(self) -> _containers.RepeatedCompositeFieldContainer[Global___InternalClientInbox.Notification]: ...
+    @_builtins.property
+    def builtin_variables(self) -> _containers.RepeatedCompositeFieldContainer[Global___InternalTemplateVariable]: ...
     def __init__(
         self,
         *,
         notifications: _abc.Iterable[Global___InternalClientInbox.Notification] | None = ...,
+        builtin_variables: _abc.Iterable[Global___InternalTemplateVariable] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["notifications", b"notifications"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["builtin_variables", b"builtin_variables", "notifications", b"notifications"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -87155,19 +88451,22 @@ class InternalGetFacebookFriendListOutProto(_message.Message):
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
     RESULT_FIELD_NUMBER: _builtins.int
+    FRIEND_FIELD_NUMBER: _builtins.int
     NEXT_CURSOR_FIELD_NUMBER: _builtins.int
     result: Global___InternalGetFacebookFriendListOutProto.Result.ValueType
     next_cursor: _builtins.str
-    """repeated FacebookFriendProto friend = 2;"""
+    @_builtins.property
+    def friend(self) -> _containers.RepeatedCompositeFieldContainer[Global___InternalGetFacebookFriendListOutProto.FacebookFriendProto]: ...
     def __init__(
         self,
         *,
         result: Global___InternalGetFacebookFriendListOutProto.Result.ValueType = ...,
+        friend: _abc.Iterable[Global___InternalGetFacebookFriendListOutProto.FacebookFriendProto] | None = ...,
         next_cursor: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["next_cursor", b"next_cursor", "result", b"result"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["friend", b"friend", "next_cursor", b"next_cursor", "result", b"result"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -87363,19 +88662,23 @@ class InternalGetFriendDetailsOutProto(_message.Message):
         class Callee(_message.Message):
             DESCRIPTOR: _descriptor.Descriptor
 
+            CALLEE_ID_FIELD_NUMBER: _builtins.int
             PLAYER_ID_FIELD_NUMBER: _builtins.int
             NIA_ACCOUNT_ID_FIELD_NUMBER: _builtins.int
             player_id: _builtins.str
             nia_account_id: _builtins.str
+            @_builtins.property
+            def callee_id(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
             def __init__(
                 self,
                 *,
+                callee_id: _abc.Iterable[_builtins.int] | None = ...,
                 player_id: _builtins.str = ...,
                 nia_account_id: _builtins.str = ...,
             ) -> None: ...
             _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["nia_account_id", b"nia_account_id", "player_id", b"player_id"]  # noqa: Y015
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["callee_id", b"callee_id", "nia_account_id", b"nia_account_id", "player_id", b"player_id"]  # noqa: Y015
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -87384,6 +88687,7 @@ class InternalGetFriendDetailsOutProto(_message.Message):
         FETCHED_FROM_PLAYER_MAPPER_FIELD_NUMBER: _builtins.int
         FETCHED_FROM_STATUS_CACHE_FIELD_NUMBER: _builtins.int
         FAILED_TO_FETCH_FIELD_NUMBER: _builtins.int
+        CALLEE_LIST_FIELD_NUMBER: _builtins.int
         FETCHED_FROM_SAME_SERVER_AS_PLAYER_FIELD_NUMBER: _builtins.int
         fetched_from_db: _builtins.int
         fetched_from_fanout: _builtins.int
@@ -87391,6 +88695,8 @@ class InternalGetFriendDetailsOutProto(_message.Message):
         fetched_from_status_cache: _builtins.int
         failed_to_fetch: _builtins.int
         fetched_from_same_server_as_player: _builtins.int
+        @_builtins.property
+        def callee_list(self) -> _containers.RepeatedCompositeFieldContainer[Global___InternalGetFriendDetailsOutProto.DebugProto.Callee]: ...
         def __init__(
             self,
             *,
@@ -87399,11 +88705,12 @@ class InternalGetFriendDetailsOutProto(_message.Message):
             fetched_from_player_mapper: _builtins.int = ...,
             fetched_from_status_cache: _builtins.int = ...,
             failed_to_fetch: _builtins.int = ...,
+            callee_list: _abc.Iterable[Global___InternalGetFriendDetailsOutProto.DebugProto.Callee] | None = ...,
             fetched_from_same_server_as_player: _builtins.int = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["failed_to_fetch", b"failed_to_fetch", "fetched_from_db", b"fetched_from_db", "fetched_from_fanout", b"fetched_from_fanout", "fetched_from_player_mapper", b"fetched_from_player_mapper", "fetched_from_same_server_as_player", b"fetched_from_same_server_as_player", "fetched_from_status_cache", b"fetched_from_status_cache"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["callee_list", b"callee_list", "failed_to_fetch", b"failed_to_fetch", "fetched_from_db", b"fetched_from_db", "fetched_from_fanout", b"fetched_from_fanout", "fetched_from_player_mapper", b"fetched_from_player_mapper", "fetched_from_same_server_as_player", b"fetched_from_same_server_as_player", "fetched_from_status_cache", b"fetched_from_status_cache"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -87536,6 +88843,7 @@ class InternalGetFriendDetailsResponse(_message.Message):
         PLAYER_STATUS_FIELD_NUMBER: _builtins.int
         CALLING_GAME_DATA_FIELD_NUMBER: _builtins.int
         OUTGOING_GAME_INVITE_STATUS_FIELD_NUMBER: _builtins.int
+        DISMISSED_OUTGOING_GAME_INVITE_APP_KEYS_FIELD_NUMBER: _builtins.int
         NIA_ACCOUNT_ID_FIELD_NUMBER: _builtins.int
         GAR_ACCOUNT_INFO_FIELD_NUMBER: _builtins.int
         player_id: _builtins.str
@@ -87549,6 +88857,8 @@ class InternalGetFriendDetailsResponse(_message.Message):
         @_builtins.property
         def outgoing_game_invite_status(self) -> _containers.RepeatedCompositeFieldContainer[Global___InternalGetFriendDetailsResponse.FriendDetailsEntryProto.OutgoingGameInviteStatus]: ...
         @_builtins.property
+        def dismissed_outgoing_game_invite_app_keys(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+        @_builtins.property
         def gar_account_info(self) -> Global___InternalGarAccountInfoProto: ...
         def __init__(
             self,
@@ -87558,12 +88868,13 @@ class InternalGetFriendDetailsResponse(_message.Message):
             player_status: Global___InternalGetFriendDetailsResponse.PlayerStatusDetailsProto | None = ...,
             calling_game_data: Global___InternalFriendDetailsProto | None = ...,
             outgoing_game_invite_status: _abc.Iterable[Global___InternalGetFriendDetailsResponse.FriendDetailsEntryProto.OutgoingGameInviteStatus] | None = ...,
+            dismissed_outgoing_game_invite_app_keys: _abc.Iterable[_builtins.str] | None = ...,
             nia_account_id: _builtins.str = ...,
             gar_account_info: Global___InternalGarAccountInfoProto | None = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _typing.Literal["calling_game_data", b"calling_game_data", "gar_account_info", b"gar_account_info", "player_status", b"player_status", "profile", b"profile"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["calling_game_data", b"calling_game_data", "gar_account_info", b"gar_account_info", "nia_account_id", b"nia_account_id", "outgoing_game_invite_status", b"outgoing_game_invite_status", "player_id", b"player_id", "player_status", b"player_status", "profile", b"profile"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["calling_game_data", b"calling_game_data", "dismissed_outgoing_game_invite_app_keys", b"dismissed_outgoing_game_invite_app_keys", "gar_account_info", b"gar_account_info", "nia_account_id", b"nia_account_id", "outgoing_game_invite_status", b"outgoing_game_invite_status", "player_id", b"player_id", "player_status", b"player_status", "profile", b"profile"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -89113,6 +90424,7 @@ class InternalIncomingFriendInviteProto(_message.Message):
     CREATED_MS_FIELD_NUMBER: _builtins.int
     INVITATION_TYPE_FIELD_NUMBER: _builtins.int
     FULL_NAME_FIELD_NUMBER: _builtins.int
+    NIANTIC_SOCIAL_GRAPH_APP_KEYS_FIELD_NUMBER: _builtins.int
     NIA_ACCOUNT_ID_FIELD_NUMBER: _builtins.int
     INITIAL_FRIENDSHIP_SCORE_FIELD_NUMBER: _builtins.int
     CUSTOM_DATA_FIELD_NUMBER: _builtins.int
@@ -89124,6 +90436,8 @@ class InternalIncomingFriendInviteProto(_message.Message):
     nia_account_id: _builtins.str
     initial_friendship_score: _builtins.int
     custom_data: _builtins.bytes
+    @_builtins.property
+    def niantic_social_graph_app_keys(self) -> _containers.RepeatedScalarFieldContainer[Global___InternalSocialProto.AppKey.ValueType]: ...
     def __init__(
         self,
         *,
@@ -89132,13 +90446,14 @@ class InternalIncomingFriendInviteProto(_message.Message):
         created_ms: _builtins.int = ...,
         invitation_type: Global___InternalInvitationType.ValueType = ...,
         full_name: _builtins.str = ...,
+        niantic_social_graph_app_keys: _abc.Iterable[Global___InternalSocialProto.AppKey.ValueType] | None = ...,
         nia_account_id: _builtins.str = ...,
         initial_friendship_score: _builtins.int = ...,
         custom_data: _builtins.bytes = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["created_ms", b"created_ms", "custom_data", b"custom_data", "full_name", b"full_name", "initial_friendship_score", b"initial_friendship_score", "invitation_type", b"invitation_type", "nia_account_id", b"nia_account_id", "player_id", b"player_id", "status", b"status"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["created_ms", b"created_ms", "custom_data", b"custom_data", "full_name", b"full_name", "initial_friendship_score", b"initial_friendship_score", "invitation_type", b"invitation_type", "nia_account_id", b"nia_account_id", "niantic_social_graph_app_keys", b"niantic_social_graph_app_keys", "player_id", b"player_id", "status", b"status"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -89355,20 +90670,20 @@ class InternalInviteGameRequest(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     FRIEND_ID_FIELD_NUMBER: _builtins.int
-    FRIEND_NIA_ACCOUNT_ID_FIELD_NUMBER: _builtins.int
     APP_KEY_FIELD_NUMBER: _builtins.int
+    FRIEND_NIA_ACCOUNT_ID_FIELD_NUMBER: _builtins.int
     REFERRAL_FIELD_NUMBER: _builtins.int
     friend_id: _builtins.str
-    friend_nia_account_id: _builtins.str
     app_key: _builtins.str
+    friend_nia_account_id: _builtins.str
     @_builtins.property
     def referral(self) -> Global___InternalReferralProto: ...
     def __init__(
         self,
         *,
         friend_id: _builtins.str = ...,
-        friend_nia_account_id: _builtins.str = ...,
         app_key: _builtins.str = ...,
+        friend_nia_account_id: _builtins.str = ...,
         referral: Global___InternalReferralProto | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["referral", b"referral"]  # noqa: Y015
@@ -89745,18 +91060,22 @@ class InternalLinkToAccountLoginResponseProto(_message.Message):
     SUCCESS_ALREADY_LINKED: InternalLinkToAccountLoginResponseProto.Status.ValueType  # 5
 
     SUCCESS_FIELD_NUMBER: _builtins.int
+    LOGIN_DETAIL_FIELD_NUMBER: _builtins.int
     STATUS_FIELD_NUMBER: _builtins.int
     success: _builtins.bool
     status: Global___InternalLinkToAccountLoginResponseProto.Status.ValueType
+    @_builtins.property
+    def login_detail(self) -> _containers.RepeatedCompositeFieldContainer[Global___InternalLoginDetail]: ...
     def __init__(
         self,
         *,
         success: _builtins.bool = ...,
+        login_detail: _abc.Iterable[Global___InternalLoginDetail] | None = ...,
         status: Global___InternalLinkToAccountLoginResponseProto.Status.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["status", b"status", "success", b"success"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["login_detail", b"login_detail", "status", b"status", "success", b"success"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -89986,18 +91305,22 @@ class InternalListOptOutNotificationCategoriesResponseProto(_message.Message):
     FAILURE: InternalListOptOutNotificationCategoriesResponseProto.Result.ValueType  # 2
 
     RESULT_FIELD_NUMBER: _builtins.int
+    OPT_OUT_CATEGORIES_FIELD_NUMBER: _builtins.int
     PLAYER_NOT_REGISTERED_FIELD_NUMBER: _builtins.int
     result: Global___InternalListOptOutNotificationCategoriesResponseProto.Result.ValueType
     player_not_registered: _builtins.bool
+    @_builtins.property
+    def opt_out_categories(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     def __init__(
         self,
         *,
         result: Global___InternalListOptOutNotificationCategoriesResponseProto.Result.ValueType = ...,
+        opt_out_categories: _abc.Iterable[_builtins.str] | None = ...,
         player_not_registered: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["player_not_registered", b"player_not_registered", "result", b"result"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["opt_out_categories", b"opt_out_categories", "player_not_registered", b"player_not_registered", "result", b"result"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -90225,6 +91548,7 @@ class InternalMarketingTelemetry(_message.Message):
     METADATA_FIELD_NUMBER: _builtins.int
     SERVER_DATA_FIELD_NUMBER: _builtins.int
     COMMON_FILTERS_FIELD_NUMBER: _builtins.int
+    PLAYER_JOURNEY_METADATA_FIELD_NUMBER: _builtins.int
     @_builtins.property
     def newsfeed_event(self) -> Global___MarketingTelemetryNewsfeedEvent: ...
     @_builtins.property
@@ -90235,6 +91559,8 @@ class InternalMarketingTelemetry(_message.Message):
     def server_data(self) -> Global___ServerRecordMetadata: ...
     @_builtins.property
     def common_filters(self) -> Global___ClientTelemetryCommonFilterProto: ...
+    @_builtins.property
+    def player_journey_metadata(self) -> Global___PlayerJourneyMetadata: ...
     def __init__(
         self,
         *,
@@ -90243,10 +91569,11 @@ class InternalMarketingTelemetry(_message.Message):
         metadata: Global___InternalMarketingTelemetryMetadata | None = ...,
         server_data: Global___ServerRecordMetadata | None = ...,
         common_filters: Global___ClientTelemetryCommonFilterProto | None = ...,
+        player_journey_metadata: Global___PlayerJourneyMetadata | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["Event", b"Event", "common_filters", b"common_filters", "metadata", b"metadata", "newsfeed_event", b"newsfeed_event", "push_notification_event", b"push_notification_event", "server_data", b"server_data"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["Event", b"Event", "common_filters", b"common_filters", "metadata", b"metadata", "newsfeed_event", b"newsfeed_event", "player_journey_metadata", b"player_journey_metadata", "push_notification_event", b"push_notification_event", "server_data", b"server_data"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["Event", b"Event", "common_filters", b"common_filters", "metadata", b"metadata", "newsfeed_event", b"newsfeed_event", "push_notification_event", b"push_notification_event", "server_data", b"server_data"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["Event", b"Event", "common_filters", b"common_filters", "metadata", b"metadata", "newsfeed_event", b"newsfeed_event", "player_journey_metadata", b"player_journey_metadata", "push_notification_event", b"push_notification_event", "server_data", b"server_data"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_Event: _TypeAlias = _typing.Literal["newsfeed_event", "push_notification_event"]  # noqa: Y015
     _WhichOneofArgType_Event: _TypeAlias = _typing.Literal["Event", b"Event"]  # noqa: Y015
@@ -90673,6 +92000,8 @@ class InternalOutgoingFriendInviteProto(_message.Message):
     CREATED_MS_FIELD_NUMBER: _builtins.int
     INVITATION_TYPE_FIELD_NUMBER: _builtins.int
     FULL_NAME_FIELD_NUMBER: _builtins.int
+    NIANTIC_SOCIAL_GRAPH_APP_KEYS_FIELD_NUMBER: _builtins.int
+    CONTACT_INFO_FIELD_NUMBER: _builtins.int
     NIA_ACCOUNT_ID_FIELD_NUMBER: _builtins.int
     INITIAL_FRIENDSHIP_SCORE_FIELD_NUMBER: _builtins.int
     CUSTOM_DATA_FIELD_NUMBER: _builtins.int
@@ -90684,6 +92013,10 @@ class InternalOutgoingFriendInviteProto(_message.Message):
     nia_account_id: _builtins.str
     initial_friendship_score: _builtins.int
     custom_data: _builtins.bytes
+    @_builtins.property
+    def niantic_social_graph_app_keys(self) -> _containers.RepeatedScalarFieldContainer[Global___InternalSocialProto.AppKey.ValueType]: ...
+    @_builtins.property
+    def contact_info(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     def __init__(
         self,
         *,
@@ -90692,13 +92025,15 @@ class InternalOutgoingFriendInviteProto(_message.Message):
         created_ms: _builtins.int = ...,
         invitation_type: Global___InternalInvitationType.ValueType = ...,
         full_name: _builtins.str = ...,
+        niantic_social_graph_app_keys: _abc.Iterable[Global___InternalSocialProto.AppKey.ValueType] | None = ...,
+        contact_info: _abc.Iterable[_builtins.str] | None = ...,
         nia_account_id: _builtins.str = ...,
         initial_friendship_score: _builtins.int = ...,
         custom_data: _builtins.bytes = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["created_ms", b"created_ms", "custom_data", b"custom_data", "full_name", b"full_name", "initial_friendship_score", b"initial_friendship_score", "invitation_type", b"invitation_type", "nia_account_id", b"nia_account_id", "player_id", b"player_id", "status", b"status"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["contact_info", b"contact_info", "created_ms", b"created_ms", "custom_data", b"custom_data", "full_name", b"full_name", "initial_friendship_score", b"initial_friendship_score", "invitation_type", b"invitation_type", "nia_account_id", b"nia_account_id", "niantic_social_graph_app_keys", b"niantic_social_graph_app_keys", "player_id", b"player_id", "status", b"status"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -91341,6 +92676,7 @@ class InternalProxyResponseProto(_message.Message):
         ACCESS_DENIED: InternalProxyResponseProto._Status.ValueType  # 8
         TIMEOUT_ERROR: InternalProxyResponseProto._Status.ValueType  # 9
         RATE_LIMITED: InternalProxyResponseProto._Status.ValueType  # 10
+        ACCESS_BLOCKED: InternalProxyResponseProto._Status.ValueType  # 11
 
     class Status(_Status, metaclass=_StatusEnumTypeWrapper): ...
     UNSET: InternalProxyResponseProto.Status.ValueType  # 0
@@ -91354,6 +92690,7 @@ class InternalProxyResponseProto(_message.Message):
     ACCESS_DENIED: InternalProxyResponseProto.Status.ValueType  # 8
     TIMEOUT_ERROR: InternalProxyResponseProto.Status.ValueType  # 9
     RATE_LIMITED: InternalProxyResponseProto.Status.ValueType  # 10
+    ACCESS_BLOCKED: InternalProxyResponseProto.Status.ValueType  # 11
 
     STATUS_FIELD_NUMBER: _builtins.int
     ASSIGNED_HOST_FIELD_NUMBER: _builtins.int
@@ -94781,8 +96118,8 @@ class InternalUpdateFriendshipRequest(_message.Message):
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
     FRIEND_ID_FIELD_NUMBER: _builtins.int
-    FRIEND_NIA_ACCOUNT_ID_FIELD_NUMBER: _builtins.int
     FRIEND_PROFILE_FIELD_NUMBER: _builtins.int
+    FRIEND_NIA_ACCOUNT_ID_FIELD_NUMBER: _builtins.int
     friend_id: _builtins.str
     friend_nia_account_id: _builtins.str
     @_builtins.property
@@ -94791,8 +96128,8 @@ class InternalUpdateFriendshipRequest(_message.Message):
         self,
         *,
         friend_id: _builtins.str = ...,
-        friend_nia_account_id: _builtins.str = ...,
         friend_profile: Global___InternalUpdateFriendshipRequest.FriendProfileProto | None = ...,
+        friend_nia_account_id: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["friend_profile", b"friend_profile"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -94917,16 +96254,24 @@ Global___InternalUpdateIncomingGameInviteResponse: _TypeAlias = InternalUpdateIn
 class InternalUpdateNotificationOutProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
+    NOTIFICATION_IDS_FIELD_NUMBER: _builtins.int
+    CREATE_TIMESTAMP_MS_FIELD_NUMBER: _builtins.int
     STATE_FIELD_NUMBER: _builtins.int
     state: Global___InternalNotificationState.ValueType
+    @_builtins.property
+    def notification_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+    @_builtins.property
+    def create_timestamp_ms(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     def __init__(
         self,
         *,
+        notification_ids: _abc.Iterable[_builtins.str] | None = ...,
+        create_timestamp_ms: _abc.Iterable[_builtins.int] | None = ...,
         state: Global___InternalNotificationState.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["state", b"state"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["create_timestamp_ms", b"create_timestamp_ms", "notification_ids", b"notification_ids", "state", b"state"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -96454,6 +97799,7 @@ class InventorySettingsProto(_message.Message):
     LUCKY_FRIEND_APPLICATOR_SETTINGS_TOGGLE_ENABLED_FIELD_NUMBER: _builtins.int
     DEFAULT_ENABLE_STICKER_IAP_OVERFILL_FIELD_NUMBER: _builtins.int
     BASE_DAILY_ADVENTURE_EGGS_FIELD_NUMBER: _builtins.int
+    POKEMON_UPGRADE_TIMER_STAGES_FIELD_NUMBER: _builtins.int
     max_pokemon: _builtins.int
     max_bag_items: _builtins.int
     base_pokemon: _builtins.int
@@ -96479,6 +97825,8 @@ class InventorySettingsProto(_message.Message):
     def bag_upgrade_timer_stages(self) -> _containers.RepeatedCompositeFieldContainer[Global___InventorySettingsProto.BagUpgradeStageProto]: ...
     @_builtins.property
     def bag_upgrade_banner_contexts(self) -> _containers.RepeatedScalarFieldContainer[Global___InventoryGuiContext.ValueType]: ...
+    @_builtins.property
+    def pokemon_upgrade_timer_stages(self) -> _containers.RepeatedCompositeFieldContainer[Global___InventorySettingsProto.BagUpgradeStageProto]: ...
     def __init__(
         self,
         *,
@@ -96505,10 +97853,11 @@ class InventorySettingsProto(_message.Message):
         lucky_friend_applicator_settings_toggle_enabled: _builtins.bool = ...,
         default_enable_sticker_iap_overfill: _builtins.bool = ...,
         base_daily_adventure_eggs: _builtins.int = ...,
+        pokemon_upgrade_timer_stages: _abc.Iterable[Global___InventorySettingsProto.BagUpgradeStageProto] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["bag_upgrade_banner_contexts", b"bag_upgrade_banner_contexts", "bag_upgrade_banner_enabled", b"bag_upgrade_banner_enabled", "bag_upgrade_timer_stages", b"bag_upgrade_timer_stages", "base_bag_items", b"base_bag_items", "base_daily_adventure_eggs", b"base_daily_adventure_eggs", "base_eggs", b"base_eggs", "base_pokemon", b"base_pokemon", "base_postcards", b"base_postcards", "can_raid_pass_overflow_bag_space", b"can_raid_pass_overflow_bag_space", "default_enable_sticker_iap_overfill", b"default_enable_sticker_iap_overfill", "default_sticker_max_count", b"default_sticker_max_count", "easy_incubator_buy_enabled", b"easy_incubator_buy_enabled", "enable_eggs_not_inventory", b"enable_eggs_not_inventory", "enable_overflow_spot_sliding", b"enable_overflow_spot_sliding", "lucky_friend_applicator_settings_toggle_enabled", b"lucky_friend_applicator_settings_toggle_enabled", "max_bag_items", b"max_bag_items", "max_item_boost_duration_ms", b"max_item_boost_duration_ms", "max_pokemon", b"max_pokemon", "max_postcards", b"max_postcards", "max_stone_acount", b"max_stone_acount", "max_team_changes", b"max_team_changes", "special_egg_overflow_spots", b"special_egg_overflow_spots", "team_change_item_reset_period_in_days", b"team_change_item_reset_period_in_days"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["bag_upgrade_banner_contexts", b"bag_upgrade_banner_contexts", "bag_upgrade_banner_enabled", b"bag_upgrade_banner_enabled", "bag_upgrade_timer_stages", b"bag_upgrade_timer_stages", "base_bag_items", b"base_bag_items", "base_daily_adventure_eggs", b"base_daily_adventure_eggs", "base_eggs", b"base_eggs", "base_pokemon", b"base_pokemon", "base_postcards", b"base_postcards", "can_raid_pass_overflow_bag_space", b"can_raid_pass_overflow_bag_space", "default_enable_sticker_iap_overfill", b"default_enable_sticker_iap_overfill", "default_sticker_max_count", b"default_sticker_max_count", "easy_incubator_buy_enabled", b"easy_incubator_buy_enabled", "enable_eggs_not_inventory", b"enable_eggs_not_inventory", "enable_overflow_spot_sliding", b"enable_overflow_spot_sliding", "lucky_friend_applicator_settings_toggle_enabled", b"lucky_friend_applicator_settings_toggle_enabled", "max_bag_items", b"max_bag_items", "max_item_boost_duration_ms", b"max_item_boost_duration_ms", "max_pokemon", b"max_pokemon", "max_postcards", b"max_postcards", "max_stone_acount", b"max_stone_acount", "max_team_changes", b"max_team_changes", "pokemon_upgrade_timer_stages", b"pokemon_upgrade_timer_stages", "special_egg_overflow_spots", b"special_egg_overflow_spots", "team_change_item_reset_period_in_days", b"team_change_item_reset_period_in_days"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -97308,6 +98657,28 @@ class IsSkuAvailableProto(_message.Message):
 Global___IsSkuAvailableProto: _TypeAlias = IsSkuAvailableProto  # noqa: Y015
 
 @_typing.final
+class ItemCostProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    ITEM_FIELD_NUMBER: _builtins.int
+    COUNT_FIELD_NUMBER: _builtins.int
+    item: Global___Item.ValueType
+    count: _builtins.int
+    def __init__(
+        self,
+        *,
+        item: Global___Item.ValueType = ...,
+        count: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["count", b"count", "item", b"item"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ItemCostProto: _TypeAlias = ItemCostProto  # noqa: Y015
+
+@_typing.final
 class ItemCurrencyValues(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -97663,8 +99034,8 @@ class ItemSettingsProto(_message.Message):
     NAME_OVERRIDE_FIELD_NUMBER: _builtins.int
     NAME_PLURAL_OVERRIDE_FIELD_NUMBER: _builtins.int
     DESCRIPTION_OVERRIDE_FIELD_NUMBER: _builtins.int
-    DISABLE_ITEM_CAP_FOR_QUESTS_FIELD_NUMBER: _builtins.int
     REPLENISH_MP_FIELD_NUMBER: _builtins.int
+    DISABLE_ITEM_CAP_FOR_QUESTS_FIELD_NUMBER: _builtins.int
     EVENT_PASS_POINT_FIELD_NUMBER: _builtins.int
     TIME_PERIOD_COUNTERS_FIELD_NUMBER: _builtins.int
     HIDE_ITEM_IN_INVENTORY_FIELD_NUMBER: _builtins.int
@@ -97746,8 +99117,8 @@ class ItemSettingsProto(_message.Message):
         name_override: _builtins.str = ...,
         name_plural_override: _builtins.str = ...,
         description_override: _builtins.str = ...,
-        disable_item_cap_for_quests: _builtins.bool = ...,
         replenish_mp: Global___ReplenishMpAttributesProto | None = ...,
+        disable_item_cap_for_quests: _builtins.bool = ...,
         event_pass_point: Global___EventPassPointAttributesProto | None = ...,
         time_period_counters: Global___ItemTimePeriodCountersSettingsProto | None = ...,
         hide_item_in_inventory: _builtins.bool = ...,
@@ -99012,19 +100383,25 @@ class LatencyTrackingSettingsProto(_message.Message):
     IS_ENABLED_FIELD_NUMBER: _builtins.int
     MAX_NUMBER_EVENTS_FIELD_NUMBER: _builtins.int
     MAX_NUMBER_GET_STATE_FIELD_NUMBER: _builtins.int
+    IS_UPSTREAM_ENABLED_FIELD_NUMBER: _builtins.int
+    IS_DOWNSTREAM_ENABLED_FIELD_NUMBER: _builtins.int
     is_enabled: _builtins.bool
     max_number_events: _builtins.int
     max_number_get_state: _builtins.int
+    is_upstream_enabled: _builtins.bool
+    is_downstream_enabled: _builtins.bool
     def __init__(
         self,
         *,
         is_enabled: _builtins.bool = ...,
         max_number_events: _builtins.int = ...,
         max_number_get_state: _builtins.int = ...,
+        is_upstream_enabled: _builtins.bool = ...,
+        is_downstream_enabled: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["is_enabled", b"is_enabled", "max_number_events", b"max_number_events", "max_number_get_state", b"max_number_get_state"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["is_downstream_enabled", b"is_downstream_enabled", "is_enabled", b"is_enabled", "is_upstream_enabled", b"is_upstream_enabled", "max_number_events", b"max_number_events", "max_number_get_state", b"max_number_get_state"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -99740,14 +101117,10 @@ class LevelUpRewardsSettingsProto(_message.Message):
     FEATURES_UNLOCKED_FIELD_NUMBER: _builtins.int
     CLIENT_OVERRIDE_DISPLAY_ORDER_FIELD_NUMBER: _builtins.int
     IS_BACKFILL_FIELD_NUMBER: _builtins.int
-    UNK_BOOL_OR_INT_FIELD_NUMBER: _builtins.int
     level: _builtins.int
     pokecoins: _builtins.int
-    client_override_display_order: _builtins.float
-    """TODO: this value not corresponds to apk dump"""
+    client_override_display_order: _builtins.bool
     is_backfill: _builtins.bool
-    unk_bool_or_int: _builtins.bool
-    """TODO: not in apk"""
     @_builtins.property
     def items(self) -> _containers.RepeatedScalarFieldContainer[Global___Item.ValueType]: ...
     @_builtins.property
@@ -99771,13 +101144,12 @@ class LevelUpRewardsSettingsProto(_message.Message):
         pokecoins: _builtins.int = ...,
         neutral_avatar_item_templates: _abc.Iterable[Global___NeutralAvatarLootItemTemplateProto] | None = ...,
         features_unlocked: _abc.Iterable[Global___FeatureType.ValueType] | None = ...,
-        client_override_display_order: _builtins.float = ...,
+        client_override_display_order: _builtins.bool = ...,
         is_backfill: _builtins.bool = ...,
-        unk_bool_or_int: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["avatar_template_ids", b"avatar_template_ids", "client_override_display_order", b"client_override_display_order", "features_unlocked", b"features_unlocked", "is_backfill", b"is_backfill", "items", b"items", "items_count", b"items_count", "items_unlocked", b"items_unlocked", "level", b"level", "neutral_avatar_item_templates", b"neutral_avatar_item_templates", "pokecoins", b"pokecoins", "unk_bool_or_int", b"unk_bool_or_int"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["avatar_template_ids", b"avatar_template_ids", "client_override_display_order", b"client_override_display_order", "features_unlocked", b"features_unlocked", "is_backfill", b"is_backfill", "items", b"items", "items_count", b"items_count", "items_unlocked", b"items_unlocked", "level", b"level", "neutral_avatar_item_templates", b"neutral_avatar_item_templates", "pokecoins", b"pokecoins"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -100954,6 +102326,7 @@ class LobbyProto(_message.Message):
     RVN_CONNECTION_FIELD_NUMBER: _builtins.int
     RVN_VERSION_FIELD_NUMBER: _builtins.int
     TOTAL_PLAYER_COUNT_IN_LOBBY_FIELD_NUMBER: _builtins.int
+    NUM_FRIEND_INVITES_REMAINING_FIELD_NUMBER: _builtins.int
     TOTAL_MEGA_EVOLVED_COUNT_IN_LOBBY_FIELD_NUMBER: _builtins.int
     TOTAL_SHIELD_BREAK_POWER_IN_LOBBY_FIELD_NUMBER: _builtins.int
     player_join_end_ms: _builtins.int
@@ -100969,6 +102342,7 @@ class LobbyProto(_message.Message):
     is_shard_manager_battle_enabled: _builtins.bool
     rvn_version: _builtins.int
     total_player_count_in_lobby: _builtins.int
+    num_friend_invites_remaining: _builtins.int
     total_mega_evolved_count_in_lobby: _builtins.int
     total_shield_break_power_in_lobby: _builtins.int
     @_builtins.property
@@ -100999,12 +102373,13 @@ class LobbyProto(_message.Message):
         rvn_connection: Global___RvnConnectionProto | None = ...,
         rvn_version: _builtins.int = ...,
         total_player_count_in_lobby: _builtins.int = ...,
+        num_friend_invites_remaining: _builtins.int = ...,
         total_mega_evolved_count_in_lobby: _builtins.int = ...,
         total_shield_break_power_in_lobby: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["rvn_connection", b"rvn_connection"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_plfe_instance", b"battle_plfe_instance", "creation_ms", b"creation_ms", "invited_player_ids", b"invited_player_ids", "is_shard_manager_battle_enabled", b"is_shard_manager_battle_enabled", "lobby_id", b"lobby_id", "owner_nickname", b"owner_nickname", "player_join_end_ms", b"player_join_end_ms", "players", b"players", "pokemon_selection_end_ms", b"pokemon_selection_end_ms", "private", b"private", "raid_battle_end_ms", b"raid_battle_end_ms", "raid_battle_id", b"raid_battle_id", "raid_battle_start_ms", b"raid_battle_start_ms", "rvn_connection", b"rvn_connection", "rvn_version", b"rvn_version", "total_mega_evolved_count_in_lobby", b"total_mega_evolved_count_in_lobby", "total_player_count_in_lobby", b"total_player_count_in_lobby", "total_shield_break_power_in_lobby", b"total_shield_break_power_in_lobby", "weather_condition", b"weather_condition"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_plfe_instance", b"battle_plfe_instance", "creation_ms", b"creation_ms", "invited_player_ids", b"invited_player_ids", "is_shard_manager_battle_enabled", b"is_shard_manager_battle_enabled", "lobby_id", b"lobby_id", "num_friend_invites_remaining", b"num_friend_invites_remaining", "owner_nickname", b"owner_nickname", "player_join_end_ms", b"player_join_end_ms", "players", b"players", "pokemon_selection_end_ms", b"pokemon_selection_end_ms", "private", b"private", "raid_battle_end_ms", b"raid_battle_end_ms", "raid_battle_id", b"raid_battle_id", "raid_battle_start_ms", b"raid_battle_start_ms", "rvn_connection", b"rvn_connection", "rvn_version", b"rvn_version", "total_mega_evolved_count_in_lobby", b"total_mega_evolved_count_in_lobby", "total_player_count_in_lobby", b"total_player_count_in_lobby", "total_shield_break_power_in_lobby", b"total_shield_break_power_in_lobby", "weather_condition", b"weather_condition"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -101153,7 +102528,6 @@ class LocationCardSettingsProto(_message.Message):
 
     LOCATION_CARD_FIELD_NUMBER: _builtins.int
     IMAGE_URL_FIELD_NUMBER: _builtins.int
-    WEB_URL_FIELD_NUMBER: _builtins.int
     CARD_TYPE_FIELD_NUMBER: _builtins.int
     VFX_ADDRESS_FIELD_NUMBER: _builtins.int
     OVERWRITE_TEMP_EVO_FIELD_NUMBER: _builtins.int
@@ -101161,17 +102535,18 @@ class LocationCardSettingsProto(_message.Message):
     ENABLE_GRADIENT_OVERLAY_FIELD_NUMBER: _builtins.int
     DISCLAIMER_STRING_KEY_OVERRIDE_FIELD_NUMBER: _builtins.int
     BACKGROUND_ELIGIBILITY_STATUS_FIELD_NUMBER: _builtins.int
+    WEB_URL_FIELD_NUMBER: _builtins.int
     BACKGROUND_AUTO_LOOP_OVERRIDE_FIELD_NUMBER: _builtins.int
     CARD_TREATMENT_FIELD_NUMBER: _builtins.int
     location_card: Global___LocationCard.ValueType
     image_url: _builtins.str
-    web_url: _builtins.str
     card_type: Global___CardType.ValueType
     vfx_address: _builtins.str
     background_display_seconds_override: _builtins.int
     enable_gradient_overlay: _builtins.bool
     disclaimer_string_key_override: _builtins.str
     background_eligibility_status: Global___LocationCardSettingsProto.BackgroundEligibilityStatus.ValueType
+    web_url: _builtins.str
     background_auto_loop_override: Global___BackgroundAutoLoopMode.ValueType
     card_treatment: Global___CardTreatment.ValueType
     @_builtins.property
@@ -101183,7 +102558,6 @@ class LocationCardSettingsProto(_message.Message):
         *,
         location_card: Global___LocationCard.ValueType = ...,
         image_url: _builtins.str = ...,
-        web_url: _builtins.str = ...,
         card_type: Global___CardType.ValueType = ...,
         vfx_address: _builtins.str = ...,
         overwrite_temp_evo: Global___FormChangeLocationCardBasicSettingsProto | None = ...,
@@ -101191,6 +102565,7 @@ class LocationCardSettingsProto(_message.Message):
         enable_gradient_overlay: _builtins.bool = ...,
         disclaimer_string_key_override: _builtins.str = ...,
         background_eligibility_status: Global___LocationCardSettingsProto.BackgroundEligibilityStatus.ValueType = ...,
+        web_url: _builtins.str = ...,
         background_auto_loop_override: Global___BackgroundAutoLoopMode.ValueType = ...,
         card_treatment: Global___CardTreatment.ValueType = ...,
     ) -> None: ...
@@ -101392,6 +102767,14 @@ class LogEntry(_message.Message):
             RPC_ERROR: LogEntry.LogEntryHeader._LogType.ValueType  # 20
             CLIENT_PREDICTION_INCONSISTENCY: LogEntry.LogEntryHeader._LogType.ValueType  # 21
             PLAYER_END_RAID: LogEntry.LogEntryHeader._LogType.ValueType  # 22
+            GET_SIMPLE_RAID_DETAILS_REQUEST: LogEntry.LogEntryHeader._LogType.ValueType  # 23
+            GET_SIMPLE_RAID_DETAILS_RESPONSE: LogEntry.LogEntryHeader._LogType.ValueType  # 24
+            GET_RAID_LOBBY_DETAILS_REQUEST: LogEntry.LogEntryHeader._LogType.ValueType  # 25
+            GET_RAID_LOBBY_DETAILS_RESPONSE: LogEntry.LogEntryHeader._LogType.ValueType  # 26
+            GET_INCOMPLETE_BATTLES_REQUEST: LogEntry.LogEntryHeader._LogType.ValueType  # 27
+            GET_INCOMPLETE_BATTLES_RESPONSE: LogEntry.LogEntryHeader._LogType.ValueType  # 28
+            GET_RAID_ENCOUNTER_DETAILS_REQUEST: LogEntry.LogEntryHeader._LogType.ValueType  # 29
+            GET_RAID_ENCOUNTER_DETAILS_RESPONSE: LogEntry.LogEntryHeader._LogType.ValueType  # 30
 
         class LogType(_LogType, metaclass=_LogTypeEnumTypeWrapper): ...
         NO_TYPE: LogEntry.LogEntryHeader.LogType.ValueType  # 0
@@ -101417,6 +102800,14 @@ class LogEntry(_message.Message):
         RPC_ERROR: LogEntry.LogEntryHeader.LogType.ValueType  # 20
         CLIENT_PREDICTION_INCONSISTENCY: LogEntry.LogEntryHeader.LogType.ValueType  # 21
         PLAYER_END_RAID: LogEntry.LogEntryHeader.LogType.ValueType  # 22
+        GET_SIMPLE_RAID_DETAILS_REQUEST: LogEntry.LogEntryHeader.LogType.ValueType  # 23
+        GET_SIMPLE_RAID_DETAILS_RESPONSE: LogEntry.LogEntryHeader.LogType.ValueType  # 24
+        GET_RAID_LOBBY_DETAILS_REQUEST: LogEntry.LogEntryHeader.LogType.ValueType  # 25
+        GET_RAID_LOBBY_DETAILS_RESPONSE: LogEntry.LogEntryHeader.LogType.ValueType  # 26
+        GET_INCOMPLETE_BATTLES_REQUEST: LogEntry.LogEntryHeader.LogType.ValueType  # 27
+        GET_INCOMPLETE_BATTLES_RESPONSE: LogEntry.LogEntryHeader.LogType.ValueType  # 28
+        GET_RAID_ENCOUNTER_DETAILS_REQUEST: LogEntry.LogEntryHeader.LogType.ValueType  # 29
+        GET_RAID_ENCOUNTER_DETAILS_RESPONSE: LogEntry.LogEntryHeader.LogType.ValueType  # 30
 
         TYPE_FIELD_NUMBER: _builtins.int
         TIME_NOW_OFFSET_MS_FIELD_NUMBER: _builtins.int
@@ -101465,6 +102856,14 @@ class LogEntry(_message.Message):
     RPC_ERROR_DATA_FIELD_NUMBER: _builtins.int
     CLIENT_PREDICTION_INCONSISTENCY_DATA_FIELD_NUMBER: _builtins.int
     RAID_END_DATA_FIELD_NUMBER: _builtins.int
+    GET_SIMPLE_RAID_DETAILS_DATA_FIELD_NUMBER: _builtins.int
+    GET_SIMPLE_RAID_DETAILS_RESPONSE_DATA_FIELD_NUMBER: _builtins.int
+    GET_RAID_LOBBY_DETAILS_DATA_FIELD_NUMBER: _builtins.int
+    GET_RAID_LOBBY_DETAILS_RESPONSE_DATA_FIELD_NUMBER: _builtins.int
+    GET_INCOMPLETE_BATTLES_DATA_FIELD_NUMBER: _builtins.int
+    GET_INCOMPLETE_BATTLES_RESPONSE_DATA_FIELD_NUMBER: _builtins.int
+    GET_RAID_ENCOUNTER_DETAILS_DATA_FIELD_NUMBER: _builtins.int
+    GET_RAID_ENCOUNTER_DETAILS_RESPONSE_DATA_FIELD_NUMBER: _builtins.int
     HEADER_FIELD_NUMBER: _builtins.int
     @_builtins.property
     def join_lobby_data(self) -> Global___JoinLobbyData: ...
@@ -101511,6 +102910,22 @@ class LogEntry(_message.Message):
     @_builtins.property
     def raid_end_data(self) -> Global___RaidEndData: ...
     @_builtins.property
+    def get_simple_raid_details_data(self) -> Global___GetSimpleRaidDetailsData: ...
+    @_builtins.property
+    def get_simple_raid_details_response_data(self) -> Global___GetSimpleRaidDetailsResponseData: ...
+    @_builtins.property
+    def get_raid_lobby_details_data(self) -> Global___GetRaidLobbyDetailsData: ...
+    @_builtins.property
+    def get_raid_lobby_details_response_data(self) -> Global___GetRaidLobbyDetailsResponseData: ...
+    @_builtins.property
+    def get_incomplete_battles_data(self) -> Global___GetIncompleteBattlesData: ...
+    @_builtins.property
+    def get_incomplete_battles_response_data(self) -> Global___GetIncompleteBattlesResponseData: ...
+    @_builtins.property
+    def get_raid_encounter_details_data(self) -> Global___GetRaidEncounterDetailsData: ...
+    @_builtins.property
+    def get_raid_encounter_details_response_data(self) -> Global___GetRaidEncounterDetailsResponseData: ...
+    @_builtins.property
     def header(self) -> Global___LogEntry.LogEntryHeader: ...
     def __init__(
         self,
@@ -101537,13 +102952,21 @@ class LogEntry(_message.Message):
         rpc_error_data: Global___RpcErrorData | None = ...,
         client_prediction_inconsistency_data: Global___ClientPredictionInconsistencyData | None = ...,
         raid_end_data: Global___RaidEndData | None = ...,
+        get_simple_raid_details_data: Global___GetSimpleRaidDetailsData | None = ...,
+        get_simple_raid_details_response_data: Global___GetSimpleRaidDetailsResponseData | None = ...,
+        get_raid_lobby_details_data: Global___GetRaidLobbyDetailsData | None = ...,
+        get_raid_lobby_details_response_data: Global___GetRaidLobbyDetailsResponseData | None = ...,
+        get_incomplete_battles_data: Global___GetIncompleteBattlesData | None = ...,
+        get_incomplete_battles_response_data: Global___GetIncompleteBattlesResponseData | None = ...,
+        get_raid_encounter_details_data: Global___GetRaidEncounterDetailsData | None = ...,
+        get_raid_encounter_details_response_data: Global___GetRaidEncounterDetailsResponseData | None = ...,
         header: Global___LogEntry.LogEntryHeader | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["Data", b"Data", "attack_raid_data", b"attack_raid_data", "attack_raid_response_data", b"attack_raid_response_data", "client_prediction_inconsistency_data", b"client_prediction_inconsistency_data", "exception_caught_data", b"exception_caught_data", "get_raid_details_data", b"get_raid_details_data", "get_raid_details_response_data", b"get_raid_details_response_data", "header", b"header", "join_lobby_data", b"join_lobby_data", "join_lobby_response_data", b"join_lobby_response_data", "leave_lobby_data", b"leave_lobby_data", "leave_lobby_response_data", b"leave_lobby_response_data", "lobby_visibility_data", b"lobby_visibility_data", "lobby_visibility_response_data", b"lobby_visibility_response_data", "on_application_focus_data", b"on_application_focus_data", "on_application_pause_data", b"on_application_pause_data", "on_application_quit_data", b"on_application_quit_data", "progress_token_data", b"progress_token_data", "raid_end_data", b"raid_end_data", "rpc_error_data", b"rpc_error_data", "send_raid_invitation_data", b"send_raid_invitation_data", "send_raid_invitation_response_data", b"send_raid_invitation_response_data", "start_raid_battle_data", b"start_raid_battle_data", "start_raid_battle_response_data", b"start_raid_battle_response_data"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["Data", b"Data", "attack_raid_data", b"attack_raid_data", "attack_raid_response_data", b"attack_raid_response_data", "client_prediction_inconsistency_data", b"client_prediction_inconsistency_data", "exception_caught_data", b"exception_caught_data", "get_incomplete_battles_data", b"get_incomplete_battles_data", "get_incomplete_battles_response_data", b"get_incomplete_battles_response_data", "get_raid_details_data", b"get_raid_details_data", "get_raid_details_response_data", b"get_raid_details_response_data", "get_raid_encounter_details_data", b"get_raid_encounter_details_data", "get_raid_encounter_details_response_data", b"get_raid_encounter_details_response_data", "get_raid_lobby_details_data", b"get_raid_lobby_details_data", "get_raid_lobby_details_response_data", b"get_raid_lobby_details_response_data", "get_simple_raid_details_data", b"get_simple_raid_details_data", "get_simple_raid_details_response_data", b"get_simple_raid_details_response_data", "header", b"header", "join_lobby_data", b"join_lobby_data", "join_lobby_response_data", b"join_lobby_response_data", "leave_lobby_data", b"leave_lobby_data", "leave_lobby_response_data", b"leave_lobby_response_data", "lobby_visibility_data", b"lobby_visibility_data", "lobby_visibility_response_data", b"lobby_visibility_response_data", "on_application_focus_data", b"on_application_focus_data", "on_application_pause_data", b"on_application_pause_data", "on_application_quit_data", b"on_application_quit_data", "progress_token_data", b"progress_token_data", "raid_end_data", b"raid_end_data", "rpc_error_data", b"rpc_error_data", "send_raid_invitation_data", b"send_raid_invitation_data", "send_raid_invitation_response_data", b"send_raid_invitation_response_data", "start_raid_battle_data", b"start_raid_battle_data", "start_raid_battle_response_data", b"start_raid_battle_response_data"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["Data", b"Data", "attack_raid_data", b"attack_raid_data", "attack_raid_response_data", b"attack_raid_response_data", "client_prediction_inconsistency_data", b"client_prediction_inconsistency_data", "exception_caught_data", b"exception_caught_data", "get_raid_details_data", b"get_raid_details_data", "get_raid_details_response_data", b"get_raid_details_response_data", "header", b"header", "join_lobby_data", b"join_lobby_data", "join_lobby_response_data", b"join_lobby_response_data", "leave_lobby_data", b"leave_lobby_data", "leave_lobby_response_data", b"leave_lobby_response_data", "lobby_visibility_data", b"lobby_visibility_data", "lobby_visibility_response_data", b"lobby_visibility_response_data", "on_application_focus_data", b"on_application_focus_data", "on_application_pause_data", b"on_application_pause_data", "on_application_quit_data", b"on_application_quit_data", "progress_token_data", b"progress_token_data", "raid_end_data", b"raid_end_data", "rpc_error_data", b"rpc_error_data", "send_raid_invitation_data", b"send_raid_invitation_data", "send_raid_invitation_response_data", b"send_raid_invitation_response_data", "start_raid_battle_data", b"start_raid_battle_data", "start_raid_battle_response_data", b"start_raid_battle_response_data"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["Data", b"Data", "attack_raid_data", b"attack_raid_data", "attack_raid_response_data", b"attack_raid_response_data", "client_prediction_inconsistency_data", b"client_prediction_inconsistency_data", "exception_caught_data", b"exception_caught_data", "get_incomplete_battles_data", b"get_incomplete_battles_data", "get_incomplete_battles_response_data", b"get_incomplete_battles_response_data", "get_raid_details_data", b"get_raid_details_data", "get_raid_details_response_data", b"get_raid_details_response_data", "get_raid_encounter_details_data", b"get_raid_encounter_details_data", "get_raid_encounter_details_response_data", b"get_raid_encounter_details_response_data", "get_raid_lobby_details_data", b"get_raid_lobby_details_data", "get_raid_lobby_details_response_data", b"get_raid_lobby_details_response_data", "get_simple_raid_details_data", b"get_simple_raid_details_data", "get_simple_raid_details_response_data", b"get_simple_raid_details_response_data", "header", b"header", "join_lobby_data", b"join_lobby_data", "join_lobby_response_data", b"join_lobby_response_data", "leave_lobby_data", b"leave_lobby_data", "leave_lobby_response_data", b"leave_lobby_response_data", "lobby_visibility_data", b"lobby_visibility_data", "lobby_visibility_response_data", b"lobby_visibility_response_data", "on_application_focus_data", b"on_application_focus_data", "on_application_pause_data", b"on_application_pause_data", "on_application_quit_data", b"on_application_quit_data", "progress_token_data", b"progress_token_data", "raid_end_data", b"raid_end_data", "rpc_error_data", b"rpc_error_data", "send_raid_invitation_data", b"send_raid_invitation_data", "send_raid_invitation_response_data", b"send_raid_invitation_response_data", "start_raid_battle_data", b"start_raid_battle_data", "start_raid_battle_response_data", b"start_raid_battle_response_data"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_Data: _TypeAlias = _typing.Literal["join_lobby_data", "join_lobby_response_data", "leave_lobby_data", "leave_lobby_response_data", "lobby_visibility_data", "lobby_visibility_response_data", "get_raid_details_data", "get_raid_details_response_data", "start_raid_battle_data", "start_raid_battle_response_data", "attack_raid_data", "attack_raid_response_data", "send_raid_invitation_data", "send_raid_invitation_response_data", "on_application_focus_data", "on_application_pause_data", "on_application_quit_data", "exception_caught_data", "progress_token_data", "rpc_error_data", "client_prediction_inconsistency_data", "raid_end_data"]  # noqa: Y015
+    _WhichOneofReturnType_Data: _TypeAlias = _typing.Literal["join_lobby_data", "join_lobby_response_data", "leave_lobby_data", "leave_lobby_response_data", "lobby_visibility_data", "lobby_visibility_response_data", "get_raid_details_data", "get_raid_details_response_data", "start_raid_battle_data", "start_raid_battle_response_data", "attack_raid_data", "attack_raid_response_data", "send_raid_invitation_data", "send_raid_invitation_response_data", "on_application_focus_data", "on_application_pause_data", "on_application_quit_data", "exception_caught_data", "progress_token_data", "rpc_error_data", "client_prediction_inconsistency_data", "raid_end_data", "get_simple_raid_details_data", "get_simple_raid_details_response_data", "get_raid_lobby_details_data", "get_raid_lobby_details_response_data", "get_incomplete_battles_data", "get_incomplete_battles_response_data", "get_raid_encounter_details_data", "get_raid_encounter_details_response_data"]  # noqa: Y015
     _WhichOneofArgType_Data: _TypeAlias = _typing.Literal["Data", b"Data"]  # noqa: Y015
     def WhichOneof(self, oneof_group: _WhichOneofArgType_Data) -> _WhichOneofReturnType_Data | None: ...
 
@@ -102670,6 +104093,60 @@ class MapDisplaySettingsProto(_message.Message):
 Global___MapDisplaySettingsProto: _TypeAlias = MapDisplaySettingsProto  # noqa: Y015
 
 @_typing.final
+class MapEffectOverrideSettingsProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    @_typing.final
+    class MapTimeOverrideProto(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        FIXED_TIME_HOUR_FIELD_NUMBER: _builtins.int
+        fixed_time_hour: _builtins.int
+        def __init__(
+            self,
+            *,
+            fixed_time_hour: _builtins.int = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _typing.Literal["fixed_time_hour", b"fixed_time_hour", "mode", b"mode"]  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["fixed_time_hour", b"fixed_time_hour", "mode", b"mode"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        _WhichOneofReturnType_mode: _TypeAlias = _typing.Literal["fixed_time_hour"]  # noqa: Y015
+        _WhichOneofArgType_mode: _TypeAlias = _typing.Literal["mode", b"mode"]  # noqa: Y015
+        def WhichOneof(self, oneof_group: _WhichOneofArgType_mode) -> _WhichOneofReturnType_mode | None: ...
+
+    TIME_OVERRIDE_FIELD_NUMBER: _builtins.int
+    MOON_FULLNESS_PERCENT_OVERRIDE_ENABLED_FIELD_NUMBER: _builtins.int
+    MOON_FULLNESS_PERCENT_OVERRIDE_FIELD_NUMBER: _builtins.int
+    WEATHER_CONDITION_OVERRIDE_FIELD_NUMBER: _builtins.int
+    FORCE_MOON_VISIBILITY_FIELD_NUMBER: _builtins.int
+    WEATHER_CONDITION_OVERRIDE_ENABLED_FIELD_NUMBER: _builtins.int
+    moon_fullness_percent_override_enabled: _builtins.bool
+    moon_fullness_percent_override: _builtins.int
+    weather_condition_override: Global___GameplayWeatherProto.WeatherCondition.ValueType
+    force_moon_visibility: _builtins.bool
+    weather_condition_override_enabled: _builtins.bool
+    @_builtins.property
+    def time_override(self) -> Global___MapEffectOverrideSettingsProto.MapTimeOverrideProto: ...
+    def __init__(
+        self,
+        *,
+        time_override: Global___MapEffectOverrideSettingsProto.MapTimeOverrideProto | None = ...,
+        moon_fullness_percent_override_enabled: _builtins.bool = ...,
+        moon_fullness_percent_override: _builtins.int = ...,
+        weather_condition_override: Global___GameplayWeatherProto.WeatherCondition.ValueType = ...,
+        force_moon_visibility: _builtins.bool = ...,
+        weather_condition_override_enabled: _builtins.bool = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["time_override", b"time_override"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["force_moon_visibility", b"force_moon_visibility", "moon_fullness_percent_override", b"moon_fullness_percent_override", "moon_fullness_percent_override_enabled", b"moon_fullness_percent_override_enabled", "time_override", b"time_override", "weather_condition_override", b"weather_condition_override", "weather_condition_override_enabled", b"weather_condition_override_enabled"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___MapEffectOverrideSettingsProto: _TypeAlias = MapEffectOverrideSettingsProto  # noqa: Y015
+
+@_typing.final
 class MapIconProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -103472,8 +104949,8 @@ class MapsClientTelemetryClientSettingsProto(_message.Message):
     SPECIAL_SAMPLING_PROBABILITY_MAP_FIELD_NUMBER: _builtins.int
     PLAYER_EXTERNAL_UA_ID_FIELD_NUMBER: _builtins.int
     PLAYER_EXTERNAL_IN_APP_SURVEY_ID_FIELD_NUMBER: _builtins.int
-    PLAYER_EXTERNAL_ARDK_ID_FIELD_NUMBER: _builtins.int
     ENABLE_EXPERIMENTAL_FEATURES_FIELD_NUMBER: _builtins.int
+    PLAYER_EXTERNAL_ARDK_ID_FIELD_NUMBER: _builtins.int
     is_upload_enabled: _builtins.bool
     max_upload_size_in_bytes: _builtins.int
     update_interval_in_sec: _builtins.int
@@ -103486,8 +104963,8 @@ class MapsClientTelemetryClientSettingsProto(_message.Message):
     disable_omni_sending: _builtins.bool
     player_external_ua_id: _builtins.str
     player_external_in_app_survey_id: _builtins.str
-    player_external_ardk_id: _builtins.str
     enable_experimental_features: _builtins.bool
+    player_external_ardk_id: _builtins.str
     @_builtins.property
     def special_sampling_probability_map(self) -> _containers.ScalarMap[_builtins.str, _builtins.float]: ...
     def __init__(
@@ -103506,8 +104983,8 @@ class MapsClientTelemetryClientSettingsProto(_message.Message):
         special_sampling_probability_map: _abc.Mapping[_builtins.str, _builtins.float] | None = ...,
         player_external_ua_id: _builtins.str = ...,
         player_external_in_app_survey_id: _builtins.str = ...,
-        player_external_ardk_id: _builtins.str = ...,
         enable_experimental_features: _builtins.bool = ...,
+        player_external_ardk_id: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -103533,11 +105010,11 @@ class MapsClientTelemetryCommonFilterProto(_message.Message):
     LANGUAGE_CODE_FIELD_NUMBER: _builtins.int
     TIMEZONE_FIELD_NUMBER: _builtins.int
     IP_COUNTRY_CODE_FIELD_NUMBER: _builtins.int
+    CLIENT_VERSION_FIELD_NUMBER: _builtins.int
     GRAPHICS_DEVICE_VENDOR_FIELD_NUMBER: _builtins.int
     GRAPHICS_DEVICE_NAME_FIELD_NUMBER: _builtins.int
     GRAPHICS_DEVICE_TYPE_FIELD_NUMBER: _builtins.int
     GRAPHICS_SHADER_LEVEL_FIELD_NUMBER: _builtins.int
-    CLIENT_VERSION_FIELD_NUMBER: _builtins.int
     application_identifier: _builtins.str
     operating_system_name: _builtins.str
     device_model: _builtins.str
@@ -103550,11 +105027,11 @@ class MapsClientTelemetryCommonFilterProto(_message.Message):
     language_code: _builtins.str
     timezone: _builtins.str
     ip_country_code: _builtins.str
+    client_version: _builtins.str
     graphics_device_vendor: _builtins.str
     graphics_device_name: _builtins.str
     graphics_device_type: _builtins.str
     graphics_shader_level: _builtins.str
-    client_version: _builtins.str
     def __init__(
         self,
         *,
@@ -103570,11 +105047,11 @@ class MapsClientTelemetryCommonFilterProto(_message.Message):
         language_code: _builtins.str = ...,
         timezone: _builtins.str = ...,
         ip_country_code: _builtins.str = ...,
+        client_version: _builtins.str = ...,
         graphics_device_vendor: _builtins.str = ...,
         graphics_device_name: _builtins.str = ...,
         graphics_device_type: _builtins.str = ...,
         graphics_shader_level: _builtins.str = ...,
-        client_version: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -103730,19 +105207,23 @@ class MapsClientTelemetryResponseProto(_message.Message):
     STATUS_FIELD_NUMBER: _builtins.int
     ROWS_WRITTEN_FIELD_NUMBER: _builtins.int
     NONRETRYABLE_FAILURES_FIELD_NUMBER: _builtins.int
+    RETRYABLE_FAILURES_FIELD_NUMBER: _builtins.int
     status: Global___MapsClientTelemetryResponseProto.Status.ValueType
     rows_written: _builtins.int
     nonretryable_failures: _builtins.int
+    @_builtins.property
+    def retryable_failures(self) -> _containers.RepeatedCompositeFieldContainer[Global___MapsClientTelemetryRecordResult]: ...
     def __init__(
         self,
         *,
         status: Global___MapsClientTelemetryResponseProto.Status.ValueType = ...,
         rows_written: _builtins.int = ...,
         nonretryable_failures: _builtins.int = ...,
+        retryable_failures: _abc.Iterable[Global___MapsClientTelemetryRecordResult] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["nonretryable_failures", b"nonretryable_failures", "rows_written", b"rows_written", "status", b"status"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["nonretryable_failures", b"nonretryable_failures", "retryable_failures", b"retryable_failures", "rows_written", b"rows_written", "status", b"status"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -104275,37 +105756,45 @@ class MapsTelemetryAttribute(_message.Message):
         DESCRIPTOR: _descriptor.Descriptor
 
         FIELD_FIELD_NUMBER: _builtins.int
+        VALUES_FIELD_NUMBER: _builtins.int
         @_builtins.property
         def field(self) -> Global___MapsTelemetryField: ...
+        @_builtins.property
+        def values(self) -> _containers.RepeatedCompositeFieldContainer[Global___MapsTelemetryValue]: ...
         def __init__(
             self,
             *,
             field: Global___MapsTelemetryField | None = ...,
+            values: _abc.Iterable[Global___MapsTelemetryValue] | None = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _typing.Literal["field", b"field"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["field", b"field"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["field", b"field", "values", b"values"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
     FIELD_FIELD_NUMBER: _builtins.int
     VALUE_FIELD_NUMBER: _builtins.int
     TIMESTAMP_FIELD_NUMBER: _builtins.int
+    LABELS_FIELD_NUMBER: _builtins.int
     timestamp: _builtins.int
     @_builtins.property
     def field(self) -> Global___MapsTelemetryField: ...
     @_builtins.property
     def value(self) -> Global___MapsTelemetryValue: ...
+    @_builtins.property
+    def labels(self) -> _containers.RepeatedCompositeFieldContainer[Global___MapsTelemetryAttribute.Label]: ...
     def __init__(
         self,
         *,
         field: Global___MapsTelemetryField | None = ...,
         value: Global___MapsTelemetryValue | None = ...,
         timestamp: _builtins.int = ...,
+        labels: _abc.Iterable[Global___MapsTelemetryAttribute.Label] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["field", b"field", "value", b"value"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["field", b"field", "timestamp", b"timestamp", "value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["field", b"field", "labels", b"labels", "timestamp", b"timestamp", "value", b"value"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -104373,18 +105862,26 @@ class MapsTelemetryBatchProto(_message.Message):
 
     ENVIRONMENT_ID_FIELD_NUMBER: _builtins.int
     EVENTS_FIELD_NUMBER: _builtins.int
+    METRICS_FIELD_NUMBER: _builtins.int
+    ATTRIBUTES_FIELD_NUMBER: _builtins.int
     environment_id: _builtins.str
     @_builtins.property
     def events(self) -> _containers.RepeatedCompositeFieldContainer[Global___MapsTelemetryEventRecordProto]: ...
+    @_builtins.property
+    def metrics(self) -> _containers.RepeatedCompositeFieldContainer[Global___MapsTelemetryMetricRecordProto]: ...
+    @_builtins.property
+    def attributes(self) -> _containers.RepeatedCompositeFieldContainer[Global___MapsTelemetryAttributeRecordProto]: ...
     def __init__(
         self,
         *,
         environment_id: _builtins.str = ...,
         events: _abc.Iterable[Global___MapsTelemetryEventRecordProto] | None = ...,
+        metrics: _abc.Iterable[Global___MapsTelemetryMetricRecordProto] | None = ...,
+        attributes: _abc.Iterable[Global___MapsTelemetryAttributeRecordProto] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["environment_id", b"environment_id", "events", b"events"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["attributes", b"attributes", "environment_id", b"environment_id", "events", b"events", "metrics", b"metrics"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -104502,17 +105999,21 @@ class MapsTelemetryField(_message.Message):
 
     ENTITY_NAME_FIELD_NUMBER: _builtins.int
     FIELD_PATH_FIELD_NUMBER: _builtins.int
+    KEYS_FIELD_NUMBER: _builtins.int
     entity_name: _builtins.str
     field_path: _builtins.str
+    @_builtins.property
+    def keys(self) -> _containers.RepeatedCompositeFieldContainer[Global___MapsTelemetryKey]: ...
     def __init__(
         self,
         *,
         entity_name: _builtins.str = ...,
         field_path: _builtins.str = ...,
+        keys: _abc.Iterable[Global___MapsTelemetryKey] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["entity_name", b"entity_name", "field_path", b"field_path"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["entity_name", b"entity_name", "field_path", b"field_path", "keys", b"keys"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -104566,12 +106067,14 @@ class MapsTelemetryMetadataProto(_message.Message):
 
     USER_ID_FIELD_NUMBER: _builtins.int
     SESSION_ID_FIELD_NUMBER: _builtins.int
+    EXPERIMENT_IDS_FIELD_NUMBER: _builtins.int
     RECORD_ID_FIELD_NUMBER: _builtins.int
     TELEMETRY_SCOPE_ID_FIELD_NUMBER: _builtins.int
     IS_QUERYABLE_FIELD_NUMBER: _builtins.int
-    KEYVALUE_COLUMN_FIELD_NUMBER: _builtins.int
+    KEY_VALUE_COLUMN_FIELD_NUMBER: _builtins.int
     PROCESSING_ATTEMPTS_COUNT_FIELD_NUMBER: _builtins.int
     PUB_SUB_MESSAGE_ID_FIELD_NUMBER: _builtins.int
+    POPULATION_GROUP_IDS_FIELD_NUMBER: _builtins.int
     SOURCE_PUBLISHED_TIMESTAMP_MILLIS_FIELD_NUMBER: _builtins.int
     ANFE_PUBLISHED_TIMESTAMP_MILLIS_FIELD_NUMBER: _builtins.int
     PLATFORM_PLAYER_INFO_FIELD_NUMBER: _builtins.int
@@ -104581,11 +106084,15 @@ class MapsTelemetryMetadataProto(_message.Message):
     record_id: _builtins.str
     telemetry_scope_id: Global___MapsTelemetryMetadataProto.TelemetryScopeId.ValueType
     is_queryable: _builtins.bool
-    keyvalue_column: _builtins.str
+    key_value_column: _builtins.str
     processing_attempts_count: _builtins.int
     pub_sub_message_id: _builtins.str
     source_published_timestamp_millis: _builtins.int
     anfe_published_timestamp_millis: _builtins.int
+    @_builtins.property
+    def experiment_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
+    @_builtins.property
+    def population_group_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     @_builtins.property
     def platform_player_info(self) -> Global___MapsPlatformPlayerInfo: ...
     @_builtins.property
@@ -104595,12 +106102,14 @@ class MapsTelemetryMetadataProto(_message.Message):
         *,
         user_id: _builtins.str = ...,
         session_id: _builtins.int = ...,
+        experiment_ids: _abc.Iterable[_builtins.int] | None = ...,
         record_id: _builtins.str = ...,
         telemetry_scope_id: Global___MapsTelemetryMetadataProto.TelemetryScopeId.ValueType = ...,
         is_queryable: _builtins.bool = ...,
-        keyvalue_column: _builtins.str = ...,
+        key_value_column: _builtins.str = ...,
         processing_attempts_count: _builtins.int = ...,
         pub_sub_message_id: _builtins.str = ...,
+        population_group_ids: _abc.Iterable[_builtins.str] | None = ...,
         source_published_timestamp_millis: _builtins.int = ...,
         anfe_published_timestamp_millis: _builtins.int = ...,
         platform_player_info: Global___MapsPlatformPlayerInfo | None = ...,
@@ -104608,7 +106117,7 @@ class MapsTelemetryMetadataProto(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["device_info", b"device_info", "platform_player_info", b"platform_player_info"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["anfe_published_timestamp_millis", b"anfe_published_timestamp_millis", "device_info", b"device_info", "is_queryable", b"is_queryable", "keyvalue_column", b"keyvalue_column", "platform_player_info", b"platform_player_info", "processing_attempts_count", b"processing_attempts_count", "pub_sub_message_id", b"pub_sub_message_id", "record_id", b"record_id", "session_id", b"session_id", "source_published_timestamp_millis", b"source_published_timestamp_millis", "telemetry_scope_id", b"telemetry_scope_id", "user_id", b"user_id"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["anfe_published_timestamp_millis", b"anfe_published_timestamp_millis", "device_info", b"device_info", "experiment_ids", b"experiment_ids", "is_queryable", b"is_queryable", "key_value_column", b"key_value_column", "platform_player_info", b"platform_player_info", "population_group_ids", b"population_group_ids", "processing_attempts_count", b"processing_attempts_count", "pub_sub_message_id", b"pub_sub_message_id", "record_id", b"record_id", "session_id", b"session_id", "source_published_timestamp_millis", b"source_published_timestamp_millis", "telemetry_scope_id", b"telemetry_scope_id", "user_id", b"user_id"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -104647,9 +106156,6 @@ class MapsTelemetryMetricRecordProto(_message.Message):
     double: _builtins.float
     boolean: _builtins.bool
     metric_id: _builtins.str
-    """string metric_id = 3;
-    Kind kind = 7;
-    """
     kind: Global___MapsTelemetryMetricRecordProto.Kind.ValueType
     @_builtins.property
     def common(self) -> Global___MapsTelemetryMetadataProto: ...
@@ -105606,6 +107112,7 @@ class MegaEvoSettingsProto(_message.Message):
     MIN_LEVEL_FOR_SPECIAL_MOVE_FIELD_NUMBER: _builtins.int
     SEPARATED_TEMP_EVO_BRANCHES_FIELD_NUMBER: _builtins.int
     ENABLE_SPECIAL_MOVE_FIELD_NUMBER: _builtins.int
+    TEMP_EVO_SPECIAL_ATTACK_BOOSTS_FIELD_NUMBER: _builtins.int
     evolution_length_ms: _builtins.int
     attack_boost_from_mega_different_type: _builtins.float
     attack_boost_from_mega_same_type: _builtins.float
@@ -105622,6 +107129,8 @@ class MegaEvoSettingsProto(_message.Message):
     enable_special_move: _builtins.bool
     @_builtins.property
     def separated_temp_evo_branches(self) -> _containers.RepeatedCompositeFieldContainer[Global___TempEvoPokemonBranch]: ...
+    @_builtins.property
+    def temp_evo_special_attack_boosts(self) -> _containers.RepeatedCompositeFieldContainer[Global___TempEvoSpecialAttackBoost]: ...
     def __init__(
         self,
         *,
@@ -105640,10 +107149,11 @@ class MegaEvoSettingsProto(_message.Message):
         min_level_for_special_move: _builtins.int = ...,
         separated_temp_evo_branches: _abc.Iterable[Global___TempEvoPokemonBranch] | None = ...,
         enable_special_move: _builtins.bool = ...,
+        temp_evo_special_attack_boosts: _abc.Iterable[Global___TempEvoSpecialAttackBoost] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_mega_bonus_catch_candy", b"active_mega_bonus_catch_candy", "attack_boost_from_mega_different_type", b"attack_boost_from_mega_different_type", "attack_boost_from_mega_same_type", b"attack_boost_from_mega_same_type", "attack_boost_from_mega_same_type_level4", b"attack_boost_from_mega_same_type_level4", "client_mega_cooldown_buffer_ms", b"client_mega_cooldown_buffer_ms", "enable_buddy_walking_mega_energy_award", b"enable_buddy_walking_mega_energy_award", "enable_mega_evolve_in_lobby", b"enable_mega_evolve_in_lobby", "enable_mega_level", b"enable_mega_level", "enable_mega_level_legacy_award", b"enable_mega_level_legacy_award", "enable_special_move", b"enable_special_move", "evolution_length_ms", b"evolution_length_ms", "max_candy_hoard_size", b"max_candy_hoard_size", "min_level_for_special_move", b"min_level_for_special_move", "num_mega_levels", b"num_mega_levels", "separated_temp_evo_branches", b"separated_temp_evo_branches"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_mega_bonus_catch_candy", b"active_mega_bonus_catch_candy", "attack_boost_from_mega_different_type", b"attack_boost_from_mega_different_type", "attack_boost_from_mega_same_type", b"attack_boost_from_mega_same_type", "attack_boost_from_mega_same_type_level4", b"attack_boost_from_mega_same_type_level4", "client_mega_cooldown_buffer_ms", b"client_mega_cooldown_buffer_ms", "enable_buddy_walking_mega_energy_award", b"enable_buddy_walking_mega_energy_award", "enable_mega_evolve_in_lobby", b"enable_mega_evolve_in_lobby", "enable_mega_level", b"enable_mega_level", "enable_mega_level_legacy_award", b"enable_mega_level_legacy_award", "enable_special_move", b"enable_special_move", "evolution_length_ms", b"evolution_length_ms", "max_candy_hoard_size", b"max_candy_hoard_size", "min_level_for_special_move", b"min_level_for_special_move", "num_mega_levels", b"num_mega_levels", "separated_temp_evo_branches", b"separated_temp_evo_branches", "temp_evo_special_attack_boosts", b"temp_evo_special_attack_boosts"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -105687,12 +107197,14 @@ class MegaEvolutionEffectsSettingsProto(_message.Message):
     SAME_TYPE_EXTRA_CATCH_XP_FIELD_NUMBER: _builtins.int
     SAME_TYPE_EXTRA_CATCH_CANDY_XL_CHANCE_FIELD_NUMBER: _builtins.int
     SELF_CP_BOOST_ADDITIONAL_LEVEL_FIELD_NUMBER: _builtins.int
+    TEMP_EVO_SPECIAL_ATTACK_BOOST_FIELD_NUMBER: _builtins.int
     different_type_attack_boost: _builtins.float
     same_type_attack_boost: _builtins.float
     same_type_extra_catch_candy: _builtins.int
     same_type_extra_catch_xp: _builtins.int
     same_type_extra_catch_candy_xl_chance: _builtins.float
     self_cp_boost_additional_level: _builtins.int
+    temp_evo_special_attack_boost: _builtins.float
     def __init__(
         self,
         *,
@@ -105702,10 +107214,11 @@ class MegaEvolutionEffectsSettingsProto(_message.Message):
         same_type_extra_catch_xp: _builtins.int = ...,
         same_type_extra_catch_candy_xl_chance: _builtins.float = ...,
         self_cp_boost_additional_level: _builtins.int = ...,
+        temp_evo_special_attack_boost: _builtins.float = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["different_type_attack_boost", b"different_type_attack_boost", "same_type_attack_boost", b"same_type_attack_boost", "same_type_extra_catch_candy", b"same_type_extra_catch_candy", "same_type_extra_catch_candy_xl_chance", b"same_type_extra_catch_candy_xl_chance", "same_type_extra_catch_xp", b"same_type_extra_catch_xp", "self_cp_boost_additional_level", b"self_cp_boost_additional_level"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["different_type_attack_boost", b"different_type_attack_boost", "same_type_attack_boost", b"same_type_attack_boost", "same_type_extra_catch_candy", b"same_type_extra_catch_candy", "same_type_extra_catch_candy_xl_chance", b"same_type_extra_catch_candy_xl_chance", "same_type_extra_catch_xp", b"same_type_extra_catch_xp", "self_cp_boost_additional_level", b"self_cp_boost_additional_level", "temp_evo_special_attack_boost", b"temp_evo_special_attack_boost"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -107063,6 +108576,25 @@ class MpSharedSettingsProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___MpSharedSettingsProto: _TypeAlias = MpSharedSettingsProto  # noqa: Y015
+
+@_typing.final
+class MultiAttackBonusSettingsProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    TYPE_FIELD_NUMBER: _builtins.int
+    type: Global___HoloPokemonType.ValueType
+    def __init__(
+        self,
+        *,
+        type: Global___HoloPokemonType.ValueType = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["type", b"type"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___MultiAttackBonusSettingsProto: _TypeAlias = MultiAttackBonusSettingsProto  # noqa: Y015
 
 @_typing.final
 class MultiPartQuestProto(_message.Message):
@@ -108706,7 +110238,6 @@ class NeutralAvatarSettingsProto(_message.Message):
     MALE_NEUTRAL_AVATAR_FIELD_NUMBER: _builtins.int
     BODY_SLIDER_SETTINGS_FIELD_NUMBER: _builtins.int
     NEUTRAL_AVATAR_LEGACY_MAPPING_VERSION_FIELD_NUMBER: _builtins.int
-    UNK_FIELD_FIELD_NUMBER: _builtins.int
     ENABLE_GRADIENT_CONVERSION_SUPPRESSION_FIELD_NUMBER: _builtins.int
     APPEARANCE_MONETIZATION_ENABLED_FIELD_NUMBER: _builtins.int
     BOTTOM_SHEET_TEST_B_FIELD_NUMBER: _builtins.int
@@ -108716,8 +110247,6 @@ class NeutralAvatarSettingsProto(_message.Message):
     neutral_avatar_settings_enabled: _builtins.bool
     neutral_avatar_settings_sentinel_value: _builtins.int
     neutral_avatar_legacy_mapping_version: _builtins.int
-    unk_field: _builtins.int
-    """TODO: not in apk this is maybe a bool"""
     enable_gradient_conversion_suppression: _builtins.bool
     appearance_monetization_enabled: _builtins.bool
     bottom_sheet_test_b: _builtins.bool
@@ -108742,7 +110271,6 @@ class NeutralAvatarSettingsProto(_message.Message):
         male_neutral_avatar: Global___PlayerNeutralAvatarProto | None = ...,
         body_slider_settings: Global___NeutralAvatarBodySliderSettingsTemplateProto | None = ...,
         neutral_avatar_legacy_mapping_version: _builtins.int = ...,
-        unk_field: _builtins.int = ...,
         enable_gradient_conversion_suppression: _builtins.bool = ...,
         appearance_monetization_enabled: _builtins.bool = ...,
         bottom_sheet_test_b: _builtins.bool = ...,
@@ -108752,7 +110280,7 @@ class NeutralAvatarSettingsProto(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["body_slider_settings", b"body_slider_settings", "default_neutral_avatar", b"default_neutral_avatar", "female_neutral_avatar", b"female_neutral_avatar", "male_neutral_avatar", b"male_neutral_avatar"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["appearance_monetization_enabled", b"appearance_monetization_enabled", "body_slider_settings", b"body_slider_settings", "bottom_sheet_test_b", b"bottom_sheet_test_b", "bottom_sheet_test_c", b"bottom_sheet_test_c", "default_neutral_avatar", b"default_neutral_avatar", "enable_gradient_conversion_suppression", b"enable_gradient_conversion_suppression", "female_neutral_avatar", b"female_neutral_avatar", "item_grouping_enabled", b"item_grouping_enabled", "male_neutral_avatar", b"male_neutral_avatar", "neutral_avatar_legacy_mapping_version", b"neutral_avatar_legacy_mapping_version", "neutral_avatar_settings_enabled", b"neutral_avatar_settings_enabled", "neutral_avatar_settings_sentinel_value", b"neutral_avatar_settings_sentinel_value", "owned_article_filtering_enabled", b"owned_article_filtering_enabled", "unk_field", b"unk_field"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["appearance_monetization_enabled", b"appearance_monetization_enabled", "body_slider_settings", b"body_slider_settings", "bottom_sheet_test_b", b"bottom_sheet_test_b", "bottom_sheet_test_c", b"bottom_sheet_test_c", "default_neutral_avatar", b"default_neutral_avatar", "enable_gradient_conversion_suppression", b"enable_gradient_conversion_suppression", "female_neutral_avatar", b"female_neutral_avatar", "item_grouping_enabled", b"item_grouping_enabled", "male_neutral_avatar", b"male_neutral_avatar", "neutral_avatar_legacy_mapping_version", b"neutral_avatar_legacy_mapping_version", "neutral_avatar_settings_enabled", b"neutral_avatar_settings_enabled", "neutral_avatar_settings_sentinel_value", b"neutral_avatar_settings_sentinel_value", "owned_article_filtering_enabled", b"owned_article_filtering_enabled"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -109164,17 +110692,21 @@ class NiaAuthAuthenticateAppleSignInRequestProto(_message.Message):
 
     APPLE_ID_TOKEN_FIELD_NUMBER: _builtins.int
     AUTH_CODE_FIELD_NUMBER: _builtins.int
+    ACCEPTED_CLIENT_IDS_FIELD_NUMBER: _builtins.int
     apple_id_token: _builtins.bytes
     auth_code: _builtins.bytes
+    @_builtins.property
+    def accepted_client_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     def __init__(
         self,
         *,
         apple_id_token: _builtins.bytes = ...,
         auth_code: _builtins.bytes = ...,
+        accepted_client_ids: _abc.Iterable[_builtins.str] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["apple_id_token", b"apple_id_token", "auth_code", b"auth_code"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["accepted_client_ids", b"accepted_client_ids", "apple_id_token", b"apple_id_token", "auth_code", b"auth_code"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -113565,7 +115097,9 @@ class PendingPremiumGiftListProto(_message.Message):
 
         RECEIPT_ID_FIELD_NUMBER: _builtins.int
         CONTENTS_FIELD_NUMBER: _builtins.int
+        EXPIRATION_TIME_MS_FIELD_NUMBER: _builtins.int
         receipt_id: _builtins.str
+        expiration_time_ms: _builtins.int
         @_builtins.property
         def contents(self) -> _containers.RepeatedCompositeFieldContainer[Global___SkuContentProto]: ...
         def __init__(
@@ -113573,10 +115107,11 @@ class PendingPremiumGiftListProto(_message.Message):
             *,
             receipt_id: _builtins.str = ...,
             contents: _abc.Iterable[Global___SkuContentProto] | None = ...,
+            expiration_time_ms: _builtins.int = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["contents", b"contents", "receipt_id", b"receipt_id"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["contents", b"contents", "expiration_time_ms", b"expiration_time_ms", "receipt_id", b"receipt_id"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -114245,8 +115780,8 @@ class PlannedEventSettingsProto(_message.Message):
     RSVP_CLOSES_BEFORE_EVENT_SECONDS_FIELD_NUMBER: _builtins.int
     NEW_NEARBY_MENU_ENABLED_FIELD_NUMBER: _builtins.int
     MAX_RSVPS_PER_SLOT_FIELD_NUMBER: _builtins.int
-    MAX_TIMESLOTS_FIELD_NUMBER: _builtins.int
     UPCOMING_RSVP_WARNING_SECONDS_FIELD_NUMBER: _builtins.int
+    MAX_TIMESLOTS_FIELD_NUMBER: _builtins.int
     RSVP_CLOSES_BEFORE_TIMESLOT_SECONDS_FIELD_NUMBER: _builtins.int
     RSVP_CLEAR_INVENTORY_MINUTES_FIELD_NUMBER: _builtins.int
     MESSAGE_TIMING_FIELD_NUMBER: _builtins.int
@@ -114260,11 +115795,11 @@ class PlannedEventSettingsProto(_message.Message):
     rsvp_closes_before_event_seconds: _builtins.int
     new_nearby_menu_enabled: _builtins.bool
     max_rsvps_per_slot: _builtins.int
-    max_timeslots: _builtins.int
+    upcoming_rsvp_warning_seconds: _builtins.int
     """int32 max_rsvps_per_trainer = 7;
     int32 max_rsvp_invites = 8;
     """
-    upcoming_rsvp_warning_seconds: _builtins.int
+    max_timeslots: _builtins.int
     rsvp_closes_before_timeslot_seconds: _builtins.int
     rsvp_clear_inventory_minutes: _builtins.int
     rsvp_bonus_time_window_minutes: _builtins.int
@@ -114282,8 +115817,8 @@ class PlannedEventSettingsProto(_message.Message):
         rsvp_closes_before_event_seconds: _builtins.int = ...,
         new_nearby_menu_enabled: _builtins.bool = ...,
         max_rsvps_per_slot: _builtins.int = ...,
-        max_timeslots: _builtins.int = ...,
         upcoming_rsvp_warning_seconds: _builtins.int = ...,
+        max_timeslots: _builtins.int = ...,
         rsvp_closes_before_timeslot_seconds: _builtins.int = ...,
         rsvp_clear_inventory_minutes: _builtins.int = ...,
         message_timing: _abc.Iterable[Global___PlannedEventSettingsProto.EventMessageTimingProto] | None = ...,
@@ -115427,21 +116962,6 @@ class PlayerDeviceRegistrationStateProto(_message.Message):
 Global___PlayerDeviceRegistrationStateProto: _TypeAlias = PlayerDeviceRegistrationStateProto  # noqa: Y015
 
 @_typing.final
-class PlayerExternalUaIdChangedEvent(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-
-    def __init__(
-        self,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    def WhichOneof(self, oneof_group: _Never) -> None: ...
-
-Global___PlayerExternalUaIdChangedEvent: _TypeAlias = PlayerExternalUaIdChangedEvent  # noqa: Y015
-
-@_typing.final
 class PlayerFlowImprovementsProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -115539,6 +117059,28 @@ class PlayerHudNotificationClickTelemetry(_message.Message):
 Global___PlayerHudNotificationClickTelemetry: _TypeAlias = PlayerHudNotificationClickTelemetry  # noqa: Y015
 
 @_typing.final
+class PlayerJourneyMetadata(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    MESSAGING_ID_FIELD_NUMBER: _builtins.int
+    CAMPAIGN_ID_FIELD_NUMBER: _builtins.int
+    messaging_id: _builtins.str
+    campaign_id: _builtins.str
+    def __init__(
+        self,
+        *,
+        messaging_id: _builtins.str = ...,
+        campaign_id: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["campaign_id", b"campaign_id", "messaging_id", b"messaging_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___PlayerJourneyMetadata: _TypeAlias = PlayerJourneyMetadata  # noqa: Y015
+
+@_typing.final
 class PlayerLevelAvatarLockProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -115561,53 +117103,53 @@ Global___PlayerLevelAvatarLockProto: _TypeAlias = PlayerLevelAvatarLockProto  # 
 class PlayerLevelSettingsProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
-    class _Source:
-        ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
-
-    class _SourceEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[PlayerLevelSettingsProto._Source.ValueType], _builtins.type):
-        DESCRIPTOR: _descriptor.EnumDescriptor
-        UNSET: PlayerLevelSettingsProto._Source.ValueType  # 0
-        RAID: PlayerLevelSettingsProto._Source.ValueType  # 1
-        MAX_BATTLE: PlayerLevelSettingsProto._Source.ValueType  # 2
-        UNLOCK_MAX_MOVE: PlayerLevelSettingsProto._Source.ValueType  # 3
-        CATCH_POKEMON: PlayerLevelSettingsProto._Source.ValueType  # 4
-        HATCH_EGG: PlayerLevelSettingsProto._Source.ValueType  # 5
-        FRIENDSHIP_MILESTONE: PlayerLevelSettingsProto._Source.ValueType  # 6
-        QUEST_PAGE: PlayerLevelSettingsProto._Source.ValueType  # 7
-        QUEST_STAMPS: PlayerLevelSettingsProto._Source.ValueType  # 8
-        COMPLETE_ROUTE: PlayerLevelSettingsProto._Source.ValueType  # 9
-        FORT_SEARCH: PlayerLevelSettingsProto._Source.ValueType  # 10
-        EVENT_PASS: PlayerLevelSettingsProto._Source.ValueType  # 11
-        WEEKLY_CHALLENGE: PlayerLevelSettingsProto._Source.ValueType  # 12
-
-    class Source(_Source, metaclass=_SourceEnumTypeWrapper): ...
-    UNSET: PlayerLevelSettingsProto.Source.ValueType  # 0
-    RAID: PlayerLevelSettingsProto.Source.ValueType  # 1
-    MAX_BATTLE: PlayerLevelSettingsProto.Source.ValueType  # 2
-    UNLOCK_MAX_MOVE: PlayerLevelSettingsProto.Source.ValueType  # 3
-    CATCH_POKEMON: PlayerLevelSettingsProto.Source.ValueType  # 4
-    HATCH_EGG: PlayerLevelSettingsProto.Source.ValueType  # 5
-    FRIENDSHIP_MILESTONE: PlayerLevelSettingsProto.Source.ValueType  # 6
-    QUEST_PAGE: PlayerLevelSettingsProto.Source.ValueType  # 7
-    QUEST_STAMPS: PlayerLevelSettingsProto.Source.ValueType  # 8
-    COMPLETE_ROUTE: PlayerLevelSettingsProto.Source.ValueType  # 9
-    FORT_SEARCH: PlayerLevelSettingsProto.Source.ValueType  # 10
-    EVENT_PASS: PlayerLevelSettingsProto.Source.ValueType  # 11
-    WEEKLY_CHALLENGE: PlayerLevelSettingsProto.Source.ValueType  # 12
-
     @_typing.final
     class XpRewardV2Threshold(_message.Message):
         DESCRIPTOR: _descriptor.Descriptor
 
+        class _Source:
+            ValueType = _typing.NewType("ValueType", _builtins.int)
+            V: _TypeAlias = ValueType  # noqa: Y015
+
+        class _SourceEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType], _builtins.type):
+            DESCRIPTOR: _descriptor.EnumDescriptor
+            UNSET: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 0
+            RAID: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 1
+            MAX_BATTLE: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 2
+            UNLOCK_MAX_MOVE: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 3
+            CATCH_POKEMON: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 4
+            HATCH_EGG: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 5
+            FRIENDSHIP_MILESTONE: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 6
+            QUEST_PAGE: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 7
+            QUEST_STAMPS: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 8
+            COMPLETE_ROUTE: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 9
+            FORT_SEARCH: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 10
+            EVENT_PASS: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 11
+            WEEKLY_CHALLENGE: PlayerLevelSettingsProto.XpRewardV2Threshold._Source.ValueType  # 12
+
+        class Source(_Source, metaclass=_SourceEnumTypeWrapper): ...
+        UNSET: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 0
+        RAID: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 1
+        MAX_BATTLE: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 2
+        UNLOCK_MAX_MOVE: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 3
+        CATCH_POKEMON: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 4
+        HATCH_EGG: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 5
+        FRIENDSHIP_MILESTONE: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 6
+        QUEST_PAGE: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 7
+        QUEST_STAMPS: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 8
+        COMPLETE_ROUTE: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 9
+        FORT_SEARCH: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 10
+        EVENT_PASS: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 11
+        WEEKLY_CHALLENGE: PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType  # 12
+
         SOURCE_FIELD_NUMBER: _builtins.int
         THRESHOLD_FIELD_NUMBER: _builtins.int
-        source: Global___PlayerLevelSettingsProto.Source.ValueType
+        source: Global___PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType
         threshold: _builtins.int
         def __init__(
             self,
             *,
-            source: Global___PlayerLevelSettingsProto.Source.ValueType = ...,
+            source: Global___PlayerLevelSettingsProto.XpRewardV2Threshold.Source.ValueType = ...,
             threshold: _builtins.int = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
@@ -115627,14 +117169,9 @@ class PlayerLevelSettingsProto(_message.Message):
     MAX_BREAD_BATTLE_ENCOUNTER_PLAYER_LEVEL_FIELD_NUMBER: _builtins.int
     DEFAULT_LEVEL_CAP_FIELD_NUMBER: _builtins.int
     MILESTONE_LEVELS_FIELD_NUMBER: _builtins.int
-    UNK_INT_FIELD_NUMBER: _builtins.int
-    LEVEL_REQUIREMENTS_V2_ENABLED_FIELD_NUMBER: _builtins.int
     PROFILE_BANNER_STRING_KEY_FIELD_NUMBER: _builtins.int
-    LEVEL_UP_SCREEN_V3_ENABLED_FIELD_NUMBER: _builtins.int
-    XP_REWARD_V2_ENABLED_FIELD_NUMBER: _builtins.int
     XP_REWARD_V2_THRESHOLDS_FIELD_NUMBER: _builtins.int
     NEXT_LEVEL_PREVIEW_INTERVAL_S_FIELD_NUMBER: _builtins.int
-    UNK_STRING_DATE_FIELD_NUMBER: _builtins.int
     SMORE_FTUE_IMAGE_URL_FIELD_NUMBER: _builtins.int
     XP_CELEBRATION_COOLDOWN_MINUTES_FIELD_NUMBER: _builtins.int
     max_egg_player_level: _builtins.int
@@ -115644,19 +117181,12 @@ class PlayerLevelSettingsProto(_message.Message):
     max_vs_seeker_encounter_player_level: _builtins.int
     max_bread_battle_encounter_player_level: _builtins.int
     default_level_cap: _builtins.int
-    unk_int: _builtins.int
-    level_requirements_v2_enabled: _builtins.bool
-    profile_banner_string_key: _builtins.bytes
-    level_up_screen_v3_enabled: _builtins.bool
-    xp_reward_v2_enabled: _builtins.bool
+    profile_banner_string_key: _builtins.str
     next_level_preview_interval_s: _builtins.int
-    unk_string_date: _builtins.str
     smore_ftue_image_url: _builtins.str
     xp_celebration_cooldown_minutes: _builtins.float
     @_builtins.property
-    def rank_num(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]:
-        """TODO: need maybe some fix still"""
-
+    def rank_num(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     @_builtins.property
     def required_exp(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     @_builtins.property
@@ -115679,20 +117209,15 @@ class PlayerLevelSettingsProto(_message.Message):
         max_bread_battle_encounter_player_level: _builtins.int = ...,
         default_level_cap: _builtins.int = ...,
         milestone_levels: _abc.Iterable[_builtins.int] | None = ...,
-        unk_int: _builtins.int = ...,
-        level_requirements_v2_enabled: _builtins.bool = ...,
-        profile_banner_string_key: _builtins.bytes = ...,
-        level_up_screen_v3_enabled: _builtins.bool = ...,
-        xp_reward_v2_enabled: _builtins.bool = ...,
+        profile_banner_string_key: _builtins.str = ...,
         xp_reward_v2_thresholds: _abc.Iterable[Global___PlayerLevelSettingsProto.XpRewardV2Threshold] | None = ...,
         next_level_preview_interval_s: _builtins.int = ...,
-        unk_string_date: _builtins.str = ...,
         smore_ftue_image_url: _builtins.str = ...,
         xp_celebration_cooldown_minutes: _builtins.float = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["cp_multiplier", b"cp_multiplier", "default_level_cap", b"default_level_cap", "level_requirements_v2_enabled", b"level_requirements_v2_enabled", "level_up_screen_v3_enabled", b"level_up_screen_v3_enabled", "max_bread_battle_encounter_player_level", b"max_bread_battle_encounter_player_level", "max_egg_player_level", b"max_egg_player_level", "max_encounter_player_level", b"max_encounter_player_level", "max_quest_encounter_player_level", b"max_quest_encounter_player_level", "max_raid_encounter_player_level", b"max_raid_encounter_player_level", "max_vs_seeker_encounter_player_level", b"max_vs_seeker_encounter_player_level", "milestone_levels", b"milestone_levels", "next_level_preview_interval_s", b"next_level_preview_interval_s", "profile_banner_string_key", b"profile_banner_string_key", "rank_num", b"rank_num", "required_exp", b"required_exp", "smore_ftue_image_url", b"smore_ftue_image_url", "unk_int", b"unk_int", "unk_string_date", b"unk_string_date", "xp_celebration_cooldown_minutes", b"xp_celebration_cooldown_minutes", "xp_reward_v2_enabled", b"xp_reward_v2_enabled", "xp_reward_v2_thresholds", b"xp_reward_v2_thresholds"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["cp_multiplier", b"cp_multiplier", "default_level_cap", b"default_level_cap", "max_bread_battle_encounter_player_level", b"max_bread_battle_encounter_player_level", "max_egg_player_level", b"max_egg_player_level", "max_encounter_player_level", b"max_encounter_player_level", "max_quest_encounter_player_level", b"max_quest_encounter_player_level", "max_raid_encounter_player_level", b"max_raid_encounter_player_level", "max_vs_seeker_encounter_player_level", b"max_vs_seeker_encounter_player_level", "milestone_levels", b"milestone_levels", "next_level_preview_interval_s", b"next_level_preview_interval_s", "profile_banner_string_key", b"profile_banner_string_key", "rank_num", b"rank_num", "required_exp", b"required_exp", "smore_ftue_image_url", b"smore_ftue_image_url", "xp_celebration_cooldown_minutes", b"xp_celebration_cooldown_minutes", "xp_reward_v2_thresholds", b"xp_reward_v2_thresholds"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -116689,7 +118214,7 @@ class PlayerPreferencesProto(_message.Message):
     OPT_OUT_OF_SPONSORED_GIFTS_FIELD_NUMBER: _builtins.int
     BATTLE_PARTIES_FIELD_NUMBER: _builtins.int
     SEARCH_FILTER_PREFERENCE_BASE64_FIELD_NUMBER: _builtins.int
-    SHARE_TRAINER_INFO_WITH_POSTCARD_FIELD_NUMBER: _builtins.int
+    POSTCARD_TRAINER_INFO_SHARING_PREFERENCE_FIELD_NUMBER: _builtins.int
     WAINA_PREFERENCE_FIELD_NUMBER: _builtins.int
     OPT_OUT_OF_RECEIVING_TICKET_GIFTS_FIELD_NUMBER: _builtins.int
     PARTY_PLAY_PREFERENCE_FIELD_NUMBER: _builtins.int
@@ -116700,7 +118225,7 @@ class PlayerPreferencesProto(_message.Message):
     OPT_OUT_OF_RECEIVING_PREMIUM_GIFTS_FIELD_NUMBER: _builtins.int
     opt_out_of_sponsored_gifts: _builtins.bool
     search_filter_preference_base64: _builtins.str
-    share_trainer_info_with_postcard: Global___PlayerPreferencesProto.PostcardTrainerInfoSharingPreference.ValueType
+    postcard_trainer_info_sharing_preference: Global___PlayerPreferencesProto.PostcardTrainerInfoSharingPreference.ValueType
     opt_out_of_receiving_ticket_gifts: _builtins.bool
     opt_out_of_receiving_stamps_from_gifts: _builtins.bool
     opt_out_of_receiving_premium_gifts: _builtins.bool
@@ -116722,7 +118247,7 @@ class PlayerPreferencesProto(_message.Message):
         opt_out_of_sponsored_gifts: _builtins.bool = ...,
         battle_parties: Global___BattlePartiesProto | None = ...,
         search_filter_preference_base64: _builtins.str = ...,
-        share_trainer_info_with_postcard: Global___PlayerPreferencesProto.PostcardTrainerInfoSharingPreference.ValueType = ...,
+        postcard_trainer_info_sharing_preference: Global___PlayerPreferencesProto.PostcardTrainerInfoSharingPreference.ValueType = ...,
         waina_preference: Global___WainaPreferences | None = ...,
         opt_out_of_receiving_ticket_gifts: _builtins.bool = ...,
         party_play_preference: Global___PartyPlayPreferences | None = ...,
@@ -116734,7 +118259,7 @@ class PlayerPreferencesProto(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["activity_sharing_preference", b"activity_sharing_preference", "battle_parties", b"battle_parties", "party_play_preference", b"party_play_preference", "pokedex_preference", b"pokedex_preference", "waina_preference", b"waina_preference"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["activity_sharing_preference", b"activity_sharing_preference", "battle_parties", b"battle_parties", "name_sharing_preferences", b"name_sharing_preferences", "opt_out_of_receiving_premium_gifts", b"opt_out_of_receiving_premium_gifts", "opt_out_of_receiving_stamps_from_gifts", b"opt_out_of_receiving_stamps_from_gifts", "opt_out_of_receiving_ticket_gifts", b"opt_out_of_receiving_ticket_gifts", "opt_out_of_sponsored_gifts", b"opt_out_of_sponsored_gifts", "party_play_preference", b"party_play_preference", "pokedex_preference", b"pokedex_preference", "search_filter_preference_base64", b"search_filter_preference_base64", "share_trainer_info_with_postcard", b"share_trainer_info_with_postcard", "waina_preference", b"waina_preference"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["activity_sharing_preference", b"activity_sharing_preference", "battle_parties", b"battle_parties", "name_sharing_preferences", b"name_sharing_preferences", "opt_out_of_receiving_premium_gifts", b"opt_out_of_receiving_premium_gifts", "opt_out_of_receiving_stamps_from_gifts", b"opt_out_of_receiving_stamps_from_gifts", "opt_out_of_receiving_ticket_gifts", b"opt_out_of_receiving_ticket_gifts", "opt_out_of_sponsored_gifts", b"opt_out_of_sponsored_gifts", "party_play_preference", b"party_play_preference", "pokedex_preference", b"pokedex_preference", "postcard_trainer_info_sharing_preference", b"postcard_trainer_info_sharing_preference", "search_filter_preference_base64", b"search_filter_preference_base64", "waina_preference", b"waina_preference"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -117367,36 +118892,36 @@ class PlayerStampProto(_message.Message):
     LOCKED: PlayerStampProto.StampState.ValueType  # 4
 
     COMPLETED_TIMESTAMP_MS_FIELD_NUMBER: _builtins.int
-    SLOT_FIELD_NUMBER: _builtins.int
-    REWARD_COLLECTED_FIELD_NUMBER: _builtins.int
-    ANGLE_FIELD_NUMBER: _builtins.int
-    PRESSURE_FIELD_NUMBER: _builtins.int
     STATE_FIELD_NUMBER: _builtins.int
     STAMP_METADATA_FIELD_NUMBER: _builtins.int
-    GIFTED_BY_FRIEND_NICKNAME_FIELD_NUMBER: _builtins.int
+    REWARD_COLLECTED_FIELD_NUMBER: _builtins.int
     STAMP_COLOR_FIELD_NUMBER: _builtins.int
+    ANGLE_FIELD_NUMBER: _builtins.int
+    PRESSURE_FIELD_NUMBER: _builtins.int
+    SLOT_FIELD_NUMBER: _builtins.int
+    GIFTED_BY_FRIEND_NICKNAME_FIELD_NUMBER: _builtins.int
     completed_timestamp_ms: _builtins.int
-    slot: _builtins.int
+    state: Global___PlayerStampProto.StampState.ValueType
     reward_collected: _builtins.bool
+    stamp_color: _builtins.str
     angle: _builtins.float
     pressure: _builtins.float
-    state: Global___PlayerStampProto.StampState.ValueType
+    slot: _builtins.int
     gifted_by_friend_nickname: _builtins.str
-    stamp_color: _builtins.str
     @_builtins.property
     def stamp_metadata(self) -> Global___StampMetadataProto: ...
     def __init__(
         self,
         *,
         completed_timestamp_ms: _builtins.int = ...,
-        slot: _builtins.int = ...,
-        reward_collected: _builtins.bool = ...,
-        angle: _builtins.float = ...,
-        pressure: _builtins.float = ...,
         state: Global___PlayerStampProto.StampState.ValueType = ...,
         stamp_metadata: Global___StampMetadataProto | None = ...,
-        gifted_by_friend_nickname: _builtins.str = ...,
+        reward_collected: _builtins.bool = ...,
         stamp_color: _builtins.str = ...,
+        angle: _builtins.float = ...,
+        pressure: _builtins.float = ...,
+        slot: _builtins.int = ...,
+        gifted_by_friend_nickname: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["stamp_metadata", b"stamp_metadata"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -117495,7 +119020,7 @@ class PlayerStatsProto(_message.Message):
     CYCLE_DBS_POKEMON_CAUGHT_FIELD_NUMBER: _builtins.int
     NUM_FOREVER_FRIENDS_EARNED_FIELD_NUMBER: _builtins.int
     NUM_REMOTE_TRADES_FIELD_NUMBER: _builtins.int
-    NUM_ROTATING_POKEMON_CAUGHT_FIELD_NUMBER: _builtins.int
+    NUM_WORLDWIDE_POKEMON_CAUGHT_FIELD_NUMBER: _builtins.int
     level: _builtins.int
     experience: _builtins.int
     prev_level_exp: _builtins.int
@@ -117574,11 +119099,21 @@ class PlayerStatsProto(_message.Message):
     num_check_ins: _builtins.int
     legacy_prev_level_exp: _builtins.int
     legacy_prev_level: _builtins.int
-    cycle_dbs_pokemon_current: _builtins.int
-    cycle_dbs_pokemon_caught: _builtins.int
+    @_builtins.property
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def cycle_dbs_pokemon_current(self) -> _builtins.int: ...
+    @cycle_dbs_pokemon_current.setter
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def cycle_dbs_pokemon_current(self, value: _builtins.int) -> None: ...
+    @_builtins.property
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def cycle_dbs_pokemon_caught(self) -> _builtins.int: ...
+    @cycle_dbs_pokemon_caught.setter
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def cycle_dbs_pokemon_caught(self, value: _builtins.int) -> None: ...
     num_forever_friends_earned: _builtins.int
     num_remote_trades: _builtins.int
-    num_rotating_pokemon_caught: _builtins.int
+    num_worldwide_pokemon_caught: _builtins.int
     @_builtins.property
     def num_pokemon_caught_by_type(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     @_builtins.property
@@ -117679,11 +119214,11 @@ class PlayerStatsProto(_message.Message):
         cycle_dbs_pokemon_caught: _builtins.int = ...,
         num_forever_friends_earned: _builtins.int = ...,
         num_remote_trades: _builtins.int = ...,
-        num_rotating_pokemon_caught: _builtins.int = ...,
+        num_worldwide_pokemon_caught: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["boostable_xp", b"boostable_xp", "combat_stats", b"combat_stats", "contest_stats", b"contest_stats"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["big_magikarp_caught", b"big_magikarp_caught", "boostable_xp", b"boostable_xp", "combat_stats", b"combat_stats", "contest_stats", b"contest_stats", "current_postcard_count", b"current_postcard_count", "cycle_dbs_pokemon_caught", b"cycle_dbs_pokemon_caught", "cycle_dbs_pokemon_current", b"cycle_dbs_pokemon_current", "event_badges", b"event_badges", "experience", b"experience", "fitness_report_last_check_bucket", b"fitness_report_last_check_bucket", "km_walked", b"km_walked", "km_walked_past_active_day", b"km_walked_past_active_day", "last_km_refill_ms", b"last_km_refill_ms", "legacy_prev_level", b"legacy_prev_level", "legacy_prev_level_exp", b"legacy_prev_level_exp", "level", b"level", "level_cap", b"level_cap", "max_postcard_count", b"max_postcard_count", "next_level_exp", b"next_level_exp", "num_battle_attack_total", b"num_battle_attack_total", "num_battle_attack_won", b"num_battle_attack_won", "num_battle_defended_won", b"num_battle_defended_won", "num_battle_training_total", b"num_battle_training_total", "num_battle_training_won", b"num_battle_training_won", "num_berries_fed", b"num_berries_fed", "num_best_buddies", b"num_best_buddies", "num_bread_battles_dough_won", b"num_bread_battles_dough_won", "num_bread_battles_entered", b"num_bread_battles_entered", "num_bread_battles_won", b"num_bread_battles_won", "num_butterfly_collector", b"num_butterfly_collector", "num_challenge_quests_completed", b"num_challenge_quests_completed", "num_check_ins", b"num_check_ins", "num_eggs_hatched", b"num_eggs_hatched", "num_evolutions", b"num_evolutions", "num_forever_friends_earned", b"num_forever_friends_earned", "num_grunts_defeated", b"num_grunts_defeated", "num_legendary_battle_total", b"num_legendary_battle_total", "num_legendary_battle_won", b"num_legendary_battle_won", "num_max_level_friends", b"num_max_level_friends", "num_mini_collection_event_completed", b"num_mini_collection_event_completed", "num_npc_combats_total", b"num_npc_combats_total", "num_npc_combats_won", b"num_npc_combats_won", "num_on_raid_achievements_screen", b"num_on_raid_achievements_screen", "num_party_boosts_contributed", b"num_party_boosts_contributed", "num_party_challenges_completed", b"num_party_challenges_completed", "num_photobomb_seen", b"num_photobomb_seen", "num_players_referred", b"num_players_referred", "num_pokemon_captured", b"num_pokemon_captured", "num_pokemon_caught_by_type", b"num_pokemon_caught_by_type", "num_pokemon_deployed", b"num_pokemon_deployed", "num_pokemon_encountered", b"num_pokemon_encountered", "num_pokemon_form_changes", b"num_pokemon_form_changes", "num_pokemon_purified", b"num_pokemon_purified", "num_pokestops_ar_video_scanned", b"num_pokestops_ar_video_scanned", "num_raid_battle_total", b"num_raid_battle_total", "num_raid_battle_won", b"num_raid_battle_won", "num_remote_trades", b"num_remote_trades", "num_rocket_balloon_battles_total", b"num_rocket_balloon_battles_total", "num_rocket_balloon_battles_won", b"num_rocket_balloon_battles_won", "num_rotating_pokemon_caught", b"num_rotating_pokemon_caught", "num_routes_accepted", b"num_routes_accepted", "num_total_mega_evolutions", b"num_total_mega_evolutions", "num_total_route_play", b"num_total_route_play", "num_trades", b"num_trades", "num_unique_mega_evolutions", b"num_unique_mega_evolutions", "num_unique_pokedex_entries", b"num_unique_pokedex_entries", "num_unique_route_play", b"num_unique_route_play", "num_wayfarer_agreement", b"num_wayfarer_agreement", "number_of_pokeball_thrown", b"number_of_pokeball_thrown", "poke_stop_visits", b"poke_stop_visits", "pokemon_caught_at_your_lures", b"pokemon_caught_at_your_lures", "prestige_dropped_total", b"prestige_dropped_total", "prestige_raised_total", b"prestige_raised_total", "prev_level_exp", b"prev_level_exp", "raids_won_with_friends", b"raids_won_with_friends", "route_discovery_notif_timestamp", b"route_discovery_notif_timestamp", "seven_day_streaks", b"seven_day_streaks", "small_rattata_caught", b"small_rattata_caught", "total_defended_ms", b"total_defended_ms", "trade_accumulated_distance_km", b"trade_accumulated_distance_km", "unique_pokestops_visited", b"unique_pokestops_visited", "unique_raid_bosses_defeated", b"unique_raid_bosses_defeated", "used_km_pool", b"used_km_pool", "wayfarer_agreement_update_ms", b"wayfarer_agreement_update_ms", "xxl_pokemon_caught", b"xxl_pokemon_caught", "xxs_pokemon_caught", b"xxs_pokemon_caught"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["big_magikarp_caught", b"big_magikarp_caught", "boostable_xp", b"boostable_xp", "combat_stats", b"combat_stats", "contest_stats", b"contest_stats", "current_postcard_count", b"current_postcard_count", "cycle_dbs_pokemon_caught", b"cycle_dbs_pokemon_caught", "cycle_dbs_pokemon_current", b"cycle_dbs_pokemon_current", "event_badges", b"event_badges", "experience", b"experience", "fitness_report_last_check_bucket", b"fitness_report_last_check_bucket", "km_walked", b"km_walked", "km_walked_past_active_day", b"km_walked_past_active_day", "last_km_refill_ms", b"last_km_refill_ms", "legacy_prev_level", b"legacy_prev_level", "legacy_prev_level_exp", b"legacy_prev_level_exp", "level", b"level", "level_cap", b"level_cap", "max_postcard_count", b"max_postcard_count", "next_level_exp", b"next_level_exp", "num_battle_attack_total", b"num_battle_attack_total", "num_battle_attack_won", b"num_battle_attack_won", "num_battle_defended_won", b"num_battle_defended_won", "num_battle_training_total", b"num_battle_training_total", "num_battle_training_won", b"num_battle_training_won", "num_berries_fed", b"num_berries_fed", "num_best_buddies", b"num_best_buddies", "num_bread_battles_dough_won", b"num_bread_battles_dough_won", "num_bread_battles_entered", b"num_bread_battles_entered", "num_bread_battles_won", b"num_bread_battles_won", "num_butterfly_collector", b"num_butterfly_collector", "num_challenge_quests_completed", b"num_challenge_quests_completed", "num_check_ins", b"num_check_ins", "num_eggs_hatched", b"num_eggs_hatched", "num_evolutions", b"num_evolutions", "num_forever_friends_earned", b"num_forever_friends_earned", "num_grunts_defeated", b"num_grunts_defeated", "num_legendary_battle_total", b"num_legendary_battle_total", "num_legendary_battle_won", b"num_legendary_battle_won", "num_max_level_friends", b"num_max_level_friends", "num_mini_collection_event_completed", b"num_mini_collection_event_completed", "num_npc_combats_total", b"num_npc_combats_total", "num_npc_combats_won", b"num_npc_combats_won", "num_on_raid_achievements_screen", b"num_on_raid_achievements_screen", "num_party_boosts_contributed", b"num_party_boosts_contributed", "num_party_challenges_completed", b"num_party_challenges_completed", "num_photobomb_seen", b"num_photobomb_seen", "num_players_referred", b"num_players_referred", "num_pokemon_captured", b"num_pokemon_captured", "num_pokemon_caught_by_type", b"num_pokemon_caught_by_type", "num_pokemon_deployed", b"num_pokemon_deployed", "num_pokemon_encountered", b"num_pokemon_encountered", "num_pokemon_form_changes", b"num_pokemon_form_changes", "num_pokemon_purified", b"num_pokemon_purified", "num_pokestops_ar_video_scanned", b"num_pokestops_ar_video_scanned", "num_raid_battle_total", b"num_raid_battle_total", "num_raid_battle_won", b"num_raid_battle_won", "num_remote_trades", b"num_remote_trades", "num_rocket_balloon_battles_total", b"num_rocket_balloon_battles_total", "num_rocket_balloon_battles_won", b"num_rocket_balloon_battles_won", "num_routes_accepted", b"num_routes_accepted", "num_total_mega_evolutions", b"num_total_mega_evolutions", "num_total_route_play", b"num_total_route_play", "num_trades", b"num_trades", "num_unique_mega_evolutions", b"num_unique_mega_evolutions", "num_unique_pokedex_entries", b"num_unique_pokedex_entries", "num_unique_route_play", b"num_unique_route_play", "num_wayfarer_agreement", b"num_wayfarer_agreement", "num_worldwide_pokemon_caught", b"num_worldwide_pokemon_caught", "number_of_pokeball_thrown", b"number_of_pokeball_thrown", "poke_stop_visits", b"poke_stop_visits", "pokemon_caught_at_your_lures", b"pokemon_caught_at_your_lures", "prestige_dropped_total", b"prestige_dropped_total", "prestige_raised_total", b"prestige_raised_total", "prev_level_exp", b"prev_level_exp", "raids_won_with_friends", b"raids_won_with_friends", "route_discovery_notif_timestamp", b"route_discovery_notif_timestamp", "seven_day_streaks", b"seven_day_streaks", "small_rattata_caught", b"small_rattata_caught", "total_defended_ms", b"total_defended_ms", "trade_accumulated_distance_km", b"trade_accumulated_distance_km", "unique_pokestops_visited", b"unique_pokestops_visited", "unique_raid_bosses_defeated", b"unique_raid_bosses_defeated", "used_km_pool", b"used_km_pool", "wayfarer_agreement_update_ms", b"wayfarer_agreement_update_ms", "xxl_pokemon_caught", b"xxl_pokemon_caught", "xxs_pokemon_caught", b"xxs_pokemon_caught"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -118799,6 +120334,7 @@ class PokedexEntryProto(_message.Message):
     LOCATION_CARDS_FOR_FORMS_FIELD_NUMBER: _builtins.int
     BREAD_DEX_DATA_FIELD_NUMBER: _builtins.int
     LAST_CAPTURE_TIMESTAMP_MS_FIELD_NUMBER: _builtins.int
+    WORLDWIDE_LOCATION_CARDS_FIELD_NUMBER: _builtins.int
     pokedex_entry_number: _builtins.int
     times_encountered: _builtins.int
     times_captured: _builtins.int
@@ -118843,6 +120379,8 @@ class PokedexEntryProto(_message.Message):
 
     @_builtins.property
     def bread_dex_data(self) -> _containers.RepeatedCompositeFieldContainer[Global___PokedexEntryProto.BreadDexData]: ...
+    @_builtins.property
+    def worldwide_location_cards(self) -> _containers.RepeatedScalarFieldContainer[Global___LocationCard.ValueType]: ...
     def __init__(
         self,
         *,
@@ -118871,10 +120409,11 @@ class PokedexEntryProto(_message.Message):
         location_cards_for_forms: _abc.Mapping[_builtins.str, Global___PokedexLocationCardStatsProto] | None = ...,
         bread_dex_data: _abc.Iterable[Global___PokedexEntryProto.BreadDexData] | None = ...,
         last_capture_timestamp_ms: _builtins.int = ...,
+        worldwide_location_cards: _abc.Iterable[Global___LocationCard.ValueType] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["stats", b"stats"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["bread_dex_data", b"bread_dex_data", "captured_costumes", b"captured_costumes", "captured_forms", b"captured_forms", "captured_genders", b"captured_genders", "captured_shiny", b"captured_shiny", "captured_shiny_alignments", b"captured_shiny_alignments", "captured_shiny_forms", b"captured_shiny_forms", "category_status", b"category_status", "encountered_costumes", b"encountered_costumes", "encountered_forms", b"encountered_forms", "encountered_genders", b"encountered_genders", "encountered_shiny", b"encountered_shiny", "evolution_stone_pieces", b"evolution_stone_pieces", "evolution_stones", b"evolution_stones", "last_capture_timestamp_ms", b"last_capture_timestamp_ms", "location_cards", b"location_cards", "location_cards_for_forms", b"location_cards_for_forms", "pokedex_entry_number", b"pokedex_entry_number", "stats", b"stats", "stats_for_forms", b"stats_for_forms", "temp_evo_data", b"temp_evo_data", "times_captured", b"times_captured", "times_encountered", b"times_encountered", "times_lucky_received", b"times_lucky_received", "times_purified", b"times_purified"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["bread_dex_data", b"bread_dex_data", "captured_costumes", b"captured_costumes", "captured_forms", b"captured_forms", "captured_genders", b"captured_genders", "captured_shiny", b"captured_shiny", "captured_shiny_alignments", b"captured_shiny_alignments", "captured_shiny_forms", b"captured_shiny_forms", "category_status", b"category_status", "encountered_costumes", b"encountered_costumes", "encountered_forms", b"encountered_forms", "encountered_genders", b"encountered_genders", "encountered_shiny", b"encountered_shiny", "evolution_stone_pieces", b"evolution_stone_pieces", "evolution_stones", b"evolution_stones", "last_capture_timestamp_ms", b"last_capture_timestamp_ms", "location_cards", b"location_cards", "location_cards_for_forms", b"location_cards_for_forms", "pokedex_entry_number", b"pokedex_entry_number", "stats", b"stats", "stats_for_forms", b"stats_for_forms", "temp_evo_data", b"temp_evo_data", "times_captured", b"times_captured", "times_encountered", b"times_encountered", "times_lucky_received", b"times_lucky_received", "times_purified", b"times_purified", "worldwide_location_cards", b"worldwide_location_cards"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -121241,12 +122780,21 @@ class PokemonDisplayProto(_message.Message):
         POLTEAGEIST_P_HALLOWEEN_2026_01: PokemonDisplayProto._Form.ValueType  # 3367
         POLTEAGEIST_A_HALLOWEEN_2026_01: PokemonDisplayProto._Form.ValueType  # 3368
         MACHAMP_WILDAREA_2026_01: PokemonDisplayProto._Form.ValueType  # 3369
+        WOOPER_PALDEA_WINTER_2026_01: PokemonDisplayProto._Form.ValueType  # 3370
+        CLODSIRE_WINTER_2026_01: PokemonDisplayProto._Form.ValueType  # 3371
+        TANGELA_WINTER_2026_01: PokemonDisplayProto._Form.ValueType  # 3372
+        TANGROWTH_WINTER_2026_01: PokemonDisplayProto._Form.ValueType  # 3373
         PIKACHU_ANNIVERSARY_2026_PHILIPPINE_01: PokemonDisplayProto._Form.ValueType  # 3375
         PIKACHU_ANNIVERSARY_2026_THAILAND_01: PokemonDisplayProto._Form.ValueType  # 3376
         PIKACHU_K_2026_B_01: PokemonDisplayProto._Form.ValueType  # 3377
         PIKACHU_ANNIVERSARY_2026_INDONESIA_01: PokemonDisplayProto._Form.ValueType  # 3378
         PIKACHU_HALLOWEEN_2026: PokemonDisplayProto._Form.ValueType  # 3379
         MINIOR_METEOR: PokemonDisplayProto._Form.ValueType  # 3380
+        """TODO: not in apk"""
+        PIKACHU_GOTOUR_2027_A: PokemonDisplayProto._Form.ValueType  # 3381
+        PIKACHU_GOTOUR_2027_B: PokemonDisplayProto._Form.ValueType  # 3382
+        PIKACHU_GOTOUR_2027_A_02: PokemonDisplayProto._Form.ValueType  # 3383
+        PIKACHU_GOTOUR_2027_B_02: PokemonDisplayProto._Form.ValueType  # 3384
 
     class Form(_Form, metaclass=_FormEnumTypeWrapper): ...
     FORM_UNSET: PokemonDisplayProto.Form.ValueType  # 0
@@ -122749,12 +124297,21 @@ class PokemonDisplayProto(_message.Message):
     POLTEAGEIST_P_HALLOWEEN_2026_01: PokemonDisplayProto.Form.ValueType  # 3367
     POLTEAGEIST_A_HALLOWEEN_2026_01: PokemonDisplayProto.Form.ValueType  # 3368
     MACHAMP_WILDAREA_2026_01: PokemonDisplayProto.Form.ValueType  # 3369
+    WOOPER_PALDEA_WINTER_2026_01: PokemonDisplayProto.Form.ValueType  # 3370
+    CLODSIRE_WINTER_2026_01: PokemonDisplayProto.Form.ValueType  # 3371
+    TANGELA_WINTER_2026_01: PokemonDisplayProto.Form.ValueType  # 3372
+    TANGROWTH_WINTER_2026_01: PokemonDisplayProto.Form.ValueType  # 3373
     PIKACHU_ANNIVERSARY_2026_PHILIPPINE_01: PokemonDisplayProto.Form.ValueType  # 3375
     PIKACHU_ANNIVERSARY_2026_THAILAND_01: PokemonDisplayProto.Form.ValueType  # 3376
     PIKACHU_K_2026_B_01: PokemonDisplayProto.Form.ValueType  # 3377
     PIKACHU_ANNIVERSARY_2026_INDONESIA_01: PokemonDisplayProto.Form.ValueType  # 3378
     PIKACHU_HALLOWEEN_2026: PokemonDisplayProto.Form.ValueType  # 3379
     MINIOR_METEOR: PokemonDisplayProto.Form.ValueType  # 3380
+    """TODO: not in apk"""
+    PIKACHU_GOTOUR_2027_A: PokemonDisplayProto.Form.ValueType  # 3381
+    PIKACHU_GOTOUR_2027_B: PokemonDisplayProto.Form.ValueType  # 3382
+    PIKACHU_GOTOUR_2027_A_02: PokemonDisplayProto.Form.ValueType  # 3383
+    PIKACHU_GOTOUR_2027_B_02: PokemonDisplayProto.Form.ValueType  # 3384
 
     class _NaturalArtType:
         ValueType = _typing.NewType("ValueType", _builtins.int)
@@ -122867,6 +124424,47 @@ class PokemonDisplayProto(_message.Message):
     DAY: PokemonDisplayProto.DayNight.ValueType  # 1
     NIGHT: PokemonDisplayProto.DayNight.ValueType  # 2
 
+    class _Chip:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ChipEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[PokemonDisplayProto._Chip.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        CHIP_UNSET: PokemonDisplayProto._Chip.ValueType  # 0
+        LANG_EN_US: PokemonDisplayProto._Chip.ValueType  # 1
+        LANG_PT_BR: PokemonDisplayProto._Chip.ValueType  # 2
+        LANG_ZH_TW: PokemonDisplayProto._Chip.ValueType  # 3
+        LANG_FR_FR: PokemonDisplayProto._Chip.ValueType  # 4
+        LANG_DE_DE: PokemonDisplayProto._Chip.ValueType  # 5
+        LANG_IT_IT: PokemonDisplayProto._Chip.ValueType  # 6
+        LANG_JA_JP: PokemonDisplayProto._Chip.ValueType  # 7
+        LANG_KO_KR: PokemonDisplayProto._Chip.ValueType  # 8
+        LANG_ES_ES: PokemonDisplayProto._Chip.ValueType  # 9
+        LANG_TH_TH: PokemonDisplayProto._Chip.ValueType  # 10
+        LANG_RU_RU: PokemonDisplayProto._Chip.ValueType  # 11
+        LANG_TR_TR: PokemonDisplayProto._Chip.ValueType  # 12
+        LANG_HI_IN: PokemonDisplayProto._Chip.ValueType  # 13
+        LANG_ID_ID: PokemonDisplayProto._Chip.ValueType  # 14
+        LANG_ES_MX: PokemonDisplayProto._Chip.ValueType  # 15
+
+    class Chip(_Chip, metaclass=_ChipEnumTypeWrapper): ...
+    CHIP_UNSET: PokemonDisplayProto.Chip.ValueType  # 0
+    LANG_EN_US: PokemonDisplayProto.Chip.ValueType  # 1
+    LANG_PT_BR: PokemonDisplayProto.Chip.ValueType  # 2
+    LANG_ZH_TW: PokemonDisplayProto.Chip.ValueType  # 3
+    LANG_FR_FR: PokemonDisplayProto.Chip.ValueType  # 4
+    LANG_DE_DE: PokemonDisplayProto.Chip.ValueType  # 5
+    LANG_IT_IT: PokemonDisplayProto.Chip.ValueType  # 6
+    LANG_JA_JP: PokemonDisplayProto.Chip.ValueType  # 7
+    LANG_KO_KR: PokemonDisplayProto.Chip.ValueType  # 8
+    LANG_ES_ES: PokemonDisplayProto.Chip.ValueType  # 9
+    LANG_TH_TH: PokemonDisplayProto.Chip.ValueType  # 10
+    LANG_RU_RU: PokemonDisplayProto.Chip.ValueType  # 11
+    LANG_TR_TR: PokemonDisplayProto.Chip.ValueType  # 12
+    LANG_HI_IN: PokemonDisplayProto.Chip.ValueType  # 13
+    LANG_ID_ID: PokemonDisplayProto.Chip.ValueType  # 14
+    LANG_ES_MX: PokemonDisplayProto.Chip.ValueType  # 15
+
     @_typing.final
     class BranchedMegaEvolutionLevelProto(_message.Message):
         DESCRIPTOR: _descriptor.Descriptor
@@ -122932,6 +124530,8 @@ class PokemonDisplayProto(_message.Message):
     BRANCHED_MEGA_EVOLUTION_LEVELS_FIELD_NUMBER: _builtins.int
     TEMP_EVO_LOCATION_DISPLAY_ATTRIBUTES_FIELD_NUMBER: _builtins.int
     IS_ROTATING_POKEMON_FIELD_NUMBER: _builtins.int
+    CHIP_FIELD_NUMBER: _builtins.int
+    IS_WORLDWIDE_FIELD_NUMBER: _builtins.int
     costume: Global___PokemonDisplayProto.Costume.ValueType
     gender: Global___PokemonDisplayProto.Gender.ValueType
     shiny: _builtins.bool
@@ -122958,7 +124558,14 @@ class PokemonDisplayProto(_message.Message):
     natural_art_background_asset: Global___PokemonDisplayProto.NaturalArtBackgroundAsset.ValueType
     natural_art_use_full_scene: _builtins.bool
     day_night_type: Global___PokemonDisplayProto.DayNight.ValueType
-    is_rotating_pokemon: _builtins.bool
+    @_builtins.property
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def is_rotating_pokemon(self) -> _builtins.bool: ...
+    @is_rotating_pokemon.setter
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def is_rotating_pokemon(self, value: _builtins.bool) -> None: ...
+    chip: Global___PokemonDisplayProto.Chip.ValueType
+    is_worldwide: _builtins.bool
     @_builtins.property
     def mega_evolution_level(self) -> Global___PokemonMegaEvolutionLevelProto: ...
     @_builtins.property
@@ -122996,10 +124603,12 @@ class PokemonDisplayProto(_message.Message):
         branched_mega_evolution_levels: _abc.Iterable[Global___PokemonDisplayProto.BranchedMegaEvolutionLevelProto] | None = ...,
         temp_evo_location_display_attributes: Global___PokemonDisplayProto.PokemonTempEvoDisplayProto | None = ...,
         is_rotating_pokemon: _builtins.bool = ...,
+        chip: Global___PokemonDisplayProto.Chip.ValueType = ...,
+        is_worldwide: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["location_card", b"location_card", "mega_evolution_level", b"mega_evolution_level", "temp_evo_location_display_attributes", b"temp_evo_location_display_attributes"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["alignment", b"alignment", "branched_mega_evolution_levels", b"branched_mega_evolution_levels", "bread_mode_enum", b"bread_mode_enum", "costume", b"costume", "current_temp_evolution", b"current_temp_evolution", "day_night_type", b"day_night_type", "display_id", b"display_id", "form", b"form", "gender", b"gender", "is_rotating_pokemon", b"is_rotating_pokemon", "is_strong_pokemon", b"is_strong_pokemon", "location_card", b"location_card", "location_card_rate", b"location_card_rate", "locked_temp_evolution", b"locked_temp_evolution", "mega_evolution_level", b"mega_evolution_level", "natural_art_background_asset", b"natural_art_background_asset", "natural_art_type", b"natural_art_type", "natural_art_use_full_scene", b"natural_art_use_full_scene", "original_costume", b"original_costume", "pokemon_badge", b"pokemon_badge", "shiny", b"shiny", "shiny_rate", b"shiny_rate", "temp_evo_location_display_attributes", b"temp_evo_location_display_attributes", "temp_evolution_is_locked", b"temp_evolution_is_locked", "temporary_evolution_finish_ms", b"temporary_evolution_finish_ms", "weather_boosted_condition", b"weather_boosted_condition"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["alignment", b"alignment", "branched_mega_evolution_levels", b"branched_mega_evolution_levels", "bread_mode_enum", b"bread_mode_enum", "chip", b"chip", "costume", b"costume", "current_temp_evolution", b"current_temp_evolution", "day_night_type", b"day_night_type", "display_id", b"display_id", "form", b"form", "gender", b"gender", "is_rotating_pokemon", b"is_rotating_pokemon", "is_strong_pokemon", b"is_strong_pokemon", "is_worldwide", b"is_worldwide", "location_card", b"location_card", "location_card_rate", b"location_card_rate", "locked_temp_evolution", b"locked_temp_evolution", "mega_evolution_level", b"mega_evolution_level", "natural_art_background_asset", b"natural_art_background_asset", "natural_art_type", b"natural_art_type", "natural_art_use_full_scene", b"natural_art_use_full_scene", "original_costume", b"original_costume", "pokemon_badge", b"pokemon_badge", "shiny", b"shiny", "shiny_rate", b"shiny_rate", "temp_evo_location_display_attributes", b"temp_evo_location_display_attributes", "temp_evolution_is_locked", b"temp_evolution_is_locked", "temporary_evolution_finish_ms", b"temporary_evolution_finish_ms", "weather_boosted_condition", b"weather_boosted_condition"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -123508,6 +125117,8 @@ class PokemonFortProto(_message.Message):
     CAMPFIRE_NAME_FIELD_NUMBER: _builtins.int
     CAMPFIRE_DESCRIPTION_FIELD_NUMBER: _builtins.int
     IS_MEGA_ENHANCED_ELIGIBLE_FIELD_NUMBER: _builtins.int
+    IS_WORLDWIDE_FIELD_NUMBER: _builtins.int
+    ARENA_STATE_FIELD_NUMBER: _builtins.int
     fort_id: _builtins.str
     last_modified_ms: _builtins.int
     latitude: _builtins.float
@@ -123546,6 +125157,7 @@ class PokemonFortProto(_message.Message):
     campfire_name: _builtins.str
     campfire_description: _builtins.str
     is_mega_enhanced_eligible: _builtins.bool
+    is_worldwide: _builtins.bool
     @_builtins.property
     def active_fort_modifier(self) -> _containers.RepeatedScalarFieldContainer[Global___Item.ValueType]: ...
     @_builtins.property
@@ -123568,6 +125180,8 @@ class PokemonFortProto(_message.Message):
     def stamp_collection_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     @_builtins.property
     def tappable(self) -> Global___Tappable: ...
+    @_builtins.property
+    def arena_state(self) -> Global___ArenaFortStateProto: ...
     def __init__(
         self,
         *,
@@ -123620,10 +125234,12 @@ class PokemonFortProto(_message.Message):
         campfire_name: _builtins.str = ...,
         campfire_description: _builtins.str = ...,
         is_mega_enhanced_eligible: _builtins.bool = ...,
+        is_worldwide: _builtins.bool = ...,
+        arena_state: Global___ArenaFortStateProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["active_pokemon", b"active_pokemon", "fort_vps_info", b"fort_vps_info", "guard_pokemon_display", b"guard_pokemon_display", "gym_display", b"gym_display", "pokestop_display", b"pokestop_display", "raid_info", b"raid_info", "tappable", b"tappable"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["active_pokemon", b"active_pokemon", "arena_state", b"arena_state", "fort_vps_info", b"fort_vps_info", "guard_pokemon_display", b"guard_pokemon_display", "gym_display", b"gym_display", "pokestop_display", b"pokestop_display", "raid_info", b"raid_info", "tappable", b"tappable"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_fort_modifier", b"active_fort_modifier", "active_fort_pokemon", b"active_fort_pokemon", "active_pokemon", b"active_pokemon", "allow_checkin", b"allow_checkin", "ar_experiences_allowed", b"ar_experiences_allowed", "banner_url", b"banner_url", "campfire_description", b"campfire_description", "campfire_name", b"campfire_name", "challenge_quest_completed", b"challenge_quest_completed", "closed", b"closed", "cooldown_complete_ms", b"cooldown_complete_ms", "deploy_lockout_end_ms", b"deploy_lockout_end_ms", "enabled", b"enabled", "fort_id", b"fort_id", "fort_type", b"fort_type", "fort_vps_info", b"fort_vps_info", "geostore_suspension_message_key", b"geostore_suspension_message_key", "geostore_tombstone_message_key", b"geostore_tombstone_message_key", "guard_pokemon_display", b"guard_pokemon_display", "guard_pokemon_id", b"guard_pokemon_id", "guard_pokemon_level", b"guard_pokemon_level", "gym_display", b"gym_display", "gym_points", b"gym_points", "image_url", b"image_url", "in_event", b"in_event", "is_ar_scan_eligible", b"is_ar_scan_eligible", "is_ex_raid_eligible", b"is_ex_raid_eligible", "is_in_battle", b"is_in_battle", "is_mega_enhanced_eligible", b"is_mega_enhanced_eligible", "is_route_eligible", b"is_route_eligible", "last_modified_ms", b"last_modified_ms", "latitude", b"latitude", "longitude", b"longitude", "next_fort_close_ms", b"next_fort_close_ms", "next_fort_open_ms", b"next_fort_open_ms", "partner_id", b"partner_id", "player_edits_disabled", b"player_edits_disabled", "pokestop_display", b"pokestop_display", "pokestop_displays", b"pokestop_displays", "power_up_level_expiration_ms", b"power_up_level_expiration_ms", "power_up_progress_points", b"power_up_progress_points", "raid_info", b"raid_info", "rendering_type", b"rendering_type", "same_team_deploy_lockout_end_ms", b"same_team_deploy_lockout_end_ms", "sponsor", b"sponsor", "stamp_collection_ids", b"stamp_collection_ids", "tappable", b"tappable", "team", b"team", "visited", b"visited"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_fort_modifier", b"active_fort_modifier", "active_fort_pokemon", b"active_fort_pokemon", "active_pokemon", b"active_pokemon", "allow_checkin", b"allow_checkin", "ar_experiences_allowed", b"ar_experiences_allowed", "arena_state", b"arena_state", "banner_url", b"banner_url", "campfire_description", b"campfire_description", "campfire_name", b"campfire_name", "challenge_quest_completed", b"challenge_quest_completed", "closed", b"closed", "cooldown_complete_ms", b"cooldown_complete_ms", "deploy_lockout_end_ms", b"deploy_lockout_end_ms", "enabled", b"enabled", "fort_id", b"fort_id", "fort_type", b"fort_type", "fort_vps_info", b"fort_vps_info", "geostore_suspension_message_key", b"geostore_suspension_message_key", "geostore_tombstone_message_key", b"geostore_tombstone_message_key", "guard_pokemon_display", b"guard_pokemon_display", "guard_pokemon_id", b"guard_pokemon_id", "guard_pokemon_level", b"guard_pokemon_level", "gym_display", b"gym_display", "gym_points", b"gym_points", "image_url", b"image_url", "in_event", b"in_event", "is_ar_scan_eligible", b"is_ar_scan_eligible", "is_ex_raid_eligible", b"is_ex_raid_eligible", "is_in_battle", b"is_in_battle", "is_mega_enhanced_eligible", b"is_mega_enhanced_eligible", "is_route_eligible", b"is_route_eligible", "is_worldwide", b"is_worldwide", "last_modified_ms", b"last_modified_ms", "latitude", b"latitude", "longitude", b"longitude", "next_fort_close_ms", b"next_fort_close_ms", "next_fort_open_ms", b"next_fort_open_ms", "partner_id", b"partner_id", "player_edits_disabled", b"player_edits_disabled", "pokestop_display", b"pokestop_display", "pokestop_displays", b"pokestop_displays", "power_up_level_expiration_ms", b"power_up_level_expiration_ms", "power_up_progress_points", b"power_up_progress_points", "raid_info", b"raid_info", "rendering_type", b"rendering_type", "same_team_deploy_lockout_end_ms", b"same_team_deploy_lockout_end_ms", "sponsor", b"sponsor", "stamp_collection_ids", b"stamp_collection_ids", "tappable", b"tappable", "team", b"team", "visited", b"visited"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -124687,6 +126303,7 @@ class PokemonProto(_message.Message):
     MARKED_REMOTE_TRADABLE_FIELD_NUMBER: _builtins.int
     IN_ESCROW_FIELD_NUMBER: _builtins.int
     DAY_NIGHT_BONUS_STAT_FIELD_NUMBER: _builtins.int
+    ARENA_EVENT_ID_FIELD_NUMBER: _builtins.int
     id: _builtins.int
     pokemon_id: Global___HoloPokemonId.ValueType
     cp: _builtins.int
@@ -124758,6 +126375,7 @@ class PokemonProto(_message.Message):
     is_actively_training: _builtins.bool
     marked_remote_tradable: _builtins.bool
     in_escrow: _builtins.bool
+    arena_event_id: _builtins.str
     @_builtins.property
     def pokemon_display(self) -> Global___PokemonDisplayProto: ...
     @_builtins.property
@@ -124787,6 +126405,7 @@ class PokemonProto(_message.Message):
     @_builtins.property
     def bonus_stat_level(self) -> Global___PokemonBonusStatLevelProto: ...
     @_builtins.property
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
     def day_night_bonus_stat(self) -> Global___PokemonBonusStatLevelProto: ...
     def __init__(
         self,
@@ -124872,10 +126491,11 @@ class PokemonProto(_message.Message):
         marked_remote_tradable: _builtins.bool = ...,
         in_escrow: _builtins.bool = ...,
         day_night_bonus_stat: Global___PokemonBonusStatLevelProto | None = ...,
+        arena_event_id: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["bonus_stat_level", b"bonus_stat_level", "day_night_bonus_stat", b"day_night_bonus_stat", "egg_distribution", b"egg_distribution", "egg_telemetry", b"egg_telemetry", "iris_social_deployment", b"iris_social_deployment", "npc_combat_stats", b"npc_combat_stats", "origin_detail", b"origin_detail", "pokemon_contest_info", b"pokemon_contest_info", "pokemon_display", b"pokemon_display", "pvp_combat_stats", b"pvp_combat_stats"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["additional_cp_multiplier", b"additional_cp_multiplier", "battles_attacked", b"battles_attacked", "battles_defended", b"battles_defended", "bonus_stat_level", b"bonus_stat_level", "bread_moves", b"bread_moves", "buddy_candy_awarded", b"buddy_candy_awarded", "buddy_km_walked", b"buddy_km_walked", "captured_s2_cell_id", b"captured_s2_cell_id", "caught_in_party", b"caught_in_party", "coins_returned", b"coins_returned", "cp", b"cp", "cp_multiplier", b"cp_multiplier", "cp_multiplier_before_trading", b"cp_multiplier_before_trading", "creation_time_ms", b"creation_time_ms", "day_night_bonus_stat", b"day_night_bonus_stat", "deployed_duration_ms", b"deployed_duration_ms", "deployed_fort_id", b"deployed_fort_id", "deployed_gym_lat_degree", b"deployed_gym_lat_degree", "deployed_gym_lng_degree", b"deployed_gym_lng_degree", "deployed_returned_timestamp_ms", b"deployed_returned_timestamp_ms", "deployed_station_expiration_time_ms", b"deployed_station_expiration_time_ms", "deployed_station_id", b"deployed_station_id", "display_cp", b"display_cp", "display_pokemon_id", b"display_pokemon_id", "egg_distribution", b"egg_distribution", "egg_incubator_id", b"egg_incubator_id", "egg_km_walked_start", b"egg_km_walked_start", "egg_km_walked_target", b"egg_km_walked_target", "egg_slot_type", b"egg_slot_type", "egg_telemetry", b"egg_telemetry", "egg_type", b"egg_type", "evolution_quest_info", b"evolution_quest_info", "favorite", b"favorite", "from_fort", b"from_fort", "has_mega_evolved", b"has_mega_evolved", "hatched_from_egg", b"hatched_from_egg", "height_m", b"height_m", "id", b"id", "in_escrow", b"in_escrow", "individual_attack", b"individual_attack", "individual_defense", b"individual_defense", "individual_stamina", b"individual_stamina", "iris_social_deployment", b"iris_social_deployment", "is_actively_training", b"is_actively_training", "is_bad", b"is_bad", "is_component", b"is_component", "is_egg", b"is_egg", "is_fusion", b"is_fusion", "is_lucky", b"is_lucky", "is_stamp_collection_reward", b"is_stamp_collection_reward", "limited_pokemon_identifier", b"limited_pokemon_identifier", "marked_remote_tradable", b"marked_remote_tradable", "max_stamina", b"max_stamina", "mega_evolved_forms", b"mega_evolved_forms", "move1", b"move1", "move2", b"move2", "move2_is_purified_exclusive", b"move2_is_purified_exclusive", "move3", b"move3", "nickname", b"nickname", "npc_combat_stats", b"npc_combat_stats", "num_upgrades", b"num_upgrades", "origin_detail", b"origin_detail", "origin_events", b"origin_events", "original_owner_nickname", b"original_owner_nickname", "owner_name", b"owner_name", "pokeball", b"pokeball", "pokemon_contest_info", b"pokemon_contest_info", "pokemon_display", b"pokemon_display", "pokemon_id", b"pokemon_id", "pokemon_tag_ids", b"pokemon_tag_ids", "pre_boosted_additional_cp_multiplier", b"pre_boosted_additional_cp_multiplier", "pre_boosted_cp", b"pre_boosted_cp", "pvp_combat_stats", b"pvp_combat_stats", "size", b"size", "stamina", b"stamina", "temp_evo_cp", b"temp_evo_cp", "temp_evo_cp_multiplier", b"temp_evo_cp_multiplier", "temp_evo_stamina_modifier", b"temp_evo_stamina_modifier", "traded_time_ms", b"traded_time_ms", "trading_original_owner_hash", b"trading_original_owner_hash", "weight_kg", b"weight_kg"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["additional_cp_multiplier", b"additional_cp_multiplier", "arena_event_id", b"arena_event_id", "battles_attacked", b"battles_attacked", "battles_defended", b"battles_defended", "bonus_stat_level", b"bonus_stat_level", "bread_moves", b"bread_moves", "buddy_candy_awarded", b"buddy_candy_awarded", "buddy_km_walked", b"buddy_km_walked", "captured_s2_cell_id", b"captured_s2_cell_id", "caught_in_party", b"caught_in_party", "coins_returned", b"coins_returned", "cp", b"cp", "cp_multiplier", b"cp_multiplier", "cp_multiplier_before_trading", b"cp_multiplier_before_trading", "creation_time_ms", b"creation_time_ms", "day_night_bonus_stat", b"day_night_bonus_stat", "deployed_duration_ms", b"deployed_duration_ms", "deployed_fort_id", b"deployed_fort_id", "deployed_gym_lat_degree", b"deployed_gym_lat_degree", "deployed_gym_lng_degree", b"deployed_gym_lng_degree", "deployed_returned_timestamp_ms", b"deployed_returned_timestamp_ms", "deployed_station_expiration_time_ms", b"deployed_station_expiration_time_ms", "deployed_station_id", b"deployed_station_id", "display_cp", b"display_cp", "display_pokemon_id", b"display_pokemon_id", "egg_distribution", b"egg_distribution", "egg_incubator_id", b"egg_incubator_id", "egg_km_walked_start", b"egg_km_walked_start", "egg_km_walked_target", b"egg_km_walked_target", "egg_slot_type", b"egg_slot_type", "egg_telemetry", b"egg_telemetry", "egg_type", b"egg_type", "evolution_quest_info", b"evolution_quest_info", "favorite", b"favorite", "from_fort", b"from_fort", "has_mega_evolved", b"has_mega_evolved", "hatched_from_egg", b"hatched_from_egg", "height_m", b"height_m", "id", b"id", "in_escrow", b"in_escrow", "individual_attack", b"individual_attack", "individual_defense", b"individual_defense", "individual_stamina", b"individual_stamina", "iris_social_deployment", b"iris_social_deployment", "is_actively_training", b"is_actively_training", "is_bad", b"is_bad", "is_component", b"is_component", "is_egg", b"is_egg", "is_fusion", b"is_fusion", "is_lucky", b"is_lucky", "is_stamp_collection_reward", b"is_stamp_collection_reward", "limited_pokemon_identifier", b"limited_pokemon_identifier", "marked_remote_tradable", b"marked_remote_tradable", "max_stamina", b"max_stamina", "mega_evolved_forms", b"mega_evolved_forms", "move1", b"move1", "move2", b"move2", "move2_is_purified_exclusive", b"move2_is_purified_exclusive", "move3", b"move3", "nickname", b"nickname", "npc_combat_stats", b"npc_combat_stats", "num_upgrades", b"num_upgrades", "origin_detail", b"origin_detail", "origin_events", b"origin_events", "original_owner_nickname", b"original_owner_nickname", "owner_name", b"owner_name", "pokeball", b"pokeball", "pokemon_contest_info", b"pokemon_contest_info", "pokemon_display", b"pokemon_display", "pokemon_id", b"pokemon_id", "pokemon_tag_ids", b"pokemon_tag_ids", "pre_boosted_additional_cp_multiplier", b"pre_boosted_additional_cp_multiplier", "pre_boosted_cp", b"pre_boosted_cp", "pvp_combat_stats", b"pvp_combat_stats", "size", b"size", "stamina", b"stamina", "temp_evo_cp", b"temp_evo_cp", "temp_evo_cp_multiplier", b"temp_evo_cp_multiplier", "temp_evo_stamina_modifier", b"temp_evo_stamina_modifier", "traded_time_ms", b"traded_time_ms", "trading_original_owner_hash", b"trading_original_owner_hash", "weight_kg", b"weight_kg"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -125340,8 +126960,8 @@ class PokemonSizeSettingsProto(_message.Message):
 
     XXS_LOWER_BOUND_FIELD_NUMBER: _builtins.int
     XS_LOWER_BOUND_FIELD_NUMBER: _builtins.int
-    MLOWER_BOUND_FIELD_NUMBER: _builtins.int
-    MUPPER_BOUND_FIELD_NUMBER: _builtins.int
+    M_LOWER_BOUND_FIELD_NUMBER: _builtins.int
+    M_UPPER_BOUND_FIELD_NUMBER: _builtins.int
     XL_UPPER_BOUND_FIELD_NUMBER: _builtins.int
     XXL_UPPER_BOUND_FIELD_NUMBER: _builtins.int
     XXS_SCALE_MULTIPLIER_FIELD_NUMBER: _builtins.int
@@ -125354,8 +126974,8 @@ class PokemonSizeSettingsProto(_message.Message):
     RECORD_DISPLAY_POKEMON_TRACKED_THRESHOLD_FIELD_NUMBER: _builtins.int
     xxs_lower_bound: _builtins.float
     xs_lower_bound: _builtins.float
-    mlower_bound: _builtins.float
-    mupper_bound: _builtins.float
+    m_lower_bound: _builtins.float
+    m_upper_bound: _builtins.float
     xl_upper_bound: _builtins.float
     xxl_upper_bound: _builtins.float
     xxs_scale_multiplier: _builtins.float
@@ -125371,8 +126991,8 @@ class PokemonSizeSettingsProto(_message.Message):
         *,
         xxs_lower_bound: _builtins.float = ...,
         xs_lower_bound: _builtins.float = ...,
-        mlower_bound: _builtins.float = ...,
-        mupper_bound: _builtins.float = ...,
+        m_lower_bound: _builtins.float = ...,
+        m_upper_bound: _builtins.float = ...,
         xl_upper_bound: _builtins.float = ...,
         xxl_upper_bound: _builtins.float = ...,
         xxs_scale_multiplier: _builtins.float = ...,
@@ -125386,7 +127006,7 @@ class PokemonSizeSettingsProto(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["disable_pokedex_record_display_aggregate", b"disable_pokedex_record_display_aggregate", "disable_pokedex_record_display_for_forms", b"disable_pokedex_record_display_for_forms", "mlower_bound", b"mlower_bound", "mupper_bound", b"mupper_bound", "pokedex_display_pokemon_tracked_threshold", b"pokedex_display_pokemon_tracked_threshold", "record_display_pokemon_tracked_threshold", b"record_display_pokemon_tracked_threshold", "xl_scale_multiplier", b"xl_scale_multiplier", "xl_upper_bound", b"xl_upper_bound", "xs_lower_bound", b"xs_lower_bound", "xs_scale_multiplier", b"xs_scale_multiplier", "xxl_scale_multiplier", b"xxl_scale_multiplier", "xxl_upper_bound", b"xxl_upper_bound", "xxs_lower_bound", b"xxs_lower_bound", "xxs_scale_multiplier", b"xxs_scale_multiplier"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["disable_pokedex_record_display_aggregate", b"disable_pokedex_record_display_aggregate", "disable_pokedex_record_display_for_forms", b"disable_pokedex_record_display_for_forms", "m_lower_bound", b"m_lower_bound", "m_upper_bound", b"m_upper_bound", "pokedex_display_pokemon_tracked_threshold", b"pokedex_display_pokemon_tracked_threshold", "record_display_pokemon_tracked_threshold", b"record_display_pokemon_tracked_threshold", "xl_scale_multiplier", b"xl_scale_multiplier", "xl_upper_bound", b"xl_upper_bound", "xs_lower_bound", b"xs_lower_bound", "xs_scale_multiplier", b"xs_scale_multiplier", "xxl_scale_multiplier", b"xxl_scale_multiplier", "xxl_upper_bound", b"xxl_upper_bound", "xxs_lower_bound", b"xxs_lower_bound", "xxs_scale_multiplier", b"xxs_scale_multiplier"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -125611,7 +127231,7 @@ class PokemonTagProto(_message.Message):
     color: Global___PokemonTagColor.ValueType
     sort_index: _builtins.int
     type: Global___PokemonTagProto.TagType.ValueType
-    """Texture icon = 6; //TODO: not found"""
+    """Texture icon = 6; // TODO: not found"""
     def __init__(
         self,
         *,
@@ -126135,6 +127755,12 @@ class PopupControlSettingsProto(_message.Message):
     HIDE_WEATHER_WARNING_POPUP_FIELD_NUMBER: _builtins.int
     popup_control_enabled: _builtins.bool
     resurface_marketing_opt_in_cooldown_ms: _builtins.int
+    """TODO: next lines is maybe ok in next
+    bool resurface_marketing_opt_in_enabled = 22;
+    int64 resurface_marketing_opt_in_cooldown_ms = 23;
+    string resurface_marketing_opt_in_image_url = 24;
+    bool resurface_marketing_opt_in_request_os_permission = 25;
+    """
     resurface_marketing_opt_in_image_url: _builtins.str
     resurface_marketing_opt_in_enabled: _builtins.bool
     resurface_marketing_opt_in_request_os_permission: _builtins.bool
@@ -126710,6 +128336,7 @@ class PreLoginMetadata(_message.Message):
     USER_ID_FIELD_NUMBER: _builtins.int
     TIMESTAMP_MS_FIELD_NUMBER: _builtins.int
     CLIENT_TIMESTAMP_MS_FIELD_NUMBER: _builtins.int
+    EXPERIMENT_IDS_FIELD_NUMBER: _builtins.int
     PRE_LOGIN_USER_ID_FIELD_NUMBER: _builtins.int
     NUM_STARTS_FIELD_NUMBER: _builtins.int
     user_id: _builtins.str
@@ -126717,18 +128344,21 @@ class PreLoginMetadata(_message.Message):
     client_timestamp_ms: _builtins.int
     pre_login_user_id: _builtins.str
     num_starts: _builtins.int
+    @_builtins.property
+    def experiment_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     def __init__(
         self,
         *,
         user_id: _builtins.str = ...,
         timestamp_ms: _builtins.int = ...,
         client_timestamp_ms: _builtins.int = ...,
+        experiment_ids: _abc.Iterable[_builtins.int] | None = ...,
         pre_login_user_id: _builtins.str = ...,
         num_starts: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["client_timestamp_ms", b"client_timestamp_ms", "num_starts", b"num_starts", "pre_login_user_id", b"pre_login_user_id", "timestamp_ms", b"timestamp_ms", "user_id", b"user_id"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["client_timestamp_ms", b"client_timestamp_ms", "experiment_ids", b"experiment_ids", "num_starts", b"num_starts", "pre_login_user_id", b"pre_login_user_id", "timestamp_ms", b"timestamp_ms", "user_id", b"user_id"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -126836,19 +128466,19 @@ class PreviewContributePartyItemOutProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     RESULT_FIELD_NUMBER: _builtins.int
-    PARTICIPANT_CONSUMPTION_PREVIEW_FIELD_NUMBER: _builtins.int
     NON_CONSUMING_PARTICIPANTS_FIELD_NUMBER: _builtins.int
+    PARTICIPANT_CONSUMPTION_PREVIEW_FIELD_NUMBER: _builtins.int
     result: Global___ContributePartyItemResult.ValueType
     @_builtins.property
-    def participant_consumption_preview(self) -> _containers.RepeatedCompositeFieldContainer[Global___ParticipantConsumptionAccounting]: ...
-    @_builtins.property
     def non_consuming_participants(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+    @_builtins.property
+    def participant_consumption_preview(self) -> _containers.RepeatedCompositeFieldContainer[Global___ParticipantConsumptionAccounting]: ...
     def __init__(
         self,
         *,
         result: Global___ContributePartyItemResult.ValueType = ...,
-        participant_consumption_preview: _abc.Iterable[Global___ParticipantConsumptionAccounting] | None = ...,
         non_consuming_participants: _abc.Iterable[_builtins.str] | None = ...,
+        participant_consumption_preview: _abc.Iterable[Global___ParticipantConsumptionAccounting] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -127631,20 +129261,20 @@ class ProhibitedItemSettingsProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     PROHIBITED_PAID_ITEMS_FIELD_NUMBER: _builtins.int
-    PROHIBITED_PAID_BADGES_FIELD_NUMBER: _builtins.int
     ALLOWLISTED_SKUS_FIELD_NUMBER: _builtins.int
+    PROHIBITED_PAID_BADGES_FIELD_NUMBER: _builtins.int
     @_builtins.property
     def prohibited_paid_items(self) -> _containers.RepeatedScalarFieldContainer[Global___Item.ValueType]: ...
     @_builtins.property
-    def prohibited_paid_badges(self) -> _containers.RepeatedScalarFieldContainer[Global___HoloBadgeType.ValueType]: ...
-    @_builtins.property
     def allowlisted_skus(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+    @_builtins.property
+    def prohibited_paid_badges(self) -> _containers.RepeatedScalarFieldContainer[Global___HoloBadgeType.ValueType]: ...
     def __init__(
         self,
         *,
         prohibited_paid_items: _abc.Iterable[Global___Item.ValueType] | None = ...,
-        prohibited_paid_badges: _abc.Iterable[Global___HoloBadgeType.ValueType] | None = ...,
         allowlisted_skus: _abc.Iterable[_builtins.str] | None = ...,
+        prohibited_paid_badges: _abc.Iterable[Global___HoloBadgeType.ValueType] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -127766,6 +129396,28 @@ class ProposeRemoteTradeProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___ProposeRemoteTradeProto: _TypeAlias = ProposeRemoteTradeProto  # noqa: Y015
+
+@_typing.final
+class ProtosAdventureSyncDebugInfoProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    LATITUDE_FIELD_NUMBER: _builtins.int
+    LONGITUDE_FIELD_NUMBER: _builtins.int
+    latitude: _builtins.float
+    longitude: _builtins.float
+    def __init__(
+        self,
+        *,
+        latitude: _builtins.float = ...,
+        longitude: _builtins.float = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["latitude", b"latitude", "longitude", b"longitude"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ProtosAdventureSyncDebugInfoProto: _TypeAlias = ProtosAdventureSyncDebugInfoProto  # noqa: Y015
 
 @_typing.final
 class ProximityContact(_message.Message):
@@ -127895,6 +129547,7 @@ class ProxyResponseProto(_message.Message):
         ACCESS_DENIED: ProxyResponseProto._Status.ValueType  # 8
         TIMEOUT_ERROR: ProxyResponseProto._Status.ValueType  # 9
         RATE_LIMITED: ProxyResponseProto._Status.ValueType  # 10
+        ACCESS_BLOCKED: ProxyResponseProto._Status.ValueType  # 11
 
     class Status(_Status, metaclass=_StatusEnumTypeWrapper): ...
     UNSET: ProxyResponseProto.Status.ValueType  # 0
@@ -127908,6 +129561,7 @@ class ProxyResponseProto(_message.Message):
     ACCESS_DENIED: ProxyResponseProto.Status.ValueType  # 8
     TIMEOUT_ERROR: ProxyResponseProto.Status.ValueType  # 9
     RATE_LIMITED: ProxyResponseProto.Status.ValueType  # 10
+    ACCESS_BLOCKED: ProxyResponseProto.Status.ValueType  # 11
 
     STATUS_FIELD_NUMBER: _builtins.int
     ASSIGNED_HOST_FIELD_NUMBER: _builtins.int
@@ -127929,6 +129583,171 @@ class ProxyResponseProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___ProxyResponseProto: _TypeAlias = ProxyResponseProto  # noqa: Y015
+
+@_typing.final
+class PtFiveOutProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Status:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _StatusEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[PtFiveOutProto._Status.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: PtFiveOutProto._Status.ValueType  # 0
+        SUCCESS: PtFiveOutProto._Status.ValueType  # 1
+        ERROR: PtFiveOutProto._Status.ValueType  # 2
+
+    class Status(_Status, metaclass=_StatusEnumTypeWrapper): ...
+    UNSET: PtFiveOutProto.Status.ValueType  # 0
+    SUCCESS: PtFiveOutProto.Status.ValueType  # 1
+    ERROR: PtFiveOutProto.Status.ValueType  # 2
+
+    STATUS_FIELD_NUMBER: _builtins.int
+    status: Global___PtFiveOutProto.Status.ValueType
+    def __init__(
+        self,
+        *,
+        status: Global___PtFiveOutProto.Status.ValueType = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["status", b"status"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___PtFiveOutProto: _TypeAlias = PtFiveOutProto  # noqa: Y015
+
+@_typing.final
+class PtFiveProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    BATTLE_ID_FIELD_NUMBER: _builtins.int
+    SHOULD_AUTO_COMPLETE_FIELD_NUMBER: _builtins.int
+    battle_id: _builtins.str
+    should_auto_complete: _builtins.bool
+    def __init__(
+        self,
+        *,
+        battle_id: _builtins.str = ...,
+        should_auto_complete: _builtins.bool = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_id", b"battle_id", "should_auto_complete", b"should_auto_complete"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___PtFiveProto: _TypeAlias = PtFiveProto  # noqa: Y015
+
+@_typing.final
+class PtFourOutProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Status:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _StatusEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[PtFourOutProto._Status.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: PtFourOutProto._Status.ValueType  # 0
+        SUCCESS: PtFourOutProto._Status.ValueType  # 1
+        ERROR_GYM_NOT_FOUND: PtFourOutProto._Status.ValueType  # 2
+        ERROR_NOT_IN_RANGE: PtFourOutProto._Status.ValueType  # 3
+        ERROR: PtFourOutProto._Status.ValueType  # 4
+
+    class Status(_Status, metaclass=_StatusEnumTypeWrapper): ...
+    UNSET: PtFourOutProto.Status.ValueType  # 0
+    SUCCESS: PtFourOutProto.Status.ValueType  # 1
+    ERROR_GYM_NOT_FOUND: PtFourOutProto.Status.ValueType  # 2
+    ERROR_NOT_IN_RANGE: PtFourOutProto.Status.ValueType  # 3
+    ERROR: PtFourOutProto.Status.ValueType  # 4
+
+    RVN_CONNECTION_FIELD_NUMBER: _builtins.int
+    BATTLE_ID_FIELD_NUMBER: _builtins.int
+    SESSION_PLAYER_ID_FIELD_NUMBER: _builtins.int
+    STATUS_FIELD_NUMBER: _builtins.int
+    DEFENDER_POKEMON_DISPLAY_FIELD_NUMBER: _builtins.int
+    DEFENDER_TRAINER_NEUTRAL_AVATAR_FIELD_NUMBER: _builtins.int
+    battle_id: _builtins.str
+    session_player_id: _builtins.str
+    status: Global___PtFourOutProto.Status.ValueType
+    @_builtins.property
+    def rvn_connection(self) -> Global___RvnConnectionProto: ...
+    @_builtins.property
+    def defender_pokemon_display(self) -> Global___PokemonDisplayProto: ...
+    @_builtins.property
+    def defender_trainer_neutral_avatar(self) -> Global___PlayerNeutralAvatarProto: ...
+    def __init__(
+        self,
+        *,
+        rvn_connection: Global___RvnConnectionProto | None = ...,
+        battle_id: _builtins.str = ...,
+        session_player_id: _builtins.str = ...,
+        status: Global___PtFourOutProto.Status.ValueType = ...,
+        defender_pokemon_display: Global___PokemonDisplayProto | None = ...,
+        defender_trainer_neutral_avatar: Global___PlayerNeutralAvatarProto | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["defender_pokemon_display", b"defender_pokemon_display", "defender_trainer_neutral_avatar", b"defender_trainer_neutral_avatar", "rvn_connection", b"rvn_connection"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_id", b"battle_id", "defender_pokemon_display", b"defender_pokemon_display", "defender_trainer_neutral_avatar", b"defender_trainer_neutral_avatar", "rvn_connection", b"rvn_connection", "session_player_id", b"session_player_id", "status", b"status"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___PtFourOutProto: _TypeAlias = PtFourOutProto  # noqa: Y015
+
+@_typing.final
+class PtFourProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    @_typing.final
+    class Configs(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        TICKS_PER_TURN_FIELD_NUMBER: _builtins.int
+        QUICK_SWAP_COOLDOWN_TURNS_FIELD_NUMBER: _builtins.int
+        ticks_per_turn: _builtins.int
+        quick_swap_cooldown_turns: _builtins.int
+        def __init__(
+            self,
+            *,
+            ticks_per_turn: _builtins.int = ...,
+            quick_swap_cooldown_turns: _builtins.int = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["quick_swap_cooldown_turns", b"quick_swap_cooldown_turns", "ticks_per_turn", b"ticks_per_turn"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+    ROSTER_FIELD_NUMBER: _builtins.int
+    GYM_ID_FIELD_NUMBER: _builtins.int
+    GYM_LAT_DEGREES_FIELD_NUMBER: _builtins.int
+    GYM_LNG_DEGREES_FIELD_NUMBER: _builtins.int
+    CONFIGS_FIELD_NUMBER: _builtins.int
+    gym_id: _builtins.str
+    gym_lat_degrees: _builtins.float
+    gym_lng_degrees: _builtins.float
+    @_builtins.property
+    def roster(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
+    @_builtins.property
+    def configs(self) -> Global___PtFourProto.Configs: ...
+    def __init__(
+        self,
+        *,
+        roster: _abc.Iterable[_builtins.int] | None = ...,
+        gym_id: _builtins.str = ...,
+        gym_lat_degrees: _builtins.float = ...,
+        gym_lng_degrees: _builtins.float = ...,
+        configs: Global___PtFourProto.Configs | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["configs", b"configs"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["configs", b"configs", "gym_id", b"gym_id", "gym_lat_degrees", b"gym_lat_degrees", "gym_lng_degrees", b"gym_lng_degrees", "roster", b"roster"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___PtFourProto: _TypeAlias = PtFourProto  # noqa: Y015
 
 @_typing.final
 class PtcOAuthSettingsProto(_message.Message):
@@ -129511,8 +131330,10 @@ class QuestEncounterOutProto(_message.Message):
     CAPTURE_PROBABILITY_FIELD_NUMBER: _builtins.int
     ACTIVE_ITEM_FIELD_NUMBER: _builtins.int
     BACKGROUND_VISUAL_DETAIL_FIELD_NUMBER: _builtins.int
+    APPRAISAL_STAR_FIELD_NUMBER: _builtins.int
     result: Global___QuestEncounterOutProto.Result.ValueType
     active_item: Global___Item.ValueType
+    appraisal_star: _builtins.int
     @_builtins.property
     def pokemon(self) -> Global___PokemonProto: ...
     @_builtins.property
@@ -129527,10 +131348,11 @@ class QuestEncounterOutProto(_message.Message):
         capture_probability: Global___CaptureProbabilityProto | None = ...,
         active_item: Global___Item.ValueType = ...,
         background_visual_detail: Global___BackgroundVisualDetailProto | None = ...,
+        appraisal_star: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["background_visual_detail", b"background_visual_detail", "capture_probability", b"capture_probability", "pokemon", b"pokemon"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_item", b"active_item", "background_visual_detail", b"background_visual_detail", "capture_probability", b"capture_probability", "pokemon", b"pokemon", "result", b"result"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_item", b"active_item", "appraisal_star", b"appraisal_star", "background_visual_detail", b"background_visual_detail", "capture_probability", b"capture_probability", "pokemon", b"pokemon", "result", b"result"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -129700,6 +131522,7 @@ class QuestHeaderDisplayProto(_message.Message):
         QUEST_HEADER_FEATURE_TGR: QuestHeaderDisplayProto._QuestHeaderFeatureName.ValueType  # 5
         QUEST_HEADER_FEATURE_ROUTES: QuestHeaderDisplayProto._QuestHeaderFeatureName.ValueType  # 6
         QUEST_HEADER_FEATURE_LEVEL_UP: QuestHeaderDisplayProto._QuestHeaderFeatureName.ValueType  # 7
+        QUEST_HEADER_FEATURE_PGP_PLUS: QuestHeaderDisplayProto._QuestHeaderFeatureName.ValueType  # 8
 
     class QuestHeaderFeatureName(_QuestHeaderFeatureName, metaclass=_QuestHeaderFeatureNameEnumTypeWrapper): ...
     QUEST_HEADER_FEATURE_UNSET: QuestHeaderDisplayProto.QuestHeaderFeatureName.ValueType  # 0
@@ -129710,16 +131533,17 @@ class QuestHeaderDisplayProto(_message.Message):
     QUEST_HEADER_FEATURE_TGR: QuestHeaderDisplayProto.QuestHeaderFeatureName.ValueType  # 5
     QUEST_HEADER_FEATURE_ROUTES: QuestHeaderDisplayProto.QuestHeaderFeatureName.ValueType  # 6
     QUEST_HEADER_FEATURE_LEVEL_UP: QuestHeaderDisplayProto.QuestHeaderFeatureName.ValueType  # 7
+    QUEST_HEADER_FEATURE_PGP_PLUS: QuestHeaderDisplayProto.QuestHeaderFeatureName.ValueType  # 8
 
     CATEGORY_FIELD_NUMBER: _builtins.int
     FEATURE_NAME_FIELD_NUMBER: _builtins.int
     POKEMON_SPECIES_FIELD_NUMBER: _builtins.int
-    QUESTHEADERTITLEKEY_FIELD_NUMBER: _builtins.int
+    QUEST_HEADER_TITLE_KEY_FIELD_NUMBER: _builtins.int
     MASTERWORK_REWARD_ITEM_FIELD_NUMBER: _builtins.int
     category: Global___QuestHeaderDisplayProto.QuestHeaderCategory.ValueType
     feature_name: Global___QuestHeaderDisplayProto.QuestHeaderFeatureName.ValueType
     pokemon_species: _builtins.int
-    questHeaderTitleKey: _builtins.str
+    quest_header_title_key: _builtins.str
     masterwork_reward_item: Global___Item.ValueType
     def __init__(
         self,
@@ -129727,12 +131551,12 @@ class QuestHeaderDisplayProto(_message.Message):
         category: Global___QuestHeaderDisplayProto.QuestHeaderCategory.ValueType = ...,
         feature_name: Global___QuestHeaderDisplayProto.QuestHeaderFeatureName.ValueType = ...,
         pokemon_species: _builtins.int = ...,
-        questHeaderTitleKey: _builtins.str = ...,
+        quest_header_title_key: _builtins.str = ...,
         masterwork_reward_item: Global___Item.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["category", b"category", "feature_name", b"feature_name", "masterwork_reward_item", b"masterwork_reward_item", "pokemon_species", b"pokemon_species", "questHeaderTitleKey", b"questHeaderTitleKey"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["category", b"category", "feature_name", b"feature_name", "masterwork_reward_item", b"masterwork_reward_item", "pokemon_species", b"pokemon_species", "quest_header_title_key", b"quest_header_title_key"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -131287,6 +133111,7 @@ class RaidEncounterProto(_message.Message):
     RAID_BALL_FIELD_NUMBER: _builtins.int
     APPLIED_BONUS_FIELD_NUMBER: _builtins.int
     APPRAISAL_STAR_FIELD_NUMBER: _builtins.int
+    ACTIVE_ITEM_FIELD_NUMBER: _builtins.int
     encounter_id: _builtins.int
     spawnpoint_id: _builtins.str
     throws_remaining: _builtins.int
@@ -131295,6 +133120,7 @@ class RaidEncounterProto(_message.Message):
     is_event_legendary: _builtins.bool
     raid_ball: Global___Item.ValueType
     appraisal_star: _builtins.int
+    active_item: Global___Item.ValueType
     @_builtins.property
     def pokemon(self) -> Global___PokemonProto: ...
     @_builtins.property
@@ -131315,10 +133141,11 @@ class RaidEncounterProto(_message.Message):
         raid_ball: Global___Item.ValueType = ...,
         applied_bonus: _abc.Iterable[Global___AppliedBonusProto] | None = ...,
         appraisal_star: _builtins.int = ...,
+        active_item: Global___Item.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["capture_probabilities", b"capture_probabilities", "pokemon", b"pokemon"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["applied_bonus", b"applied_bonus", "appraisal_star", b"appraisal_star", "capture_probabilities", b"capture_probabilities", "encounter_id", b"encounter_id", "fort_id", b"fort_id", "is_event_legendary", b"is_event_legendary", "pokemon", b"pokemon", "raid_ball", b"raid_ball", "raid_level", b"raid_level", "spawnpoint_id", b"spawnpoint_id", "throws_remaining", b"throws_remaining"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_item", b"active_item", "applied_bonus", b"applied_bonus", "appraisal_star", b"appraisal_star", "capture_probabilities", b"capture_probabilities", "encounter_id", b"encounter_id", "fort_id", b"fort_id", "is_event_legendary", b"is_event_legendary", "pokemon", b"pokemon", "raid_ball", b"raid_ball", "raid_level", b"raid_level", "spawnpoint_id", b"spawnpoint_id", "throws_remaining", b"throws_remaining"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -132747,6 +134574,63 @@ class ReassignPlayerProto(_message.Message):
 Global___ReassignPlayerProto: _TypeAlias = ReassignPlayerProto  # noqa: Y015
 
 @_typing.final
+class RecallArenaRosterOutProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Result:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ResultEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[RecallArenaRosterOutProto._Result.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: RecallArenaRosterOutProto._Result.ValueType  # 0
+        SUCCESS: RecallArenaRosterOutProto._Result.ValueType  # 1
+        ERROR_NOT_STATIONED: RecallArenaRosterOutProto._Result.ValueType  # 2
+        ERROR_ARENA_NOT_ACTIVE: RecallArenaRosterOutProto._Result.ValueType  # 3
+        ERROR_POI_INACCESSIBLE: RecallArenaRosterOutProto._Result.ValueType  # 4
+
+    class Result(_Result, metaclass=_ResultEnumTypeWrapper): ...
+    UNSET: RecallArenaRosterOutProto.Result.ValueType  # 0
+    SUCCESS: RecallArenaRosterOutProto.Result.ValueType  # 1
+    ERROR_NOT_STATIONED: RecallArenaRosterOutProto.Result.ValueType  # 2
+    ERROR_ARENA_NOT_ACTIVE: RecallArenaRosterOutProto.Result.ValueType  # 3
+    ERROR_POI_INACCESSIBLE: RecallArenaRosterOutProto.Result.ValueType  # 4
+
+    RESULT_FIELD_NUMBER: _builtins.int
+    result: Global___RecallArenaRosterOutProto.Result.ValueType
+    def __init__(
+        self,
+        *,
+        result: Global___RecallArenaRosterOutProto.Result.ValueType = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["result", b"result"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___RecallArenaRosterOutProto: _TypeAlias = RecallArenaRosterOutProto  # noqa: Y015
+
+@_typing.final
+class RecallArenaRosterProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    FORT_ID_FIELD_NUMBER: _builtins.int
+    fort_id: _builtins.str
+    def __init__(
+        self,
+        *,
+        fort_id: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["fort_id", b"fort_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___RecallArenaRosterProto: _TypeAlias = RecallArenaRosterProto  # noqa: Y015
+
+@_typing.final
 class RecallRouteDraftOutProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -133787,19 +135671,22 @@ class RegionalPbsClientConfigOptions(_message.Message):
         GET_STATE_TIMEOUT_MS_FIELD_NUMBER: _builtins.int
         MIN_GET_STATE_RETRY_DELAY_MS_FIELD_NUMBER: _builtins.int
         MAX_GET_STATE_RETRY_DELAY_MS_FIELD_NUMBER: _builtins.int
+        USE_WEBSOCKET_FIELD_NUMBER: _builtins.int
         get_state_timeout_ms: _builtins.int
         min_get_state_retry_delay_ms: _builtins.int
         max_get_state_retry_delay_ms: _builtins.int
+        use_websocket: _builtins.bool
         def __init__(
             self,
             *,
             get_state_timeout_ms: _builtins.int = ...,
             min_get_state_retry_delay_ms: _builtins.int = ...,
             max_get_state_retry_delay_ms: _builtins.int = ...,
+            use_websocket: _builtins.bool = ...,
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["get_state_timeout_ms", b"get_state_timeout_ms", "max_get_state_retry_delay_ms", b"max_get_state_retry_delay_ms", "min_get_state_retry_delay_ms", b"min_get_state_retry_delay_ms"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["get_state_timeout_ms", b"get_state_timeout_ms", "max_get_state_retry_delay_ms", b"max_get_state_retry_delay_ms", "min_get_state_retry_delay_ms", b"min_get_state_retry_delay_ms", "use_websocket", b"use_websocket"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -136458,21 +138345,6 @@ class Room(_message.Message):
 Global___Room: _TypeAlias = Room  # noqa: Y015
 
 @_typing.final
-class RotateEuler(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-
-    def __init__(
-        self,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    def WhichOneof(self, oneof_group: _Never) -> None: ...
-
-Global___RotateEuler: _TypeAlias = RotateEuler  # noqa: Y015
-
-@_typing.final
 class RotateGuestLoginSecretTokenRequestProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -136606,10 +138478,12 @@ class RotatingSpawnEncounterProto(_message.Message):
     SPAWNPOINT_ID_FIELD_NUMBER: _builtins.int
     PLAYER_LAT_DEGREES_FIELD_NUMBER: _builtins.int
     PLAYER_LNG_DEGREES_FIELD_NUMBER: _builtins.int
+    POKEDEX_ID_FIELD_NUMBER: _builtins.int
     encounter_id: _builtins.int
     spawnpoint_id: _builtins.str
     player_lat_degrees: _builtins.float
     player_lng_degrees: _builtins.float
+    pokedex_id: Global___HoloPokemonId.ValueType
     def __init__(
         self,
         *,
@@ -136617,10 +138491,11 @@ class RotatingSpawnEncounterProto(_message.Message):
         spawnpoint_id: _builtins.str = ...,
         player_lat_degrees: _builtins.float = ...,
         player_lng_degrees: _builtins.float = ...,
+        pokedex_id: Global___HoloPokemonId.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["encounter_id", b"encounter_id", "player_lat_degrees", b"player_lat_degrees", "player_lng_degrees", b"player_lng_degrees", "spawnpoint_id", b"spawnpoint_id"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["encounter_id", b"encounter_id", "player_lat_degrees", b"player_lat_degrees", "player_lng_degrees", b"player_lng_degrees", "pokedex_id", b"pokedex_id", "spawnpoint_id", b"spawnpoint_id"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -137676,9 +139551,9 @@ class RoutePlaySettingsProto(_message.Message):
     PINS_VISIBLE_FOR_PLAY_FIELD_NUMBER: _builtins.int
     ENABLE_ROUTE_RATING_DETAILS_FIELD_NUMBER: _builtins.int
     OB_INT32_FIELD_NUMBER: _builtins.int
-    ITEM_REWARD_PARTIAL_COMPLETION_THRESHOLD_FIELD_NUMBER: _builtins.int
-    OB_FLOAT_2_FIELD_NUMBER: _builtins.int
     OB_FLOAT_3_FIELD_NUMBER: _builtins.int
+    OB_FLOAT_2_FIELD_NUMBER: _builtins.int
+    ITEM_REWARD_PARTIAL_COMPLETION_THRESHOLD_FIELD_NUMBER: _builtins.int
     OB_BOOL_4_FIELD_NUMBER: _builtins.int
     min_player_level: _builtins.int
     route_cooldown_minutes: _builtins.int
@@ -137701,12 +139576,11 @@ class RoutePlaySettingsProto(_message.Message):
     enable_route_rating_details: _builtins.bool
     ob_int32: _builtins.int
     """TODO:/ not in apk"""
-    item_reward_partial_completion_threshold: _builtins.float
+    ob_float_3: _builtins.float
     """TODO:/ not in apk"""
     ob_float_2: _builtins.float
     """TODO:/ not in apk"""
-    ob_float_3: _builtins.float
-    """TODO:/ not in apk"""
+    item_reward_partial_completion_threshold: _builtins.float
     ob_bool_4: _builtins.bool
     """TODO:/ not in apk"""
     @_builtins.property
@@ -137744,9 +139618,9 @@ class RoutePlaySettingsProto(_message.Message):
         pins_visible_for_play: _builtins.bool = ...,
         enable_route_rating_details: _builtins.bool = ...,
         ob_int32: _builtins.int = ...,
-        item_reward_partial_completion_threshold: _builtins.float = ...,
-        ob_float_2: _builtins.float = ...,
         ob_float_3: _builtins.float = ...,
+        ob_float_2: _builtins.float = ...,
+        item_reward_partial_completion_threshold: _builtins.float = ...,
         ob_bool_4: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
@@ -138768,21 +140642,6 @@ class RpcLatencyEvent(_message.Message):
 Global___RpcLatencyEvent: _TypeAlias = RpcLatencyEvent  # noqa: Y015
 
 @_typing.final
-class RpcPlaybackService(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-
-    def __init__(
-        self,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    def WhichOneof(self, oneof_group: _Never) -> None: ...
-
-Global___RpcPlaybackService: _TypeAlias = RpcPlaybackService  # noqa: Y015
-
-@_typing.final
 class RpcResponseTelemetry(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -138930,17 +140789,24 @@ class RvnConnectionProto(_message.Message):
 
     BASE_URI_FIELD_NUMBER: _builtins.int
     TOKEN_FIELD_NUMBER: _builtins.int
+    PRIVATE_URL_FIELD_NUMBER: _builtins.int
+    WEBSOCKET_URI_FIELD_NUMBER: _builtins.int
     base_uri: _builtins.str
     token: _builtins.str
+    private_url: _builtins.str
+    """TODO: not in apk"""
+    websocket_uri: _builtins.str
     def __init__(
         self,
         *,
         base_uri: _builtins.str = ...,
         token: _builtins.str = ...,
+        private_url: _builtins.str = ...,
+        websocket_uri: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["base_uri", b"base_uri", "token", b"token"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["base_uri", b"base_uri", "private_url", b"private_url", "token", b"token", "websocket_uri", b"websocket_uri"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -139452,12 +141318,33 @@ Global___SavePlayerSnapshotOutProto: _TypeAlias = SavePlayerSnapshotOutProto  # 
 class SavePlayerSnapshotProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
+    class _SavePlayerSnapshotReason:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _SavePlayerSnapshotReasonEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[SavePlayerSnapshotProto._SavePlayerSnapshotReason.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: SavePlayerSnapshotProto._SavePlayerSnapshotReason.ValueType  # 0
+        BUDDY_SET: SavePlayerSnapshotProto._SavePlayerSnapshotReason.ValueType  # 1
+        BUDDY_EVOLVED: SavePlayerSnapshotProto._SavePlayerSnapshotReason.ValueType  # 2
+        AVATAR_CHANGED: SavePlayerSnapshotProto._SavePlayerSnapshotReason.ValueType  # 3
+
+    class SavePlayerSnapshotReason(_SavePlayerSnapshotReason, metaclass=_SavePlayerSnapshotReasonEnumTypeWrapper): ...
+    UNSET: SavePlayerSnapshotProto.SavePlayerSnapshotReason.ValueType  # 0
+    BUDDY_SET: SavePlayerSnapshotProto.SavePlayerSnapshotReason.ValueType  # 1
+    BUDDY_EVOLVED: SavePlayerSnapshotProto.SavePlayerSnapshotReason.ValueType  # 2
+    AVATAR_CHANGED: SavePlayerSnapshotProto.SavePlayerSnapshotReason.ValueType  # 3
+
+    REASON_FIELD_NUMBER: _builtins.int
+    reason: Global___SavePlayerSnapshotProto.SavePlayerSnapshotReason.ValueType
     def __init__(
         self,
+        *,
+        reason: Global___SavePlayerSnapshotProto.SavePlayerSnapshotReason.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["reason", b"reason"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -141929,6 +143816,7 @@ class SettingsOverrideRuleProto(_message.Message):
     SEMANTICS_FRAME_RATE_FIELD_NUMBER: _builtins.int
     FORCE_DISABLE_LAST_POKEMON_CAUGHT_FIELD_NUMBER: _builtins.int
     VPS_ENABLED_FIELD_NUMBER: _builtins.int
+    DENY_ALL_AR_FEATURES_FIELD_NUMBER: _builtins.int
     rule_type: Global___SettingsOverrideRuleProto.RuleType.ValueType
     sort_order: _builtins.int
     rule_value: _builtins.str
@@ -141944,6 +143832,7 @@ class SettingsOverrideRuleProto(_message.Message):
     semantics_frame_rate: _builtins.int
     force_disable_last_pokemon_caught: Global___SettingsOverrideRuleProto.OcclusionStatus.ValueType
     vps_enabled: Global___SettingsOverrideRuleProto.OcclusionStatus.ValueType
+    deny_all_ar_features: Global___SettingsOverrideRuleProto.OcclusionStatus.ValueType
     def __init__(
         self,
         *,
@@ -141962,10 +143851,11 @@ class SettingsOverrideRuleProto(_message.Message):
         semantics_frame_rate: _builtins.int = ...,
         force_disable_last_pokemon_caught: Global___SettingsOverrideRuleProto.OcclusionStatus.ValueType = ...,
         vps_enabled: Global___SettingsOverrideRuleProto.OcclusionStatus.ValueType = ...,
+        deny_all_ar_features: Global___SettingsOverrideRuleProto.OcclusionStatus.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["force_disable_last_pokemon_caught", b"force_disable_last_pokemon_caught", "fused_depth_enabled", b"fused_depth_enabled", "meshing_enabled", b"meshing_enabled", "meshing_frame_rate", b"meshing_frame_rate", "meshing_max_distance_m", b"meshing_max_distance_m", "meshing_voxel_size_m", b"meshing_voxel_size_m", "occlusion_default_on", b"occlusion_default_on", "occlusion_enabled", b"occlusion_enabled", "occlusion_frame_rate", b"occlusion_frame_rate", "rule_type", b"rule_type", "rule_value", b"rule_value", "semantics_enabled", b"semantics_enabled", "semantics_frame_rate", b"semantics_frame_rate", "sort_order", b"sort_order", "vps_enabled", b"vps_enabled"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["deny_all_ar_features", b"deny_all_ar_features", "force_disable_last_pokemon_caught", b"force_disable_last_pokemon_caught", "fused_depth_enabled", b"fused_depth_enabled", "meshing_enabled", b"meshing_enabled", "meshing_frame_rate", b"meshing_frame_rate", "meshing_max_distance_m", b"meshing_max_distance_m", "meshing_voxel_size_m", b"meshing_voxel_size_m", "occlusion_default_on", b"occlusion_default_on", "occlusion_enabled", b"occlusion_enabled", "occlusion_frame_rate", b"occlusion_frame_rate", "rule_type", b"rule_type", "rule_value", b"rule_value", "semantics_enabled", b"semantics_enabled", "semantics_frame_rate", b"semantics_frame_rate", "sort_order", b"sort_order", "vps_enabled", b"vps_enabled"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -143339,21 +145229,6 @@ class SillouetteObfuscationGroup(_message.Message):
 Global___SillouetteObfuscationGroup: _TypeAlias = SillouetteObfuscationGroup  # noqa: Y015
 
 @_typing.final
-class SinkProviderData(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-
-    def __init__(
-        self,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    def WhichOneof(self, oneof_group: _Never) -> None: ...
-
-Global___SinkProviderData: _TypeAlias = SinkProviderData  # noqa: Y015
-
-@_typing.final
 class SizeRecordBreakTelemetry(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -144525,6 +146400,11 @@ class SoftSfidaSettingsProto(_message.Message):
     ENABLE_PERIODIC_WORK_REQUEST_FIELD_NUMBER: _builtins.int
     PERIODIC_WORK_REPEAT_INTERVAL_MIN_FIELD_NUMBER: _builtins.int
     ENABLE_ACTIVITY_TRANSITION_FIELD_NUMBER: _builtins.int
+    UNINTERACTABLE_CAPTURE_DELAY_FIELD_NUMBER: _builtins.int
+    ENABLE_PERSISTENT_AUTH_SESSION_FIELD_NUMBER: _builtins.int
+    ANDROID_LOCATION_UPDATE_TIME_INTERVAL_MS_FIELD_NUMBER: _builtins.int
+    ANDROID_LOCATION_UPDATE_MIN_DISTANCE_M_FIELD_NUMBER: _builtins.int
+    ANDROID_LOCATION_UPDATE_PRIORITY_FIELD_NUMBER: _builtins.int
     enable: _builtins.bool
     enable_forground: _builtins.bool
     enable_recap: _builtins.bool
@@ -144541,6 +146421,11 @@ class SoftSfidaSettingsProto(_message.Message):
     enable_periodic_work_request: _builtins.bool
     periodic_work_repeat_interval_min: _builtins.int
     enable_activity_transition: _builtins.bool
+    uninteractable_capture_delay: _builtins.float
+    enable_persistent_auth_session: _builtins.bool
+    android_location_update_time_interval_ms: _builtins.int
+    android_location_update_min_distance_m: _builtins.int
+    android_location_update_priority: _builtins.int
     def __init__(
         self,
         *,
@@ -144560,10 +146445,15 @@ class SoftSfidaSettingsProto(_message.Message):
         enable_periodic_work_request: _builtins.bool = ...,
         periodic_work_repeat_interval_min: _builtins.int = ...,
         enable_activity_transition: _builtins.bool = ...,
+        uninteractable_capture_delay: _builtins.float = ...,
+        enable_persistent_auth_session: _builtins.bool = ...,
+        android_location_update_time_interval_ms: _builtins.int = ...,
+        android_location_update_min_distance_m: _builtins.int = ...,
+        android_location_update_priority: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["catch_action_delay_ms", b"catch_action_delay_ms", "enable", b"enable", "enable_activity_transition", b"enable_activity_transition", "enable_background_location_updates", b"enable_background_location_updates", "enable_foreground_ftue", b"enable_foreground_ftue", "enable_forground", b"enable_forground", "enable_periodic_work_request", b"enable_periodic_work_request", "enable_recap", b"enable_recap", "geofence_size_m", b"geofence_size_m", "logging_level", b"logging_level", "marked_capture_delay", b"marked_capture_delay", "marked_capture_delay_pokestop", b"marked_capture_delay_pokestop", "min_player_level", b"min_player_level", "periodic_work_repeat_interval_min", b"periodic_work_repeat_interval_min", "reserved_geofence_count", b"reserved_geofence_count", "spin_action_delay_ms", b"spin_action_delay_ms"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["android_location_update_min_distance_m", b"android_location_update_min_distance_m", "android_location_update_priority", b"android_location_update_priority", "android_location_update_time_interval_ms", b"android_location_update_time_interval_ms", "catch_action_delay_ms", b"catch_action_delay_ms", "enable", b"enable", "enable_activity_transition", b"enable_activity_transition", "enable_background_location_updates", b"enable_background_location_updates", "enable_foreground_ftue", b"enable_foreground_ftue", "enable_forground", b"enable_forground", "enable_periodic_work_request", b"enable_periodic_work_request", "enable_persistent_auth_session", b"enable_persistent_auth_session", "enable_recap", b"enable_recap", "geofence_size_m", b"geofence_size_m", "logging_level", b"logging_level", "marked_capture_delay", b"marked_capture_delay", "marked_capture_delay_pokestop", b"marked_capture_delay_pokestop", "min_player_level", b"min_player_level", "periodic_work_repeat_interval_min", b"periodic_work_repeat_interval_min", "reserved_geofence_count", b"reserved_geofence_count", "spin_action_delay_ms", b"spin_action_delay_ms", "uninteractable_capture_delay", b"uninteractable_capture_delay"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -144847,27 +146737,27 @@ class SourdoughMoveMappingProto(_message.Message):
     POKEMON_ID_FIELD_NUMBER: _builtins.int
     FORM_FIELD_NUMBER: _builtins.int
     MOVE_FIELD_NUMBER: _builtins.int
-    OPTIONAL_BMOVE_OVERRIDE_FIELD_NUMBER: _builtins.int
-    OPTIONAL_CMOVE_OVERRIDE_FIELD_NUMBER: _builtins.int
+    OPTIONAL_B_MOVE_OVERRIDE_FIELD_NUMBER: _builtins.int
+    OPTIONAL_C_MOVE_OVERRIDE_FIELD_NUMBER: _builtins.int
     pokemon_id: Global___HoloPokemonId.ValueType
     form: Global___PokemonDisplayProto.Form.ValueType
     move: Global___HoloPokemonMove.ValueType
     @_builtins.property
-    def optional_bmove_override(self) -> Global___OptionalMoveOverrideProto: ...
+    def optional_b_move_override(self) -> Global___OptionalMoveOverrideProto: ...
     @_builtins.property
-    def optional_cmove_override(self) -> Global___OptionalMoveOverrideProto: ...
+    def optional_c_move_override(self) -> Global___OptionalMoveOverrideProto: ...
     def __init__(
         self,
         *,
         pokemon_id: Global___HoloPokemonId.ValueType = ...,
         form: Global___PokemonDisplayProto.Form.ValueType = ...,
         move: Global___HoloPokemonMove.ValueType = ...,
-        optional_bmove_override: Global___OptionalMoveOverrideProto | None = ...,
-        optional_cmove_override: Global___OptionalMoveOverrideProto | None = ...,
+        optional_b_move_override: Global___OptionalMoveOverrideProto | None = ...,
+        optional_c_move_override: Global___OptionalMoveOverrideProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["optional_bmove_override", b"optional_bmove_override", "optional_cmove_override", b"optional_cmove_override"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["optional_b_move_override", b"optional_b_move_override", "optional_c_move_override", b"optional_c_move_override"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["form", b"form", "move", b"move", "optional_bmove_override", b"optional_bmove_override", "optional_cmove_override", b"optional_cmove_override", "pokemon_id", b"pokemon_id"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["form", b"form", "move", b"move", "optional_b_move_override", b"optional_b_move_override", "optional_c_move_override", b"optional_c_move_override", "pokemon_id", b"pokemon_id"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -144987,6 +146877,7 @@ class SpawnDebugPokemonOutProto(_message.Message):
         ERROR_INVALID_WILD_DMAX: SpawnDebugPokemonOutProto._Result.ValueType  # 10
         ERROR_INVALID_HIDDEN_POKEMON: SpawnDebugPokemonOutProto._Result.ValueType  # 11
         ERROR_INVALID_HIDDEN_POKEMON_FORM: SpawnDebugPokemonOutProto._Result.ValueType  # 12
+        ERROR_INVALID_WEATHER_CONDITION: SpawnDebugPokemonOutProto._Result.ValueType  # 13
 
     class Result(_Result, metaclass=_ResultEnumTypeWrapper): ...
     UNSET: SpawnDebugPokemonOutProto.Result.ValueType  # 0
@@ -145002,6 +146893,7 @@ class SpawnDebugPokemonOutProto(_message.Message):
     ERROR_INVALID_WILD_DMAX: SpawnDebugPokemonOutProto.Result.ValueType  # 10
     ERROR_INVALID_HIDDEN_POKEMON: SpawnDebugPokemonOutProto.Result.ValueType  # 11
     ERROR_INVALID_HIDDEN_POKEMON_FORM: SpawnDebugPokemonOutProto.Result.ValueType  # 12
+    ERROR_INVALID_WEATHER_CONDITION: SpawnDebugPokemonOutProto.Result.ValueType  # 13
 
     RESULT_FIELD_NUMBER: _builtins.int
     result: Global___SpawnDebugPokemonOutProto.Result.ValueType
@@ -145038,6 +146930,9 @@ class SpawnDebugPokemonProto(_message.Message):
     INDIVIDUAL_STAMINA_OVERRIDE_USER_SPECIFIED_FIELD_NUMBER: _builtins.int
     HIDDEN_POKEMON_FIELD_NUMBER: _builtins.int
     HIDDEN_POKEMON_FORM_FIELD_NUMBER: _builtins.int
+    NUM_SPAWNS_FIELD_NUMBER: _builtins.int
+    WEATHER_CONDITION_FIELD_NUMBER: _builtins.int
+    WEATHER_CONDITION_OVERRIDE_USER_SPECIFIED_FIELD_NUMBER: _builtins.int
     pokemon: Global___HoloPokemonId.ValueType
     form: Global___PokemonDisplayProto.Form.ValueType
     alignment: Global___PokemonDisplayProto.Alignment.ValueType
@@ -145054,6 +146949,9 @@ class SpawnDebugPokemonProto(_message.Message):
     individual_stamina_override_user_specified: _builtins.bool
     hidden_pokemon: Global___HoloPokemonId.ValueType
     hidden_pokemon_form: Global___PokemonDisplayProto.Form.ValueType
+    num_spawns: _builtins.int
+    weather_condition: Global___GameplayWeatherProto.WeatherCondition.ValueType
+    weather_condition_override_user_specified: _builtins.bool
     def __init__(
         self,
         *,
@@ -145073,10 +146971,13 @@ class SpawnDebugPokemonProto(_message.Message):
         individual_stamina_override_user_specified: _builtins.bool = ...,
         hidden_pokemon: Global___HoloPokemonId.ValueType = ...,
         hidden_pokemon_form: Global___PokemonDisplayProto.Form.ValueType = ...,
+        num_spawns: _builtins.int = ...,
+        weather_condition: Global___GameplayWeatherProto.WeatherCondition.ValueType = ...,
+        weather_condition_override_user_specified: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["alignment", b"alignment", "costume", b"costume", "form", b"form", "gender", b"gender", "hidden_pokemon", b"hidden_pokemon", "hidden_pokemon_form", b"hidden_pokemon_form", "individual_attack_override_user_specified", b"individual_attack_override_user_specified", "individual_defense_override_user_specified", b"individual_defense_override_user_specified", "individual_stamina_override_user_specified", b"individual_stamina_override_user_specified", "is_shiny", b"is_shiny", "is_wild_dmax", b"is_wild_dmax", "iv_attack", b"iv_attack", "iv_defense", b"iv_defense", "iv_stamina", b"iv_stamina", "pokemon", b"pokemon", "size", b"size"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["alignment", b"alignment", "costume", b"costume", "form", b"form", "gender", b"gender", "hidden_pokemon", b"hidden_pokemon", "hidden_pokemon_form", b"hidden_pokemon_form", "individual_attack_override_user_specified", b"individual_attack_override_user_specified", "individual_defense_override_user_specified", b"individual_defense_override_user_specified", "individual_stamina_override_user_specified", b"individual_stamina_override_user_specified", "is_shiny", b"is_shiny", "is_wild_dmax", b"is_wild_dmax", "iv_attack", b"iv_attack", "iv_defense", b"iv_defense", "iv_stamina", b"iv_stamina", "num_spawns", b"num_spawns", "pokemon", b"pokemon", "size", b"size", "weather_condition", b"weather_condition", "weather_condition_override_user_specified", b"weather_condition_override_user_specified"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -145245,14 +147146,11 @@ class SpecialEggSettingsProto(_message.Message):
     MIN_LEVEL_FIELD_NUMBER: _builtins.int
     MAP_ICON_ENABLED_FIELD_NUMBER: _builtins.int
     XP_REWARD_FIELD_NUMBER: _builtins.int
-    UNK_INT_FIELD_NUMBER: _builtins.int
     UNK_INT_OR_BOOL_FIELD_NUMBER: _builtins.int
     enabled: _builtins.bool
     min_level: _builtins.int
     map_icon_enabled: _builtins.bool
     xp_reward: _builtins.int
-    unk_int: _builtins.int
-    """TODO: not in apk"""
     unk_int_or_bool: _builtins.int
     """TODO: not in apk"""
     def __init__(
@@ -145262,12 +147160,11 @@ class SpecialEggSettingsProto(_message.Message):
         min_level: _builtins.int = ...,
         map_icon_enabled: _builtins.bool = ...,
         xp_reward: _builtins.int = ...,
-        unk_int: _builtins.int = ...,
         unk_int_or_bool: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["enabled", b"enabled", "map_icon_enabled", b"map_icon_enabled", "min_level", b"min_level", "unk_int", b"unk_int", "unk_int_or_bool", b"unk_int_or_bool", "xp_reward", b"xp_reward"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["enabled", b"enabled", "map_icon_enabled", b"map_icon_enabled", "min_level", b"min_level", "unk_int_or_bool", b"unk_int_or_bool", "xp_reward", b"xp_reward"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -145845,6 +147742,8 @@ class StampCollectionDisplayProto(_message.Message):
     FINALE_PANEL_DESC_KEY_FIELD_NUMBER: _builtins.int
     FINALE_PANEL_DESC_LINK_URL_FIELD_NUMBER: _builtins.int
     LOCK_SECTION_MAP_LINK_URL_FIELD_NUMBER: _builtins.int
+    UNSTAMPED_POI_DECORATION_COLOR_OVERRIDE_FIELD_NUMBER: _builtins.int
+    STAMPED_POI_DECORATION_COLOR_OVERRIDE_FIELD_NUMBER: _builtins.int
     list_title_key: _builtins.str
     list_image_url: _builtins.str
     header_image_url: _builtins.str
@@ -145864,6 +147763,8 @@ class StampCollectionDisplayProto(_message.Message):
     finale_panel_desc_key: _builtins.str
     finale_panel_desc_link_url: _builtins.str
     lock_section_map_link_url: _builtins.str
+    unstamped_poi_decoration_color_override: _builtins.str
+    stamped_poi_decoration_color_override: _builtins.str
     @_builtins.property
     def category_displays(self) -> _containers.RepeatedCompositeFieldContainer[Global___StampCollectionDisplayProto.StampCategoryDisplayProto]: ...
     def __init__(
@@ -145889,10 +147790,12 @@ class StampCollectionDisplayProto(_message.Message):
         finale_panel_desc_key: _builtins.str = ...,
         finale_panel_desc_link_url: _builtins.str = ...,
         lock_section_map_link_url: _builtins.str = ...,
+        unstamped_poi_decoration_color_override: _builtins.str = ...,
+        stamped_poi_decoration_color_override: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["background_image_url", b"background_image_url", "category_displays", b"category_displays", "collection_web_info_url_key", b"collection_web_info_url_key", "finale_panel_badge_image_url", b"finale_panel_badge_image_url", "finale_panel_banner_key", b"finale_panel_banner_key", "finale_panel_desc_key", b"finale_panel_desc_key", "finale_panel_desc_link_url", b"finale_panel_desc_link_url", "finale_panel_enabled", b"finale_panel_enabled", "finale_panel_header_image_url", b"finale_panel_header_image_url", "header_image_url", b"header_image_url", "list_image_url", b"list_image_url", "list_title_key", b"list_title_key", "lock_section_map_link_url", b"lock_section_map_link_url", "stamp_info_details_description_key", b"stamp_info_details_description_key", "stamp_info_finale_where_description_key", b"stamp_info_finale_where_description_key", "stamp_info_rewards_description_key", b"stamp_info_rewards_description_key", "stamp_info_subheader_description_key", b"stamp_info_subheader_description_key", "stamp_info_where_description_key", b"stamp_info_where_description_key", "stamp_panel_header_key", b"stamp_panel_header_key", "uses_header_images", b"uses_header_images"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["background_image_url", b"background_image_url", "category_displays", b"category_displays", "collection_web_info_url_key", b"collection_web_info_url_key", "finale_panel_badge_image_url", b"finale_panel_badge_image_url", "finale_panel_banner_key", b"finale_panel_banner_key", "finale_panel_desc_key", b"finale_panel_desc_key", "finale_panel_desc_link_url", b"finale_panel_desc_link_url", "finale_panel_enabled", b"finale_panel_enabled", "finale_panel_header_image_url", b"finale_panel_header_image_url", "header_image_url", b"header_image_url", "list_image_url", b"list_image_url", "list_title_key", b"list_title_key", "lock_section_map_link_url", b"lock_section_map_link_url", "stamp_info_details_description_key", b"stamp_info_details_description_key", "stamp_info_finale_where_description_key", b"stamp_info_finale_where_description_key", "stamp_info_rewards_description_key", b"stamp_info_rewards_description_key", "stamp_info_subheader_description_key", b"stamp_info_subheader_description_key", "stamp_info_where_description_key", b"stamp_info_where_description_key", "stamp_panel_header_key", b"stamp_panel_header_key", "stamped_poi_decoration_color_override", b"stamped_poi_decoration_color_override", "unstamped_poi_decoration_color_override", b"unstamped_poi_decoration_color_override", "uses_header_images", b"uses_header_images"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -146377,70 +148280,49 @@ class StartGymBattleOutProto(_message.Message):
         SUCCESS: StartGymBattleOutProto._Result.ValueType  # 1
         ERROR_GYM_NOT_FOUND: StartGymBattleOutProto._Result.ValueType  # 2
         ERROR_GYM_NEUTRAL: StartGymBattleOutProto._Result.ValueType  # 3
-        ERROR_GYM_WRONG_TEAM: StartGymBattleOutProto._Result.ValueType  # 4
-        ERROR_GYM_EMPTY: StartGymBattleOutProto._Result.ValueType  # 5
-        ERROR_INVALID_DEFENDER: StartGymBattleOutProto._Result.ValueType  # 6
-        ERROR_TRAINING_INVALID_ATTACKER_COUNT: StartGymBattleOutProto._Result.ValueType  # 7
-        ERROR_ALL_POKEMON_FAINTED: StartGymBattleOutProto._Result.ValueType  # 8
-        ERROR_TOO_MANY_BATTLES: StartGymBattleOutProto._Result.ValueType  # 9
-        ERROR_TOO_MANY_PLAYERS: StartGymBattleOutProto._Result.ValueType  # 10
-        ERROR_GYM_BATTLE_LOCKOUT: StartGymBattleOutProto._Result.ValueType  # 11
-        ERROR_PLAYER_BELOW_MINIMUM_LEVEL: StartGymBattleOutProto._Result.ValueType  # 12
-        ERROR_NOT_IN_RANGE: StartGymBattleOutProto._Result.ValueType  # 13
-        ERROR_POI_INACCESSIBLE: StartGymBattleOutProto._Result.ValueType  # 14
+        ERROR_GYM_EMPTY: StartGymBattleOutProto._Result.ValueType  # 4
+        ERROR_GYM_WRONG_TEAM: StartGymBattleOutProto._Result.ValueType  # 5
+        ERROR_BATTLE_ALREADY_COMPLETED: StartGymBattleOutProto._Result.ValueType  # 6
+        ERROR_ALL_POKEMON_FAINTED: StartGymBattleOutProto._Result.ValueType  # 7
+        ERROR_PLAYER_BELOW_MINIMUM_LEVEL: StartGymBattleOutProto._Result.ValueType  # 8
+        ERROR_NOT_IN_RANGE: StartGymBattleOutProto._Result.ValueType  # 9
+        ERROR_POI_INACCESSIBLE: StartGymBattleOutProto._Result.ValueType  # 10
+        ERROR_RAID_ACTIVE: StartGymBattleOutProto._Result.ValueType  # 11
+        ERROR_RVN_CONNECTION: StartGymBattleOutProto._Result.ValueType  # 12
+        ERROR_GVN_DISABLED: StartGymBattleOutProto._Result.ValueType  # 13
+        ERROR: StartGymBattleOutProto._Result.ValueType  # 14
 
     class Result(_Result, metaclass=_ResultEnumTypeWrapper): ...
     UNSET: StartGymBattleOutProto.Result.ValueType  # 0
     SUCCESS: StartGymBattleOutProto.Result.ValueType  # 1
     ERROR_GYM_NOT_FOUND: StartGymBattleOutProto.Result.ValueType  # 2
     ERROR_GYM_NEUTRAL: StartGymBattleOutProto.Result.ValueType  # 3
-    ERROR_GYM_WRONG_TEAM: StartGymBattleOutProto.Result.ValueType  # 4
-    ERROR_GYM_EMPTY: StartGymBattleOutProto.Result.ValueType  # 5
-    ERROR_INVALID_DEFENDER: StartGymBattleOutProto.Result.ValueType  # 6
-    ERROR_TRAINING_INVALID_ATTACKER_COUNT: StartGymBattleOutProto.Result.ValueType  # 7
-    ERROR_ALL_POKEMON_FAINTED: StartGymBattleOutProto.Result.ValueType  # 8
-    ERROR_TOO_MANY_BATTLES: StartGymBattleOutProto.Result.ValueType  # 9
-    ERROR_TOO_MANY_PLAYERS: StartGymBattleOutProto.Result.ValueType  # 10
-    ERROR_GYM_BATTLE_LOCKOUT: StartGymBattleOutProto.Result.ValueType  # 11
-    ERROR_PLAYER_BELOW_MINIMUM_LEVEL: StartGymBattleOutProto.Result.ValueType  # 12
-    ERROR_NOT_IN_RANGE: StartGymBattleOutProto.Result.ValueType  # 13
-    ERROR_POI_INACCESSIBLE: StartGymBattleOutProto.Result.ValueType  # 14
+    ERROR_GYM_EMPTY: StartGymBattleOutProto.Result.ValueType  # 4
+    ERROR_GYM_WRONG_TEAM: StartGymBattleOutProto.Result.ValueType  # 5
+    ERROR_BATTLE_ALREADY_COMPLETED: StartGymBattleOutProto.Result.ValueType  # 6
+    ERROR_ALL_POKEMON_FAINTED: StartGymBattleOutProto.Result.ValueType  # 7
+    ERROR_PLAYER_BELOW_MINIMUM_LEVEL: StartGymBattleOutProto.Result.ValueType  # 8
+    ERROR_NOT_IN_RANGE: StartGymBattleOutProto.Result.ValueType  # 9
+    ERROR_POI_INACCESSIBLE: StartGymBattleOutProto.Result.ValueType  # 10
+    ERROR_RAID_ACTIVE: StartGymBattleOutProto.Result.ValueType  # 11
+    ERROR_RVN_CONNECTION: StartGymBattleOutProto.Result.ValueType  # 12
+    ERROR_GVN_DISABLED: StartGymBattleOutProto.Result.ValueType  # 13
+    ERROR: StartGymBattleOutProto.Result.ValueType  # 14
 
     RESULT_FIELD_NUMBER: _builtins.int
-    BATTLE_START_MS_FIELD_NUMBER: _builtins.int
-    BATTLE_END_MS_FIELD_NUMBER: _builtins.int
-    BATTLE_ID_FIELD_NUMBER: _builtins.int
-    DEFENDER_FIELD_NUMBER: _builtins.int
-    BATTLE_LOG_FIELD_NUMBER: _builtins.int
-    ATTACKER_FIELD_NUMBER: _builtins.int
-    BATTLE_FIELD_NUMBER: _builtins.int
+    GYM_BATTLE_DETAIL_FIELD_NUMBER: _builtins.int
     result: Global___StartGymBattleOutProto.Result.ValueType
-    battle_start_ms: _builtins.int
-    battle_end_ms: _builtins.int
-    battle_id: _builtins.str
     @_builtins.property
-    def defender(self) -> Global___BattleParticipantProto: ...
-    @_builtins.property
-    def battle_log(self) -> Global___BattleLogProto: ...
-    @_builtins.property
-    def attacker(self) -> Global___BattleParticipantProto: ...
-    @_builtins.property
-    def battle(self) -> Global___BattleProto: ...
+    def gym_battle_detail(self) -> Global___GymBattleDetailProto: ...
     def __init__(
         self,
         *,
         result: Global___StartGymBattleOutProto.Result.ValueType = ...,
-        battle_start_ms: _builtins.int = ...,
-        battle_end_ms: _builtins.int = ...,
-        battle_id: _builtins.str = ...,
-        defender: Global___BattleParticipantProto | None = ...,
-        battle_log: Global___BattleLogProto | None = ...,
-        attacker: Global___BattleParticipantProto | None = ...,
-        battle: Global___BattleProto | None = ...,
+        gym_battle_detail: Global___GymBattleDetailProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["attacker", b"attacker", "battle", b"battle", "battle_log", b"battle_log", "defender", b"defender"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["gym_battle_detail", b"gym_battle_detail"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["attacker", b"attacker", "battle", b"battle", "battle_end_ms", b"battle_end_ms", "battle_id", b"battle_id", "battle_log", b"battle_log", "battle_start_ms", b"battle_start_ms", "defender", b"defender", "result", b"result"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["gym_battle_detail", b"gym_battle_detail", "result", b"result"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -146452,13 +148334,11 @@ class StartGymBattleProto(_message.Message):
 
     GYM_ID_FIELD_NUMBER: _builtins.int
     ATTACKING_POKEMON_ID_FIELD_NUMBER: _builtins.int
-    DEFENDING_POKEMON_ID_FIELD_NUMBER: _builtins.int
-    PLAYER_LAT_DEGREES_FIELD_NUMBER: _builtins.int
-    PLAYER_LNG_DEGREES_FIELD_NUMBER: _builtins.int
+    PLAYER_JOIN_TIME_MS_FIELD_NUMBER: _builtins.int
+    BATTLE_ID_FIELD_NUMBER: _builtins.int
     gym_id: _builtins.str
-    defending_pokemon_id: _builtins.int
-    player_lat_degrees: _builtins.float
-    player_lng_degrees: _builtins.float
+    player_join_time_ms: _builtins.int
+    battle_id: _builtins.str
     @_builtins.property
     def attacking_pokemon_id(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     def __init__(
@@ -146466,13 +148346,12 @@ class StartGymBattleProto(_message.Message):
         *,
         gym_id: _builtins.str = ...,
         attacking_pokemon_id: _abc.Iterable[_builtins.int] | None = ...,
-        defending_pokemon_id: _builtins.int = ...,
-        player_lat_degrees: _builtins.float = ...,
-        player_lng_degrees: _builtins.float = ...,
+        player_join_time_ms: _builtins.int = ...,
+        battle_id: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["attacking_pokemon_id", b"attacking_pokemon_id", "defending_pokemon_id", b"defending_pokemon_id", "gym_id", b"gym_id", "player_lat_degrees", b"player_lat_degrees", "player_lng_degrees", b"player_lng_degrees"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["attacking_pokemon_id", b"attacking_pokemon_id", "battle_id", b"battle_id", "gym_id", b"gym_id", "player_join_time_ms", b"player_join_time_ms"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -147643,9 +149522,11 @@ class StatIncreaseAttributesProto(_message.Message):
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
     STATS_TO_INCREASE_LIMIT_FIELD_NUMBER: _builtins.int
+    ENABLE_ITEM_STACKING_FIELD_NUMBER: _builtins.int
     UNK_DATA_1_FIELD_NUMBER: _builtins.int
     UNK_DATA_2_FIELD_NUMBER: _builtins.int
     stats_to_increase_limit: _builtins.int
+    enable_item_stacking: _builtins.bool
     @_builtins.property
     def unk_data_1(self) -> _containers.RepeatedCompositeFieldContainer[Global___StatIncreaseAttributesProto.unkData]: ...
     @_builtins.property
@@ -147658,12 +149539,13 @@ class StatIncreaseAttributesProto(_message.Message):
         self,
         *,
         stats_to_increase_limit: _builtins.int = ...,
+        enable_item_stacking: _builtins.bool = ...,
         unk_data_1: _abc.Iterable[Global___StatIncreaseAttributesProto.unkData] | None = ...,
         unk_data_2: _abc.Iterable[Global___StatIncreaseAttributesProto.unkData] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["stats_to_increase_limit", b"stats_to_increase_limit", "unk_data_1", b"unk_data_1", "unk_data_2", b"unk_data_2"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["enable_item_stacking", b"enable_item_stacking", "stats_to_increase_limit", b"stats_to_increase_limit", "unk_data_1", b"unk_data_1", "unk_data_2", b"unk_data_2"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -147693,6 +149575,81 @@ class StatementOfReason(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___StatementOfReason: _TypeAlias = StatementOfReason  # noqa: Y015
+
+@_typing.final
+class StationArenaRosterOutProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Result:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ResultEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[StationArenaRosterOutProto._Result.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNSET: StationArenaRosterOutProto._Result.ValueType  # 0
+        SUCCESS: StationArenaRosterOutProto._Result.ValueType  # 1
+        ERROR_NOT_IN_RANGE: StationArenaRosterOutProto._Result.ValueType  # 2
+        ERROR_ARENA_NOT_ACTIVE: StationArenaRosterOutProto._Result.ValueType  # 3
+        ERROR_ALREADY_STATIONED: StationArenaRosterOutProto._Result.ValueType  # 4
+        ERROR_INVALID_POKEMON: StationArenaRosterOutProto._Result.ValueType  # 5
+        ERROR_POI_INACCESSIBLE: StationArenaRosterOutProto._Result.ValueType  # 6
+        ERROR_PLAYER_BELOW_MINIMUM_LEVEL: StationArenaRosterOutProto._Result.ValueType  # 7
+        ERROR_PLAYER_TEAM_INVALID: StationArenaRosterOutProto._Result.ValueType  # 8
+
+    class Result(_Result, metaclass=_ResultEnumTypeWrapper): ...
+    UNSET: StationArenaRosterOutProto.Result.ValueType  # 0
+    SUCCESS: StationArenaRosterOutProto.Result.ValueType  # 1
+    ERROR_NOT_IN_RANGE: StationArenaRosterOutProto.Result.ValueType  # 2
+    ERROR_ARENA_NOT_ACTIVE: StationArenaRosterOutProto.Result.ValueType  # 3
+    ERROR_ALREADY_STATIONED: StationArenaRosterOutProto.Result.ValueType  # 4
+    ERROR_INVALID_POKEMON: StationArenaRosterOutProto.Result.ValueType  # 5
+    ERROR_POI_INACCESSIBLE: StationArenaRosterOutProto.Result.ValueType  # 6
+    ERROR_PLAYER_BELOW_MINIMUM_LEVEL: StationArenaRosterOutProto.Result.ValueType  # 7
+    ERROR_PLAYER_TEAM_INVALID: StationArenaRosterOutProto.Result.ValueType  # 8
+
+    RESULT_FIELD_NUMBER: _builtins.int
+    result: Global___StationArenaRosterOutProto.Result.ValueType
+    def __init__(
+        self,
+        *,
+        result: Global___StationArenaRosterOutProto.Result.ValueType = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["result", b"result"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___StationArenaRosterOutProto: _TypeAlias = StationArenaRosterOutProto  # noqa: Y015
+
+@_typing.final
+class StationArenaRosterProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    FORT_ID_FIELD_NUMBER: _builtins.int
+    POKEMON_ID_FIELD_NUMBER: _builtins.int
+    FORT_LAT_DEGREES_FIELD_NUMBER: _builtins.int
+    FORT_LNG_DEGREES_FIELD_NUMBER: _builtins.int
+    fort_id: _builtins.str
+    fort_lat_degrees: _builtins.float
+    fort_lng_degrees: _builtins.float
+    @_builtins.property
+    def pokemon_id(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
+    def __init__(
+        self,
+        *,
+        fort_id: _builtins.str = ...,
+        pokemon_id: _abc.Iterable[_builtins.int] | None = ...,
+        fort_lat_degrees: _builtins.float = ...,
+        fort_lng_degrees: _builtins.float = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["fort_id", b"fort_id", "fort_lat_degrees", b"fort_lat_degrees", "fort_lng_degrees", b"fort_lng_degrees", "pokemon_id", b"pokemon_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___StationArenaRosterProto: _TypeAlias = StationArenaRosterProto  # noqa: Y015
 
 @_typing.final
 class StationCreateDetail(_message.Message):
@@ -148468,6 +150425,11 @@ class StyleShopSettingsProto(_message.Message):
     RECOMMENDED_ITEM_ICON_NAMES_FIELD_NUMBER: _builtins.int
     NEW_ITEM_TAGS_ENABLED_FIELD_NUMBER: _builtins.int
     entry_tooltip_config: Global___StyleShopSettingsProto.EntryTooltipConfig.ValueType
+    """TODO: next lines is maybe ok in next
+    repeated string recommended_item_icon_names = 3;
+    EntryTooltipConfig entry_tooltip_config = 4;
+    bool new_item_tags_enabled = 5;
+    """
     sets_enabled: _builtins.bool
     """TODO: not in apk"""
     new_item_tags_enabled: _builtins.bool
@@ -149724,8 +151686,8 @@ class TempEvoOverrideProto(_message.Message):
     SIZE_SETTINGS_FIELD_NUMBER: _builtins.int
     BUDDY_PORTRAIT_ROTATION_FIELD_NUMBER: _builtins.int
     SPECIAL_MOVE_FIELD_NUMBER: _builtins.int
-    LOCATION_CARD_OVERRIDE_FIELD_NUMBER: _builtins.int
     MIN_LEVEL_OVERRIDE_FOR_SPECIAL_MOVE_FIELD_NUMBER: _builtins.int
+    LOCATION_CARD_OVERRIDE_FIELD_NUMBER: _builtins.int
     temp_evo_id: Global___HoloTemporaryEvolutionId.ValueType
     average_height_m: _builtins.float
     average_weight_kg: _builtins.float
@@ -149737,7 +151699,6 @@ class TempEvoOverrideProto(_message.Message):
     raid_boss_distance_offset: _builtins.float
     special_move: Global___HoloPokemonMove.ValueType
     min_level_override_for_special_move: _builtins.int
-    """Maybe is field 19 need look"""
     @_builtins.property
     def stats(self) -> Global___PokemonStatsAttributesProto: ...
     @_builtins.property
@@ -149779,8 +151740,8 @@ class TempEvoOverrideProto(_message.Message):
         size_settings: Global___PokemonSizeSettingsProto | None = ...,
         buddy_portrait_rotation: _abc.Iterable[_builtins.float] | None = ...,
         special_move: Global___HoloPokemonMove.ValueType = ...,
-        location_card_override: Global___FormChangeLocationCardBasicSettingsProto | None = ...,
         min_level_override_for_special_move: _builtins.int = ...,
+        location_card_override: Global___FormChangeLocationCardBasicSettingsProto | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["camera", b"camera", "encounter", b"encounter", "location_card_override", b"location_card_override", "size_settings", b"size_settings", "stats", b"stats"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -149834,6 +151795,62 @@ class TempEvoResourceRewardProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___TempEvoResourceRewardProto: _TypeAlias = TempEvoResourceRewardProto  # noqa: Y015
+
+@_typing.final
+class TempEvoSpecialAttackBoost(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    @_typing.final
+    class TempEvoSpecialAttackBoostForBattleType(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        BATTLE_TYPE_FIELD_NUMBER: _builtins.int
+        MULTIPLIER_FIELD_NUMBER: _builtins.int
+        battle_type: Global___VNextBattleType.ValueType
+        multiplier: _builtins.float
+        def __init__(
+            self,
+            *,
+            battle_type: Global___VNextBattleType.ValueType = ...,
+            multiplier: _builtins.float = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_type", b"battle_type", "multiplier", b"multiplier"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+    GYMS_AND_RAIDS_MULTIPLIER_FIELD_NUMBER: _builtins.int
+    TRAINER_BATTLES_MULTIPLIER_FIELD_NUMBER: _builtins.int
+    BATTLE_BOOSTS_FIELD_NUMBER: _builtins.int
+    @_builtins.property
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def gyms_and_raids_multiplier(self) -> _builtins.float: ...
+    @gyms_and_raids_multiplier.setter
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def gyms_and_raids_multiplier(self, value: _builtins.float) -> None: ...
+    @_builtins.property
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def trainer_battles_multiplier(self) -> _builtins.float: ...
+    @trainer_battles_multiplier.setter
+    @_deprecated("""This field has been marked as deprecated using proto field options.""")
+    def trainer_battles_multiplier(self, value: _builtins.float) -> None: ...
+    @_builtins.property
+    def battle_boosts(self) -> _containers.RepeatedCompositeFieldContainer[Global___TempEvoSpecialAttackBoost.TempEvoSpecialAttackBoostForBattleType]: ...
+    def __init__(
+        self,
+        *,
+        gyms_and_raids_multiplier: _builtins.float = ...,
+        trainer_battles_multiplier: _builtins.float = ...,
+        battle_boosts: _abc.Iterable[Global___TempEvoSpecialAttackBoost.TempEvoSpecialAttackBoostForBattleType] | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["battle_boosts", b"battle_boosts", "gyms_and_raids_multiplier", b"gyms_and_raids_multiplier", "trainer_battles_multiplier", b"trainer_battles_multiplier"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___TempEvoSpecialAttackBoost: _TypeAlias = TempEvoSpecialAttackBoost  # noqa: Y015
 
 @_typing.final
 class TemplateVariable(_message.Message):
@@ -150401,15 +152418,15 @@ class TimeZoneDataProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     TIMEZONE_UTC_OFFSET_MS_FIELD_NUMBER: _builtins.int
-    timezone_UTC_offset_ms: _builtins.int
+    timezone_utc_offset_ms: _builtins.int
     def __init__(
         self,
         *,
-        timezone_UTC_offset_ms: _builtins.int = ...,
+        timezone_utc_offset_ms: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["timezone_UTC_offset_ms", b"timezone_UTC_offset_ms"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["timezone_utc_offset_ms", b"timezone_utc_offset_ms"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -150630,21 +152647,21 @@ class TitanAsyncFileUploadCompleteOutProto(_message.Message):
     MISSING_SUBMISSION_TYPE: TitanAsyncFileUploadCompleteOutProto.ErrorStatus.ValueType  # 3
     MISSING_UPLOAD_STATUS: TitanAsyncFileUploadCompleteOutProto.ErrorStatus.ValueType  # 4
 
-    POI_ID_FIELD_NUMBER: _builtins.int
-    POST_ACTION_GAME_INFO_FIELD_NUMBER: _builtins.int
     ERROR_FIELD_NUMBER: _builtins.int
     SUBMISSION_TYPE_FIELD_NUMBER: _builtins.int
-    poi_id: _builtins.str
-    post_action_game_info: _builtins.bytes
+    POI_ID_FIELD_NUMBER: _builtins.int
+    POST_ACTION_GAME_INFO_FIELD_NUMBER: _builtins.int
     error: Global___TitanAsyncFileUploadCompleteOutProto.ErrorStatus.ValueType
     submission_type: Global___PlayerSubmissionTypeProto.ValueType
+    poi_id: _builtins.str
+    post_action_game_info: _builtins.bytes
     def __init__(
         self,
         *,
-        poi_id: _builtins.str = ...,
-        post_action_game_info: _builtins.bytes = ...,
         error: Global___TitanAsyncFileUploadCompleteOutProto.ErrorStatus.ValueType = ...,
         submission_type: Global___PlayerSubmissionTypeProto.ValueType = ...,
+        poi_id: _builtins.str = ...,
+        post_action_game_info: _builtins.bytes = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -150979,13 +152996,15 @@ class TitanGetAvailableSubmissionsOutProto(_message.Message):
     IS_FEATURE_ENABLED_FIELD_NUMBER: _builtins.int
     TIME_WINDOW_FOR_SUBMISSIONS_LIMIT_MS_FIELD_NUMBER: _builtins.int
     MAX_POI_DISTANCE_IN_METERS_FIELD_NUMBER: _builtins.int
+    BLACKLISTED_OS_FIELD_NUMBER: _builtins.int
     AVAILABILITY_RESULT_PER_TYPE_FIELD_NUMBER: _builtins.int
+    BLACKLISTED_DEVICE_ID_FIELD_NUMBER: _builtins.int
     MAX_POI_LOCATION_EDIT_MOVE_DISTANCE_METERS_FIELD_NUMBER: _builtins.int
     IS_UPLOAD_LATER_ENABLED_FIELD_NUMBER: _builtins.int
     CATEGORY_CLOUD_STORAGE_DIRECTORY_PATH_FIELD_NUMBER: _builtins.int
     HAS_WAYFARER_ACCOUNT_FIELD_NUMBER: _builtins.int
-    PASSED_WAYFARER_QUIZ_FIELD_NUMBER: _builtins.int
     IS_POI_SUBMISSION_CATEGORY_ENABLED_FIELD_NUMBER: _builtins.int
+    PASSED_WAYFARER_QUIZ_FIELD_NUMBER: _builtins.int
     URBAN_TYPOLOGY_CLOUD_STORAGE_PATH_FIELD_NUMBER: _builtins.int
     submissions_left: _builtins.int
     min_player_level: _builtins.int
@@ -150997,11 +153016,15 @@ class TitanGetAvailableSubmissionsOutProto(_message.Message):
     is_upload_later_enabled: _builtins.bool
     category_cloud_storage_directory_path: _builtins.str
     has_wayfarer_account: _builtins.bool
-    passed_wayfarer_quiz: _builtins.bool
     is_poi_submission_category_enabled: _builtins.bool
+    passed_wayfarer_quiz: _builtins.bool
     urban_typology_cloud_storage_path: _builtins.str
     @_builtins.property
+    def blacklisted_os(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+    @_builtins.property
     def availability_result_per_type(self) -> _containers.RepeatedCompositeFieldContainer[Global___TitanAvailableSubmissionsPerSubmissionType]: ...
+    @_builtins.property
+    def blacklisted_device_id(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     def __init__(
         self,
         *,
@@ -151011,18 +153034,20 @@ class TitanGetAvailableSubmissionsOutProto(_message.Message):
         is_feature_enabled: _builtins.bool = ...,
         time_window_for_submissions_limit_ms: _builtins.int = ...,
         max_poi_distance_in_meters: _builtins.int = ...,
+        blacklisted_os: _abc.Iterable[_builtins.str] | None = ...,
         availability_result_per_type: _abc.Iterable[Global___TitanAvailableSubmissionsPerSubmissionType] | None = ...,
+        blacklisted_device_id: _abc.Iterable[_builtins.str] | None = ...,
         max_poi_location_edit_move_distance_meters: _builtins.int = ...,
         is_upload_later_enabled: _builtins.bool = ...,
         category_cloud_storage_directory_path: _builtins.str = ...,
         has_wayfarer_account: _builtins.bool = ...,
-        passed_wayfarer_quiz: _builtins.bool = ...,
         is_poi_submission_category_enabled: _builtins.bool = ...,
+        passed_wayfarer_quiz: _builtins.bool = ...,
         urban_typology_cloud_storage_path: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["availability_result_per_type", b"availability_result_per_type", "category_cloud_storage_directory_path", b"category_cloud_storage_directory_path", "has_valid_email", b"has_valid_email", "has_wayfarer_account", b"has_wayfarer_account", "is_feature_enabled", b"is_feature_enabled", "is_poi_submission_category_enabled", b"is_poi_submission_category_enabled", "is_upload_later_enabled", b"is_upload_later_enabled", "max_poi_distance_in_meters", b"max_poi_distance_in_meters", "max_poi_location_edit_move_distance_meters", b"max_poi_location_edit_move_distance_meters", "min_player_level", b"min_player_level", "passed_wayfarer_quiz", b"passed_wayfarer_quiz", "submissions_left", b"submissions_left", "time_window_for_submissions_limit_ms", b"time_window_for_submissions_limit_ms", "urban_typology_cloud_storage_path", b"urban_typology_cloud_storage_path"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["availability_result_per_type", b"availability_result_per_type", "blacklisted_device_id", b"blacklisted_device_id", "blacklisted_os", b"blacklisted_os", "category_cloud_storage_directory_path", b"category_cloud_storage_directory_path", "has_valid_email", b"has_valid_email", "has_wayfarer_account", b"has_wayfarer_account", "is_feature_enabled", b"is_feature_enabled", "is_poi_submission_category_enabled", b"is_poi_submission_category_enabled", "is_upload_later_enabled", b"is_upload_later_enabled", "max_poi_distance_in_meters", b"max_poi_distance_in_meters", "max_poi_location_edit_move_distance_meters", b"max_poi_location_edit_move_distance_meters", "min_player_level", b"min_player_level", "passed_wayfarer_quiz", b"passed_wayfarer_quiz", "submissions_left", b"submissions_left", "time_window_for_submissions_limit_ms", b"time_window_for_submissions_limit_ms", "urban_typology_cloud_storage_path", b"urban_typology_cloud_storage_path"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -151213,22 +153238,22 @@ Global___TitanGetGrapeshotUploadUrlOutProto: _TypeAlias = TitanGetGrapeshotUploa
 class TitanGetGrapeshotUploadUrlProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
+    SUBMISSION_TYPE_FIELD_NUMBER: _builtins.int
     SUBMISSION_ID_FIELD_NUMBER: _builtins.int
     FILE_UPLOAD_CONTEXT_FIELD_NUMBER: _builtins.int
     DEVELOPER_ID_FIELD_NUMBER: _builtins.int
-    SUBMISSION_TYPE_FIELD_NUMBER: _builtins.int
+    submission_type: Global___PlayerSubmissionTypeProto.ValueType
     submission_id: _builtins.str
     developer_id: _builtins.str
-    submission_type: Global___PlayerSubmissionTypeProto.ValueType
     @_builtins.property
     def file_upload_context(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     def __init__(
         self,
         *,
+        submission_type: Global___PlayerSubmissionTypeProto.ValueType = ...,
         submission_id: _builtins.str = ...,
         file_upload_context: _abc.Iterable[_builtins.str] | None = ...,
         developer_id: _builtins.str = ...,
-        submission_type: Global___PlayerSubmissionTypeProto.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -151920,19 +153945,25 @@ class TitanPoiVideoSubmissionMetadataProto(_message.Message):
     POI_ID_FIELD_NUMBER: _builtins.int
     LOCATION_FIELD_NUMBER: _builtins.int
     PLAYER_LEVEL_FIELD_NUMBER: _builtins.int
+    USER_TYPE_FIELD_NUMBER: _builtins.int
     IS_PRIVATE_FIELD_NUMBER: _builtins.int
     GEOGRAPHIC_COVERAGE_FIELD_NUMBER: _builtins.int
+    BUILT_FORM_FIELD_NUMBER: _builtins.int
+    SCAN_TAGS_FIELD_NUMBER: _builtins.int
     DEVELOPER_ID_FIELD_NUMBER: _builtins.int
     AR_COMMON_METADATA_FIELD_NUMBER: _builtins.int
-    USER_TYPE_FIELD_NUMBER: _builtins.int
     poi_id: _builtins.str
     player_level: _builtins.int
+    user_type: Global___UserType.ValueType
     is_private: _builtins.bool
     geographic_coverage: _builtins.str
     developer_id: _builtins.str
-    user_type: Global___UserType.ValueType
     @_builtins.property
     def location(self) -> Global___LocationE6Proto: ...
+    @_builtins.property
+    def built_form(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+    @_builtins.property
+    def scan_tags(self) -> _containers.RepeatedScalarFieldContainer[Global___ScanTag.ValueType]: ...
     @_builtins.property
     def ar_common_metadata(self) -> Global___ARDKARCommonMetadata: ...
     def __init__(
@@ -151941,15 +153972,17 @@ class TitanPoiVideoSubmissionMetadataProto(_message.Message):
         poi_id: _builtins.str = ...,
         location: Global___LocationE6Proto | None = ...,
         player_level: _builtins.int = ...,
+        user_type: Global___UserType.ValueType = ...,
         is_private: _builtins.bool = ...,
         geographic_coverage: _builtins.str = ...,
+        built_form: _abc.Iterable[_builtins.str] | None = ...,
+        scan_tags: _abc.Iterable[Global___ScanTag.ValueType] | None = ...,
         developer_id: _builtins.str = ...,
         ar_common_metadata: Global___ARDKARCommonMetadata | None = ...,
-        user_type: Global___UserType.ValueType = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["ar_common_metadata", b"ar_common_metadata", "location", b"location"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["ar_common_metadata", b"ar_common_metadata", "developer_id", b"developer_id", "geographic_coverage", b"geographic_coverage", "is_private", b"is_private", "location", b"location", "player_level", b"player_level", "poi_id", b"poi_id", "user_type", b"user_type"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ar_common_metadata", b"ar_common_metadata", "built_form", b"built_form", "developer_id", b"developer_id", "geographic_coverage", b"geographic_coverage", "is_private", b"is_private", "location", b"location", "player_level", b"player_level", "poi_id", b"poi_id", "scan_tags", b"scan_tags", "user_type", b"user_type"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -152088,8 +154121,8 @@ class TitanSubmitNewPoiProto(_message.Message):
     ASYNC_FILE_UPLOAD_FIELD_NUMBER: _builtins.int
     PLAYER_SUBMITTED_CATEGORY_IDS_FIELD_NUMBER: _builtins.int
     CATEGORY_SUGGESTION_FIELD_NUMBER: _builtins.int
-    DEVELOPER_ID_FIELD_NUMBER: _builtins.int
     NOMINATION_TYPE_FIELD_NUMBER: _builtins.int
+    DEVELOPER_ID_FIELD_NUMBER: _builtins.int
     title: _builtins.str
     long_description: _builtins.str
     lat_e6: _builtins.int
@@ -152097,8 +154130,8 @@ class TitanSubmitNewPoiProto(_message.Message):
     supporting_statement: _builtins.str
     async_file_upload: _builtins.bool
     category_suggestion: _builtins.str
-    developer_id: _builtins.str
     nomination_type: Global___NominationType.ValueType
+    developer_id: _builtins.str
     @_builtins.property
     def player_submitted_category_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
     def __init__(
@@ -152112,8 +154145,8 @@ class TitanSubmitNewPoiProto(_message.Message):
         async_file_upload: _builtins.bool = ...,
         player_submitted_category_ids: _abc.Iterable[_builtins.str] | None = ...,
         category_suggestion: _builtins.str = ...,
-        developer_id: _builtins.str = ...,
         nomination_type: Global___NominationType.ValueType = ...,
+        developer_id: _builtins.str = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
@@ -152659,38 +154692,33 @@ class TodayViewSettingsProto(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     SKIP_DIALOG_ENABLED_FIELD_NUMBER: _builtins.int
-    V3_ENABLED_FIELD_NUMBER: _builtins.int
-    UNK_BOOL_1_FIELD_NUMBER: _builtins.int
     PIN_CLAIMABLE_QUEST_ENABLED_FIELD_NUMBER: _builtins.int
     NOTIFICATION_SERVER_AUTHORITATIVE_FIELD_NUMBER: _builtins.int
     FAVORITE_QUEST_ENABLED_FIELD_NUMBER: _builtins.int
-    UNK_BOOL_2_FIELD_NUMBER: _builtins.int
+    ENABLED_FIELD_NUMBER: _builtins.int
     skip_dialog_enabled: _builtins.bool
-    v3_enabled: _builtins.bool
-    unk_bool_1: _builtins.bool
-    """TODO: /not in apk"""
+    """bool skip_dialog_enabled = 1;
+    bool v3_enabled = 2;
+    """
     pin_claimable_quest_enabled: _builtins.bool
     """TODO: /not in apk"""
     notification_server_authoritative: _builtins.bool
     """TODO: /not in apk"""
     favorite_quest_enabled: _builtins.bool
     """TODO: /not in apk"""
-    unk_bool_2: _builtins.bool
-    """TODO: /not in apk"""
+    enabled: _builtins.bool
     def __init__(
         self,
         *,
         skip_dialog_enabled: _builtins.bool = ...,
-        v3_enabled: _builtins.bool = ...,
-        unk_bool_1: _builtins.bool = ...,
         pin_claimable_quest_enabled: _builtins.bool = ...,
         notification_server_authoritative: _builtins.bool = ...,
         favorite_quest_enabled: _builtins.bool = ...,
-        unk_bool_2: _builtins.bool = ...,
+        enabled: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["favorite_quest_enabled", b"favorite_quest_enabled", "notification_server_authoritative", b"notification_server_authoritative", "pin_claimable_quest_enabled", b"pin_claimable_quest_enabled", "skip_dialog_enabled", b"skip_dialog_enabled", "unk_bool_1", b"unk_bool_1", "unk_bool_2", b"unk_bool_2", "v3_enabled", b"v3_enabled"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["enabled", b"enabled", "favorite_quest_enabled", b"favorite_quest_enabled", "notification_server_authoritative", b"notification_server_authoritative", "pin_claimable_quest_enabled", b"pin_claimable_quest_enabled", "skip_dialog_enabled", b"skip_dialog_enabled"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -153898,6 +155926,7 @@ class TutorialTelemetry(_message.Message):
         LUCKY_TRADE_TUTORIAL_SHOWN: TutorialTelemetry._TutorialTelemetryId.ValueType  # 30
         LUCKY_FRIENDS_UNLOCKED_TUTORIAL_SHOWN: TutorialTelemetry._TutorialTelemetryId.ValueType  # 31
         LUCKY_FRIENDS_TUTORIAL_BUTTON_CLICKED: TutorialTelemetry._TutorialTelemetryId.ValueType  # 32
+        TASK_TUTORIAL_WEATHER_BOOST_VIEWED: TutorialTelemetry._TutorialTelemetryId.ValueType  # 33
 
     class TutorialTelemetryId(_TutorialTelemetryId, metaclass=_TutorialTelemetryIdEnumTypeWrapper): ...
     UNDEFINED: TutorialTelemetry.TutorialTelemetryId.ValueType  # 0
@@ -153933,6 +155962,7 @@ class TutorialTelemetry(_message.Message):
     LUCKY_TRADE_TUTORIAL_SHOWN: TutorialTelemetry.TutorialTelemetryId.ValueType  # 30
     LUCKY_FRIENDS_UNLOCKED_TUTORIAL_SHOWN: TutorialTelemetry.TutorialTelemetryId.ValueType  # 31
     LUCKY_FRIENDS_TUTORIAL_BUTTON_CLICKED: TutorialTelemetry.TutorialTelemetryId.ValueType  # 32
+    TASK_TUTORIAL_WEATHER_BOOST_VIEWED: TutorialTelemetry.TutorialTelemetryId.ValueType  # 33
 
     TELEMETRY_ID_FIELD_NUMBER: _builtins.int
     telemetry_id: Global___TutorialTelemetry.TutorialTelemetryId.ValueType
@@ -160946,9 +162976,11 @@ class WebstoreRewardsLogEntry(_message.Message):
     NAME_FIELD_NUMBER: _builtins.int
     IMAGE_URL_FIELD_NUMBER: _builtins.int
     REWARDS_FIELD_NUMBER: _builtins.int
+    IS_WEBSTORE_AUTO_REFILL_FIELD_NUMBER: _builtins.int
     result: Global___WebstoreRewardsLogEntry.Result.ValueType
     name: _builtins.str
     image_url: _builtins.str
+    is_webstore_auto_refill: _builtins.bool
     @_builtins.property
     def rewards(self) -> Global___RedeemPasscodeRewardProto: ...
     def __init__(
@@ -160958,10 +162990,11 @@ class WebstoreRewardsLogEntry(_message.Message):
         name: _builtins.str = ...,
         image_url: _builtins.str = ...,
         rewards: Global___RedeemPasscodeRewardProto | None = ...,
+        is_webstore_auto_refill: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["rewards", b"rewards"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["image_url", b"image_url", "name", b"name", "result", b"result", "rewards", b"rewards"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["image_url", b"image_url", "is_webstore_auto_refill", b"is_webstore_auto_refill", "name", b"name", "result", b"result", "rewards", b"rewards"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -162514,6 +164547,137 @@ class WithWinRaidStatusProto(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___WithWinRaidStatusProto: _TypeAlias = WithWinRaidStatusProto  # noqa: Y015
+
+@_typing.final
+class WorldwideDebugMoveSettingsProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    BOOKMARKS_FIELD_NUMBER: _builtins.int
+    @_builtins.property
+    def bookmarks(self) -> _containers.RepeatedCompositeFieldContainer[Global___GpsBookmarkProto]: ...
+    def __init__(
+        self,
+        *,
+        bookmarks: _abc.Iterable[Global___GpsBookmarkProto] | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["bookmarks", b"bookmarks"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___WorldwideDebugMoveSettingsProto: _TypeAlias = WorldwideDebugMoveSettingsProto  # noqa: Y015
+
+@_typing.final
+class WorldwideMedalSettingsProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    ELIGIBLE_POKEMON_IDS_FIELD_NUMBER: _builtins.int
+    @_builtins.property
+    def eligible_pokemon_ids(self) -> _containers.RepeatedScalarFieldContainer[Global___HoloPokemonId.ValueType]: ...
+    def __init__(
+        self,
+        *,
+        eligible_pokemon_ids: _abc.Iterable[Global___HoloPokemonId.ValueType] | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["eligible_pokemon_ids", b"eligible_pokemon_ids"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___WorldwideMedalSettingsProto: _TypeAlias = WorldwideMedalSettingsProto  # noqa: Y015
+
+@_typing.final
+class WorldwideRoamingEncounterOutProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Status:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _StatusEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[WorldwideRoamingEncounterOutProto._Status.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        ENCOUNTER_ERROR: WorldwideRoamingEncounterOutProto._Status.ValueType  # 0
+        ENCOUNTER_SUCCESS: WorldwideRoamingEncounterOutProto._Status.ValueType  # 1
+        ENCOUNTER_NOT_FOUND: WorldwideRoamingEncounterOutProto._Status.ValueType  # 2
+        ENCOUNTER_CLOSED: WorldwideRoamingEncounterOutProto._Status.ValueType  # 3
+        ENCOUNTER_NOT_IN_RANGE: WorldwideRoamingEncounterOutProto._Status.ValueType  # 4
+        ENCOUNTER_ALREADY_HAPPENED: WorldwideRoamingEncounterOutProto._Status.ValueType  # 5
+        POKEMON_INVENTORY_FULL: WorldwideRoamingEncounterOutProto._Status.ValueType  # 6
+
+    class Status(_Status, metaclass=_StatusEnumTypeWrapper): ...
+    ENCOUNTER_ERROR: WorldwideRoamingEncounterOutProto.Status.ValueType  # 0
+    ENCOUNTER_SUCCESS: WorldwideRoamingEncounterOutProto.Status.ValueType  # 1
+    ENCOUNTER_NOT_FOUND: WorldwideRoamingEncounterOutProto.Status.ValueType  # 2
+    ENCOUNTER_CLOSED: WorldwideRoamingEncounterOutProto.Status.ValueType  # 3
+    ENCOUNTER_NOT_IN_RANGE: WorldwideRoamingEncounterOutProto.Status.ValueType  # 4
+    ENCOUNTER_ALREADY_HAPPENED: WorldwideRoamingEncounterOutProto.Status.ValueType  # 5
+    POKEMON_INVENTORY_FULL: WorldwideRoamingEncounterOutProto.Status.ValueType  # 6
+
+    POKEMON_FIELD_NUMBER: _builtins.int
+    STATUS_FIELD_NUMBER: _builtins.int
+    CAPTURE_PROBABILITY_FIELD_NUMBER: _builtins.int
+    ACTIVE_ITEM_FIELD_NUMBER: _builtins.int
+    ARPLUS_ATTEMPTS_UNTIL_FLEE_FIELD_NUMBER: _builtins.int
+    BACKGROUND_VISUAL_DETAIL_FIELD_NUMBER: _builtins.int
+    status: Global___WorldwideRoamingEncounterOutProto.Status.ValueType
+    active_item: Global___Item.ValueType
+    arplus_attempts_until_flee: _builtins.int
+    @_builtins.property
+    def pokemon(self) -> Global___PokemonProto: ...
+    @_builtins.property
+    def capture_probability(self) -> Global___CaptureProbabilityProto: ...
+    @_builtins.property
+    def background_visual_detail(self) -> Global___BackgroundVisualDetailProto: ...
+    def __init__(
+        self,
+        *,
+        pokemon: Global___PokemonProto | None = ...,
+        status: Global___WorldwideRoamingEncounterOutProto.Status.ValueType = ...,
+        capture_probability: Global___CaptureProbabilityProto | None = ...,
+        active_item: Global___Item.ValueType = ...,
+        arplus_attempts_until_flee: _builtins.int = ...,
+        background_visual_detail: Global___BackgroundVisualDetailProto | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["background_visual_detail", b"background_visual_detail", "capture_probability", b"capture_probability", "pokemon", b"pokemon"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["active_item", b"active_item", "arplus_attempts_until_flee", b"arplus_attempts_until_flee", "background_visual_detail", b"background_visual_detail", "capture_probability", b"capture_probability", "pokemon", b"pokemon", "status", b"status"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___WorldwideRoamingEncounterOutProto: _TypeAlias = WorldwideRoamingEncounterOutProto  # noqa: Y015
+
+@_typing.final
+class WorldwideRoamingEncounterProto(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    ENCOUNTER_ID_FIELD_NUMBER: _builtins.int
+    SPAWNPOINT_ID_FIELD_NUMBER: _builtins.int
+    PLAYER_LAT_DEGREES_FIELD_NUMBER: _builtins.int
+    PLAYER_LNG_DEGREES_FIELD_NUMBER: _builtins.int
+    POKEDEX_ID_FIELD_NUMBER: _builtins.int
+    encounter_id: _builtins.int
+    spawnpoint_id: _builtins.str
+    player_lat_degrees: _builtins.float
+    player_lng_degrees: _builtins.float
+    pokedex_id: Global___HoloPokemonId.ValueType
+    def __init__(
+        self,
+        *,
+        encounter_id: _builtins.int = ...,
+        spawnpoint_id: _builtins.str = ...,
+        player_lat_degrees: _builtins.float = ...,
+        player_lng_degrees: _builtins.float = ...,
+        pokedex_id: Global___HoloPokemonId.ValueType = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["encounter_id", b"encounter_id", "player_lat_degrees", b"player_lat_degrees", "player_lng_degrees", b"player_lng_degrees", "pokedex_id", b"pokedex_id", "spawnpoint_id", b"spawnpoint_id"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___WorldwideRoamingEncounterProto: _TypeAlias = WorldwideRoamingEncounterProto  # noqa: Y015
 
 @_typing.final
 class YesNoSelectorProto(_message.Message):
